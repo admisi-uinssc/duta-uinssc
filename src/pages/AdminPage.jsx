@@ -1495,7 +1495,7 @@ export default function AdminPage() {
             )}
 
             {/* Clickable Stat Cards Overview */}
-            <div className="stats-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '1rem' }}>
+            <div className="stats-grid">
               <div 
                 className="stat-card" 
                 onClick={() => { setPage('akun_pelamar'); setUserFilterStatus(''); }}

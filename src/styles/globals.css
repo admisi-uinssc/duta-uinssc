@@ -210,6 +210,26 @@ span, label, small, strong, li {
 }
 
 @media (max-width: 768px) {
+  /* Ensure NO shapes-within-shapes on mobile HP */
+  .user-dashboard-main .user-form-section,
+  .user-dashboard-main .history-timeline-card,
+  .user-dashboard-main .announcement-card,
+  .user-dashboard-main .security-settings-card {
+    border-radius: 12px !important;
+    padding: 1rem !important;
+    background: rgba(0, 10, 24, 0.95) !important;
+    border: 1px solid rgba(0, 145, 255, 0.25) !important;
+    box-shadow: none !important;
+  }
+
+  /* Flatten nested boxes inside cards on mobile */
+  .dossier-items-container > div,
+  .dossier-item-card {
+    border: 1px solid rgba(0, 145, 255, 0.2) !important;
+    box-shadow: none !important;
+    background: rgba(0, 15, 35, 0.8) !important;
+  }
+
   .container {
     padding: 0 0.875rem !important;
   }
@@ -426,6 +446,26 @@ span, label, small, strong, li {
 }
 
 @media (max-width: 768px) {
+  /* Ensure NO shapes-within-shapes on mobile HP */
+  .user-dashboard-main .user-form-section,
+  .user-dashboard-main .history-timeline-card,
+  .user-dashboard-main .announcement-card,
+  .user-dashboard-main .security-settings-card {
+    border-radius: 12px !important;
+    padding: 1rem !important;
+    background: rgba(0, 10, 24, 0.95) !important;
+    border: 1px solid rgba(0, 145, 255, 0.25) !important;
+    box-shadow: none !important;
+  }
+
+  /* Flatten nested boxes inside cards on mobile */
+  .dossier-items-container > div,
+  .dossier-item-card {
+    border: 1px solid rgba(0, 145, 255, 0.2) !important;
+    box-shadow: none !important;
+    background: rgba(0, 15, 35, 0.8) !important;
+  }
+
   .user-dashboard-container {
     flex-direction: column;
   }
@@ -1051,6 +1091,26 @@ span, label, small, strong, li {
    MOBILE HP NATIVE APP OPTIMIZATION (CLEAN, NO CRAMPED SHAPES / BREADTH)
    ========================================================================== */
 @media (max-width: 768px) {
+  /* Ensure NO shapes-within-shapes on mobile HP */
+  .user-dashboard-main .user-form-section,
+  .user-dashboard-main .history-timeline-card,
+  .user-dashboard-main .announcement-card,
+  .user-dashboard-main .security-settings-card {
+    border-radius: 12px !important;
+    padding: 1rem !important;
+    background: rgba(0, 10, 24, 0.95) !important;
+    border: 1px solid rgba(0, 145, 255, 0.25) !important;
+    box-shadow: none !important;
+  }
+
+  /* Flatten nested boxes inside cards on mobile */
+  .dossier-items-container > div,
+  .dossier-item-card {
+    border: 1px solid rgba(0, 145, 255, 0.2) !important;
+    box-shadow: none !important;
+    background: rgba(0, 15, 35, 0.8) !important;
+  }
+
   /* Native App Base Font Scale */
   html {
     font-size: 14.5px !important;
@@ -1877,6 +1937,26 @@ span, label, small, strong, li {
    UNIFORM NATIVE MOBILE APP TYPOGRAPHY & SPACING (IOS & ANDROID GUIDELINE)
    ========================================================================== */
 @media (max-width: 768px) {
+  /* Ensure NO shapes-within-shapes on mobile HP */
+  .user-dashboard-main .user-form-section,
+  .user-dashboard-main .history-timeline-card,
+  .user-dashboard-main .announcement-card,
+  .user-dashboard-main .security-settings-card {
+    border-radius: 12px !important;
+    padding: 1rem !important;
+    background: rgba(0, 10, 24, 0.95) !important;
+    border: 1px solid rgba(0, 145, 255, 0.25) !important;
+    box-shadow: none !important;
+  }
+
+  /* Flatten nested boxes inside cards on mobile */
+  .dossier-items-container > div,
+  .dossier-item-card {
+    border: 1px solid rgba(0, 145, 255, 0.2) !important;
+    box-shadow: none !important;
+    background: rgba(0, 15, 35, 0.8) !important;
+  }
+
   html {
     font-size: 15px !important;
   }

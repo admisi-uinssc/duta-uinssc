@@ -391,24 +391,59 @@ td { padding: 1rem; font-size: 0.875rem; color: var(--white); }
     border-radius: 12px !important;
   }
   .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.65rem;
+    grid-template-columns: 1fr !important;
+    gap: 0.65rem !important;
   }
   .stat-card {
-    padding: 1rem 0.85rem !important;
-    border-radius: 14px !important;
+    padding: 0.875rem 1rem !important;
+    border-radius: 12px !important;
+    border: 1px solid rgba(0, 145, 255, 0.25) !important;
+    background: linear-gradient(180deg, rgba(12, 28, 52, 0.55) 0%, rgba(2, 9, 22, 0.95) 100%) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+    gap: 0.875rem !important;
+  }
+  .stat-card-icon {
+    width: 40px !important;
+    height: 40px !important;
+  }
+  .stat-card-icon svg {
+    width: 20px !important;
+    height: 20px !important;
   }
   .stat-card-num {
-    font-size: 1.35rem !important;
+    font-size: 1.3rem !important;
+    font-weight: 800 !important;
   }
   .stat-card-label {
-    font-size: 0.68rem !important;
+    font-size: 0.72rem !important;
+    margin-top: 0.15rem !important;
   }
   .modal-detail-grid {
     grid-template-columns: 1fr;
   }
   .modal-detail-item.full {
     grid-column: 1;
+  }
+
+    /* Eliminate shapes within shapes on mobile */
+  .table-wrap tbody tr {
+    background: rgba(0, 10, 24, 0.95) !important;
+    border: 1px solid rgba(0, 145, 255, 0.25) !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+    padding: 0.85rem !important;
+    margin-bottom: 0.65rem !important;
+  }
+  .table-wrap tbody tr div,
+  .table-wrap tbody tr span:not(.badge) {
+    box-shadow: none !important;
+  }
+  
+  /* Containers on mobile should be flat clean glass without heavy borders or nested card appearance */
+  .page > div, 
+  .admin-main div[style*="border: '1px solid var(--border)'"],
+  .admin-main div[style*="border: '1.5px solid var(--border)'"] {
+    box-shadow: none !important;
   }
 
   /* Responsive App-like Card transformation for Admin Tables on Mobile */
