@@ -915,7 +915,7 @@ export default function UserDashboard({ user, onLogout }) {
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ color: activeTab === 'riwayat' ? 'var(--gold)' : 'currentColor', flexShrink: 0 }}><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
               <span style={{ flex: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Riwayat Seleksi</span>
               {isFinalist ? (
-                <span style={{ marginLeft: 'auto', background: 'var(--gold)', color: 'var(--white)', fontSize: '0.62rem', padding: '2px 7px', borderRadius: '4px', fontWeight: 800 }}>
+                <span style={{ marginLeft: 'auto', background: 'rgba(0, 145, 255, 0.25)', color: '#38bdf8', border: '1px solid rgba(0, 145, 255, 0.45)', fontSize: '0.62rem', padding: '2px 7px', borderRadius: '4px', fontWeight: 800 }}>
                   Finalis
                 </span>
               ) : selectionStage === 'lolos' ? (
@@ -1893,7 +1893,7 @@ export default function UserDashboard({ user, onLogout }) {
                     style={{
                       height: '100%',
                       width: `${dossierStatus.percent}%`,
-                      background: dossierStatus.isComplete ? '#16a34a' : 'var(--gold)',
+                      background: dossierStatus.isComplete ? '#16a34a' : '#0091ff',
                       borderRadius: '6px',
                       transition: 'width 0.4s ease'
                     }}
@@ -2003,7 +2003,7 @@ export default function UserDashboard({ user, onLogout }) {
 
                 <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
                   {isFinalist && (
-                    <span style={{ fontSize: '0.75rem', fontWeight: 700, background: 'var(--gold)', color: 'var(--white)', padding: '3px 8px', borderRadius: '4px' }}>
+                    <span style={{ fontSize: '0.75rem', fontWeight: 700, background: 'rgba(0, 145, 255, 0.25)', color: '#38bdf8', border: '1px solid rgba(0, 145, 255, 0.45)', padding: '3px 8px', borderRadius: '4px' }}>
                       Finalis Resmi
                     </span>
                   )}
@@ -2572,8 +2572,9 @@ export default function UserDashboard({ user, onLogout }) {
                   
                   <span
                     style={{
-                      background: isFinalist ? 'var(--gold)' : isNotFinalist ? '#991b1b' : selectionStage === 'lolos' ? '#166534' : selectionStage === 'tidak_lolos' ? '#991b1b' : isSubmitted ? '#b45309' : '#64748b',
-                      color: isFinalist ? 'var(--navy)' : '#ffffff',
+                      background: isFinalist ? 'rgba(0, 145, 255, 0.25)' : isNotFinalist ? 'rgba(239, 68, 68, 0.2)' : selectionStage === 'lolos' ? 'rgba(34, 197, 94, 0.2)' : selectionStage === 'tidak_lolos' ? 'rgba(239, 68, 68, 0.2)' : isSubmitted ? 'rgba(245, 158, 11, 0.2)' : 'rgba(100, 116, 139, 0.2)',
+                      color: isFinalist ? '#38bdf8' : isNotFinalist ? '#fca5a5' : selectionStage === 'lolos' ? '#4ade80' : selectionStage === 'tidak_lolos' ? '#fca5a5' : isSubmitted ? '#fbbf24' : '#cbd5e1',
+                      border: isFinalist ? '1px solid rgba(0, 145, 255, 0.45)' : isNotFinalist ? '1px solid rgba(239, 68, 68, 0.4)' : selectionStage === 'lolos' ? '1px solid rgba(34, 197, 94, 0.4)' : selectionStage === 'tidak_lolos' ? '1px solid rgba(239, 68, 68, 0.4)' : isSubmitted ? '1px solid rgba(245, 158, 11, 0.4)' : '1px solid rgba(100, 116, 139, 0.4)',
                       fontSize: '0.8rem',
                       fontWeight: 800,
                       padding: '4px 12px',
@@ -2699,7 +2700,7 @@ export default function UserDashboard({ user, onLogout }) {
                           display: 'flex',
                           gap: '1.25rem',
                           alignItems: 'flex-start',
-                          borderLeft: `2.5px solid ${step.isDone ? '#16a34a' : step.isCurrent ? 'var(--gold)' : '#e2e8f0'}`,
+                          borderLeft: `2.5px solid ${step.isDone ? '#16a34a' : step.isCurrent ? '#0091ff' : 'rgba(0, 145, 255, 0.25)'}`,
                           paddingLeft: '1.5rem',
                           position: 'relative'
                         }}
@@ -2712,7 +2713,7 @@ export default function UserDashboard({ user, onLogout }) {
                             width: '24px',
                             height: '24px',
                             borderRadius: '50%',
-                            background: step.isDone ? '#16a34a' : step.isCurrent ? 'var(--gold)' : '#e2e8f0',
+                            background: step.isDone ? '#16a34a' : step.isCurrent ? '#0091ff' : 'rgba(0, 145, 255, 0.25)',
                             color: step.isDone || step.isCurrent ? '#ffffff' : '#64748b',
                             display: 'flex',
                             alignItems: 'center',
@@ -2731,7 +2732,7 @@ export default function UserDashboard({ user, onLogout }) {
 
                         <div style={{ flex: 1 }}>
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
-                            <span style={{ fontWeight: 700, color: step.isCurrent ? 'var(--gold)' : 'var(--navy)', fontSize: '0.975rem' }}>
+                            <span style={{ fontWeight: 700, color: step.isCurrent ? '#38bdf8' : '#ffffff', fontSize: '0.975rem' }}>
                               {step.title}
                             </span>
                             <span style={{ fontSize: '0.8rem', color: 'var(--white)', fontWeight: 500 }}>
