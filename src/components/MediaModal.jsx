@@ -77,7 +77,7 @@ export default function MediaModal({ isOpen, onClose, item, fallbackTitle = '' }
             borderRadius: '20px',
             background: 'rgba(0, 0, 0, 0.65)',
             color: '#ffffff',
-            border: '1px solid rgba(255, 255, 255, 0.2)',
+            border: '1px solid rgba(0, 145, 255, 0.35)',
             fontSize: '0.8rem',
             fontWeight: 600,
             cursor: 'pointer',

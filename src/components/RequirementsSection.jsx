@@ -88,7 +88,7 @@ export default function RequirementsSection() {
           </div>
         </div>
 
-        <div className="req-cta text-center" style={{ background: 'var(--navy)', color: '#fff', borderRadius: '16px', padding: '2.5rem 2rem', maxWidth: '780px', margin: '0 auto' }}>
+        <div className="req-cta text-center" style={{ background: 'linear-gradient(180deg, rgba(12, 28, 52, 0.7) 0%, rgba(2, 9, 22, 0.95) 100%)', border: '1px solid rgba(0, 145, 255, 0.28)', color: '#fff', borderRadius: '16px', padding: '2.5rem 2rem', maxWidth: '780px', margin: '0 auto', boxShadow: '0 8px 30px rgba(0, 0, 0, 0.6)' }}>
           <h3 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#fff', marginBottom: '0.5rem' }}>Siap Menjadi Representasi Mahasiswa Unggul?</h3>
           <p style={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.95rem', marginBottom: '1.5rem' }}>
             Siapkan seluruh dokumen persyaratan Anda dan daftarkan diri pada Pemilihan Duta Kampus 2026.
@@ -102,7 +102,7 @@ export default function RequirementsSection() {
               target="_blank" 
               rel="noopener noreferrer" 
               className="btn btn-outline-white btn-lg" 
-              style={{ padding: '0.85rem 1.75rem', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '8px', color: '#fff', borderColor: 'rgba(255,255,255,0.4)' }}
+              style={{ padding: '0.85rem 1.75rem', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '8px', color: '#fff', borderColor: 'rgba(0, 145, 255, 0.45)' }}
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
               Unduh Booklet

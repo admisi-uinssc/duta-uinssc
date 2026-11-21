@@ -309,7 +309,7 @@ export default function HomePage() {
                             width: '64px',
                             height: '64px',
                             borderRadius: '50%',
-                            background: 'rgba(104, 61, 151, 0.15)',
+                            background: 'rgba(0, 145, 255, 0.15)',
                             border: '2px solid var(--gold)',
                             display: 'flex',
                             alignItems: 'center',
@@ -330,7 +330,7 @@ export default function HomePage() {
                         <div className="ambassador-badge" style={{
                           background: 'rgba(0, 145, 255, 0.9)',
                           color: '#ffffff',
-                          border: '1px solid rgba(255, 255, 255, 0.25)',
+                          border: '1px solid rgba(0, 145, 255, 0.35)',
                           boxShadow: '0 2px 6px rgba(0, 0, 0, 0.4)',
                           letterSpacing: '0.5px',
                           textTransform: 'uppercase',

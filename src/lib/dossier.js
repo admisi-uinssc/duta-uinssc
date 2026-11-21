@@ -128,9 +128,9 @@ export function evaluateDossierCompleteness(applicant) {
       checklist: DOSSIER_DOCUMENTS.map(d => ({ ...d, filled: false, value: '' })),
       statusLabel: 'Belum Mengisi',
       badgeClass: 'badge-muted',
-      color: '#64748b',
-      bg: '#f1f5f9',
-      border: '#cbd5e1'
+      color: '#94a3b8',
+      bg: 'rgba(0, 18, 42, 0.75)',
+      border: 'rgba(0, 145, 255, 0.25)'
     };
   }
 
@@ -180,22 +180,22 @@ export function evaluateDossierCompleteness(applicant) {
 
   let statusLabel = 'Belum Ada Berkas';
   let badgeClass = 'badge-muted';
-  let color = '#64748b';
-  let bg = '#f1f5f9';
-  let border = '#cbd5e1';
+  let color = '#94a3b8';
+  let bg = 'rgba(0, 18, 42, 0.75)';
+  let border = 'rgba(0, 145, 255, 0.25)';
 
   if (isComplete) {
     statusLabel = 'Dokumen Lengkap';
     badgeClass = 'badge-success';
-    color = '#15803d';
-    bg = '#dcfce7';
-    border = '#86efac';
+    color = '#4ade80';
+    bg = 'rgba(34, 197, 94, 0.15)';
+    border = 'rgba(34, 197, 94, 0.35)';
   } else if (isStarted) {
     statusLabel = `Draf (${filledCount}/${DOSSIER_DOCUMENTS.length})`;
     badgeClass = 'badge-warning';
-    color = '#a16207';
-    bg = '#fef9c3';
-    border = '#fde047';
+    color = '#fbbf24';
+    bg = 'rgba(245, 158, 11, 0.15)';
+    border = 'rgba(245, 158, 11, 0.35)';
   }
 
   return {

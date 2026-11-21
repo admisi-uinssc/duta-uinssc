@@ -10,14 +10,28 @@ export const DB = {
       const list = data ? JSON.parse(data) : [];
       // Intelligent deduplication by email / NIM
       const map = new Map();
+      const emailMap = new Map();
+      const nimMap = new Map();
+
       for (const item of list) {
         if (!item) continue;
-        const key = (item.email || item.nim || String(item.id)).trim().toLowerCase();
-        if (!map.has(key)) {
-          map.set(key, item);
+        const cleanEmail = (item.email || '').trim().toLowerCase();
+        const cleanNim = (item.nim || '').trim().replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
+
+        let matchedKey = null;
+        if (cleanEmail && emailMap.has(cleanEmail)) {
+          matchedKey = emailMap.get(cleanEmail);
+        } else if (cleanNim && nimMap.has(cleanNim)) {
+          matchedKey = nimMap.get(cleanNim);
+        }
+
+        if (matchedKey && map.has(matchedKey)) {
+          map.set(matchedKey, { ...map.get(matchedKey), ...item });
         } else {
-          // Merge preserving existing data
-          map.set(key, { ...map.get(key), ...item });
+          const primaryKey = cleanEmail || (cleanNim ? 'nim_' + cleanNim : String(item.id));
+          map.set(primaryKey, item);
+          if (cleanEmail) emailMap.set(cleanEmail, primaryKey);
+          if (cleanNim) nimMap.set(cleanNim, primaryKey);
         }
       }
       return Array.from(map.values());
@@ -33,13 +47,28 @@ export const DB = {
       const list = Array.isArray(data) ? data : [];
       // Deduplicate before saving
       const map = new Map();
+      const emailMap = new Map();
+      const nimMap = new Map();
+
       for (const item of list) {
         if (!item) continue;
-        const key = (item.email || item.nim || String(item.id)).trim().toLowerCase();
-        if (!map.has(key)) {
-          map.set(key, item);
+        const cleanEmail = (item.email || '').trim().toLowerCase();
+        const cleanNim = (item.nim || '').trim().replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
+
+        let matchedKey = null;
+        if (cleanEmail && emailMap.has(cleanEmail)) {
+          matchedKey = emailMap.get(cleanEmail);
+        } else if (cleanNim && nimMap.has(cleanNim)) {
+          matchedKey = nimMap.get(cleanNim);
+        }
+
+        if (matchedKey && map.has(matchedKey)) {
+          map.set(matchedKey, { ...map.get(matchedKey), ...item });
         } else {
-          map.set(key, { ...map.get(key), ...item });
+          const primaryKey = cleanEmail || (cleanNim ? 'nim_' + cleanNim : String(item.id));
+          map.set(primaryKey, item);
+          if (cleanEmail) emailMap.set(cleanEmail, primaryKey);
+          if (cleanNim) nimMap.set(cleanNim, primaryKey);
         }
       }
       const deduped = Array.from(map.values());

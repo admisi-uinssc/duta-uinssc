@@ -99,7 +99,7 @@
 .upload-placeholder p { font-weight: 600; color: var(--white); }
 .upload-placeholder span { font-size: 0.8rem; color: var(--muted); }
 .upload-hint { font-size: 0.76rem; color: var(--muted); margin-top: 0.5rem; }
-.photo-preview { width: 130px; height: 130px; object-fit: cover; border-radius: 50%; border: 3px solid var(--white); margin: 0 auto; box-shadow: var(--shadow-gold); }
+.photo-preview { width: 130px; height: 130px; object-fit: cover; border-radius: 50%; border: 2.5px solid #0091ff; margin: 0 auto; box-shadow: 0 4px 16px rgba(0, 145, 255, 0.35); }
 
 /* REVIEW */
 .review-grid { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2rem; }

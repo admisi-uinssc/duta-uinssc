@@ -286,9 +286,9 @@ export default function LoginPage() {
             {error && (
               <div
                 style={{
-                  backgroundColor: '#fff5f5',
-                  color: '#991b1b',
-                  border: '1px solid #fed7d7',
+                  backgroundColor: 'rgba(239, 68, 68, 0.15)',
+                  color: '#f87171',
+                  border: '1px solid rgba(239, 68, 68, 0.35)',
                   borderLeft: '4px solid #dc2626',
                   padding: '0.85rem 1.1rem',
                   borderRadius: '8px',
@@ -490,9 +490,9 @@ export default function LoginPage() {
                   width: '100%',
                   padding: '0.8rem 1rem',
                   borderRadius: '8px',
-                  background: isInstalled ? 'rgba(104, 61, 151, 0.08)' : 'var(--navy)',
+                  background: isInstalled ? 'rgba(0, 145, 255, 0.08)' : 'var(--navy)',
                   color: isInstalled ? 'var(--navy)' : 'var(--gold)',
-                  border: isInstalled ? '1px solid rgba(104, 61, 151, 0.4)' : '1px solid var(--gold)',
+                  border: isInstalled ? '1px solid rgba(0, 145, 255, 0.4)' : '1px solid var(--gold)',
                   fontSize: '0.85rem',
                   fontWeight: 600,
                   cursor: 'pointer',
@@ -536,7 +536,7 @@ export default function LoginPage() {
                       width: '100%',
                       padding: '1.5rem',
                       boxShadow: '0 20px 40px rgba(0,0,0,0.25)',
-                      border: '1px solid rgba(104, 61, 151,0.3)',
+                      border: '1px solid rgba(0, 145, 255,0.3)',
                       position: 'relative'
                     }}
                     onClick={e => e.stopPropagation()}
@@ -560,7 +560,7 @@ export default function LoginPage() {
                     </div>
 
                     {isInstalled ? (
-                      <div style={{ padding: '0.85rem', background: '#f0fdf4', border: '1px solid #86efac', borderRadius: '10px', marginBottom: '1.25rem' }}>
+                      <div style={{ padding: '0.85rem', background: 'rgba(34, 197, 94, 0.15)', border: '1px solid rgba(34, 197, 94, 0.35)', borderRadius: '10px', marginBottom: '1.25rem' }}>
                         <div style={{ fontSize: '0.875rem', fontWeight: 700, color: '#4ade80', marginBottom: '4px' }}>
                           Aplikasi Siap Digunakan
                         </div>

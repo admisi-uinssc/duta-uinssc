@@ -303,28 +303,46 @@ export default function AdminPage() {
       if (Array.isArray(cloudList) && cloudList.length > 0) {
         // Merge cloud applicants with local state to preserve any pending local status edits
         const localList = DB.getAll();
-        const localMap = new Map();
+        const localEmailMap = new Map();
+        const localNimMap = new Map();
         localList.forEach(item => {
-          const k = (item.email || item.nim || String(item.id)).trim().toLowerCase();
-          localMap.set(k, item);
+          const cleanEmail = (item.email || '').trim().toLowerCase();
+          const cleanNim = (item.nim || '').trim().replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
+          if (cleanEmail) localEmailMap.set(cleanEmail, item);
+          if (cleanNim) localNimMap.set(cleanNim, item);
         });
 
         const mergedMap = new Map();
+        const emailMap = new Map();
+        const nimMap = new Map();
+
         cloudList.forEach(c => {
-          const k = (c.email || c.nim || String(c.id)).trim().toLowerCase();
-          const localItem = localMap.get(k);
-          // Prioritize local updated selectionStage & finalist status if newer or present
-          mergedMap.set(k, {
+          const cleanEmail = (c.email || '').trim().toLowerCase();
+          const cleanNim = (c.nim || '').trim().replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
+          const primaryKey = cleanEmail || (cleanNim ? 'nim_' + cleanNim : String(c.id));
+
+          const localItem = (cleanEmail && localEmailMap.get(cleanEmail)) || (cleanNim && localNimMap.get(cleanNim));
+          mergedMap.set(primaryKey, {
             ...c,
             ...(localItem || {})
           });
+          if (cleanEmail) emailMap.set(cleanEmail, primaryKey);
+          if (cleanNim) nimMap.set(cleanNim, primaryKey);
         });
 
         // Also preserve any local applicants not yet synced to cloud
         localList.forEach(l => {
-          const k = (l.email || l.nim || String(l.id)).trim().toLowerCase();
-          if (!mergedMap.has(k)) {
-            mergedMap.set(k, l);
+          const cleanEmail = (l.email || '').trim().toLowerCase();
+          const cleanNim = (l.nim || '').trim().replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
+          let matchedKey = null;
+          if (cleanEmail && emailMap.has(cleanEmail)) matchedKey = emailMap.get(cleanEmail);
+          else if (cleanNim && nimMap.has(cleanNim)) matchedKey = nimMap.get(cleanNim);
+
+          if (!matchedKey) {
+            const primaryKey = cleanEmail || (cleanNim ? 'nim_' + cleanNim : String(l.id));
+            mergedMap.set(primaryKey, l);
+            if (cleanEmail) emailMap.set(cleanEmail, primaryKey);
+            if (cleanNim) nimMap.set(cleanNim, primaryKey);
           }
         });
 
@@ -347,26 +365,45 @@ export default function AdminPage() {
     const unsubCloudUsers = listenToUsersFromCloud((cloudUsers) => {
       if (Array.isArray(cloudUsers) && cloudUsers.length > 0) {
         const localUsers = Auth.getUsers();
-        const localUserMap = new Map();
+        const localEmailMap = new Map();
+        const localNimMap = new Map();
         localUsers.forEach(u => {
-          const key = (u.email || u.username || String(u.id)).trim().toLowerCase();
-          localUserMap.set(key, u);
+          const cleanEmail = (u.email || '').trim().toLowerCase();
+          const cleanNim = (u.nim || '').trim().replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
+          if (cleanEmail) localEmailMap.set(cleanEmail, u);
+          if (cleanNim) localNimMap.set(cleanNim, u);
         });
 
         const userMap = new Map();
+        const emailMap = new Map();
+        const nimMap = new Map();
+
         cloudUsers.forEach(u => {
-          const key = (u.email || u.username || String(u.id)).trim().toLowerCase();
-          const localU = localUserMap.get(key);
-          userMap.set(key, {
+          const cleanEmail = (u.email || '').trim().toLowerCase();
+          const cleanNim = (u.nim || '').trim().replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
+          const primaryKey = cleanEmail || (cleanNim ? 'nim_' + cleanNim : (u.username || String(u.id)));
+
+          const localU = (cleanEmail && localEmailMap.get(cleanEmail)) || (cleanNim && localNimMap.get(cleanNim));
+          userMap.set(primaryKey, {
             ...u,
             ...(localU || {})
           });
+          if (cleanEmail) emailMap.set(cleanEmail, primaryKey);
+          if (cleanNim) nimMap.set(cleanNim, primaryKey);
         });
 
         localUsers.forEach(lu => {
-          const key = (lu.email || lu.username || String(lu.id)).trim().toLowerCase();
-          if (!userMap.has(key)) {
-            userMap.set(key, lu);
+          const cleanEmail = (lu.email || '').trim().toLowerCase();
+          const cleanNim = (lu.nim || '').trim().replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
+          let matchedKey = null;
+          if (cleanEmail && emailMap.has(cleanEmail)) matchedKey = emailMap.get(cleanEmail);
+          else if (cleanNim && nimMap.has(cleanNim)) matchedKey = nimMap.get(cleanNim);
+
+          if (!matchedKey) {
+            const primaryKey = cleanEmail || (cleanNim ? 'nim_' + cleanNim : (lu.username || String(lu.id)));
+            userMap.set(primaryKey, lu);
+            if (cleanEmail) emailMap.set(cleanEmail, primaryKey);
+            if (cleanNim) nimMap.set(cleanNim, primaryKey);
           }
         });
 
@@ -979,27 +1016,48 @@ export default function AdminPage() {
   const combinedApplicants = (() => {
     const map = new Map();
 
+    // Robust multi-key deduplication (email, clean NIM, id, username)
+    const emailIndex = new Map();
+    const nimIndex = new Map();
+
     // 1. Masukkan data pendaftar (dossier)
     applicants.forEach(a => {
       if (!a) return;
-      const key = (a.email || a.nim || String(a.id)).trim().toLowerCase();
-      map.set(key, { ...a, namaLengkap: resolveApplicantName(a, a.email) });
+      const cleanEmail = (a.email || '').trim().toLowerCase();
+      const cleanNim = (a.nim || '').trim().replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
+      const primaryKey = cleanEmail || (cleanNim ? 'nim_' + cleanNim : ('id_' + a.id));
+      
+      const item = { ...a, namaLengkap: resolveApplicantName(a, a.email) };
+      map.set(primaryKey, item);
+      if (cleanEmail) emailIndex.set(cleanEmail, primaryKey);
+      if (cleanNim) nimIndex.set(cleanNim, primaryKey);
     });
 
-    // 2. Gabungkan dengan data akun user (jika belum ada pendaftar, buat entry baru; jika sudah ada, merge field yang lebih up to date)
+    // 2. Gabungkan dengan data akun user secara ketat (mencegah duplikat berkas vs akun)
     registeredUsers.forEach(u => {
       if (!u) return;
-      const key = (u.email || u.nim || String(u.id)).trim().toLowerCase();
+      const cleanEmail = (u.email || '').trim().toLowerCase();
+      const cleanNim = (u.nim || '').trim().replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
+      
+      let matchedKey = null;
+      if (cleanEmail && emailIndex.has(cleanEmail)) {
+        matchedKey = emailIndex.get(cleanEmail);
+      } else if (cleanNim && nimIndex.has(cleanNim)) {
+        matchedKey = nimIndex.get(cleanNim);
+      } else if (map.has(cleanEmail)) {
+        matchedKey = cleanEmail;
+      }
+
       const resolvedName = resolveApplicantName(u, u.email);
-      if (map.has(key)) {
-        const existing = map.get(key);
+      if (matchedKey && map.has(matchedKey)) {
+        const existing = map.get(matchedKey);
         const resolvedSemester = (existing.semester && existing.semester !== '—' && String(existing.semester).trim())
           ? String(existing.semester).trim()
           : (u.semester && u.semester !== '—' && String(u.semester).trim()
               ? String(u.semester).trim()
               : '—');
 
-        map.set(key, {
+        map.set(matchedKey, {
           ...u,
           ...existing,
           semester: resolvedSemester,
@@ -1014,7 +1072,8 @@ export default function AdminPage() {
           finalistToken: existing.finalistToken || u.finalistToken
         });
       } else {
-        map.set(key, {
+        const newKey = cleanEmail || (cleanNim ? 'nim_' + cleanNim : 'id_' + u.id);
+        map.set(newKey, {
           id: u.id,
           namaLengkap: resolvedName,
           nim: u.nim,
@@ -1035,6 +1094,8 @@ export default function AdminPage() {
           isAccountApplication: true,
           createdAt: u.createdAt || new Date().toISOString()
         });
+        if (cleanEmail) emailIndex.set(cleanEmail, newKey);
+        if (cleanNim) nimIndex.set(cleanNim, newKey);
       }
     });
 
@@ -1267,7 +1328,7 @@ export default function AdminPage() {
 
   const navItems = [
     { key: 'dashboard', label: 'Ringkasan', icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg> },
-    { key: 'pendaftar', label: 'Seleksi Berkas Pendaftar', icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>, badge: applicants.length },
+    { key: 'pendaftar', label: 'Seleksi Berkas Pendaftar', icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>, badge: combinedApplicants.length },
     { key: 'akun_pelamar', label: 'Data Akun Peserta', icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>, badge: registeredUsers.length },
     { key: 'cms', label: 'Manajemen Konten (CMS)', icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> },
     { key: 'settings', label: 'Pengaturan Sistem', icon: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> },
@@ -1349,8 +1410,8 @@ export default function AdminPage() {
             {/* Banner info if there are pending accounts */}
             {pendingUsersCount > 0 && (
               <div style={{
-                background: '#fffbeb',
-                border: '1.5px solid #fde68a',
+                background: 'rgba(245, 158, 11, 0.12)',
+                border: '1.5px solid rgba(245, 158, 11, 0.35)',
                 borderRadius: '14px',
                 padding: '1.25rem 1.5rem',
                 marginBottom: '1.75rem',
@@ -1392,7 +1453,7 @@ export default function AdminPage() {
                       key={u.id}
                       style={{
                         background: '#050505',
-                        border: '1px solid #fcd34d',
+                        border: '1px solid rgba(245, 158, 11, 0.35)',
                         borderRadius: '10px',
                         padding: '0.875rem 1rem',
                         display: 'flex',
@@ -1441,7 +1502,7 @@ export default function AdminPage() {
                 style={{ cursor: 'pointer', transition: 'transform 0.2s, box-shadow 0.2s' }}
                 title="Klik untuk melihat semua akun pelamar"
               >
-                <div className="stat-card-icon" style={{ background: 'rgba(45, 19, 75,0.1)', color: 'var(--white)' }}>
+                <div className="stat-card-icon" style={{ background: 'rgba(0, 18, 42,0.1)', color: 'var(--white)' }}>
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                 </div>
                 <div>
@@ -1501,7 +1562,7 @@ export default function AdminPage() {
                 style={{ cursor: 'pointer', transition: 'transform 0.2s, box-shadow 0.2s' }}
                 title="Klik untuk melihat peserta yang lolos seleksi berkas"
               >
-                <div className="stat-card-icon" style={{ background: 'rgba(45, 19, 75,0.15)', color: 'var(--white)' }}>
+                <div className="stat-card-icon" style={{ background: 'rgba(0, 18, 42,0.15)', color: 'var(--white)' }}>
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                 </div>
                 <div>
@@ -1597,8 +1658,8 @@ export default function AdminPage() {
                                 fontWeight: 700,
                                 padding: '2px 8px',
                                 borderRadius: '4px',
-                                background: currentStage === 'lolos' ? '#dcfce7' : currentStage === 'tidak_lolos' ? '#fee2e2' : '#f1f5f9',
-                                color: currentStage === 'lolos' ? '#166534' : currentStage === 'tidak_lolos' ? '#991b1b' : '#64748b'
+                                background: currentStage === 'lolos' ? 'rgba(34, 197, 94, 0.15)' : currentStage === 'tidak_lolos' ? 'rgba(239, 68, 68, 0.15)' : 'rgba(0, 145, 255, 0.12)',
+                                color: currentStage === 'lolos' ? '#4ade80' : currentStage === 'tidak_lolos' ? '#f87171' : '#38bdf8'
                               }}
                             >
                               {currentStage === 'lolos' ? 'Lolos Seleksi' : currentStage === 'tidak_lolos' ? 'Tidak Lolos' : 'Dalam Peninjauan'}
@@ -1729,7 +1790,7 @@ export default function AdminPage() {
                                 type="button"
                                 onClick={() => handleOpenChangePassword(u)}
                                 className="btn btn-sm"
-                                style={{ padding: '2px 7px', fontSize: '0.72rem', border: '1px solid var(--border)', background: '#050505', color: 'var(--white)', fontWeight: 600 }}
+                                style={{ padding: '3px 8px', fontSize: '0.72rem', border: '1px solid rgba(0, 145, 255, 0.35)', background: 'rgba(0, 145, 255, 0.12)', color: '#38bdf8', fontWeight: 600 }}
                                 title="Ubah Kata Sandi Calon Duta"
                               >
                                 Ubah
@@ -1792,7 +1853,7 @@ export default function AdminPage() {
                               {status === 'approved' && (
                                 <button 
                                   className="btn btn-sm" 
-                                  style={{ padding: '4px 8px', fontSize: '0.75rem', border: '1px solid var(--border)', color: '#e2e8f0' }}
+                                  style={{ padding: '4px 8px', fontSize: '0.75rem', border: '1px solid rgba(0, 145, 255, 0.3)', background: 'rgba(0, 145, 255, 0.08)', color: '#e2e8f0' }}
                                   onClick={() => handleRejectUser(u.email)}
                                 >
                                   Batalkan
@@ -1996,12 +2057,12 @@ export default function AdminPage() {
                             </span>
                           )}
                           {stage === 'tidak_lolos' && (
-                            <span className="badge" style={{ background: '#fee2e2', color: '#991b1b', border: '1px solid #fca5a5', fontWeight: 800 }}>
+                            <span className="badge" style={{ background: 'rgba(239, 68, 68, 0.15)', color: '#f87171', border: '1px solid rgba(239, 68, 68, 0.35)', fontWeight: 800 }}>
                               TIDAK LOLOS
                             </span>
                           )}
                           {stage === 'review' && (
-                            <span className="badge" style={{ background: '#fef3c7', color: '#92400e', border: '1px solid #fcd34d', fontWeight: 700 }}>
+                            <span className="badge" style={{ background: 'rgba(245, 158, 11, 0.15)', color: '#fbbf24', border: '1px solid rgba(245, 158, 11, 0.35)', fontWeight: 700 }}>
                               DALAM PENINJAUAN
                             </span>
                           )}
@@ -2096,7 +2157,7 @@ export default function AdminPage() {
                             ) : (
                               <button
                                 className="btn btn-sm"
-                                style={{ padding: '4px 8px', fontSize: '0.72rem', background: '#fee2e2', color: '#991b1b', border: '1px solid #fca5a5' }}
+                                style={{ padding: '4px 8px', fontSize: '0.72rem', background: 'rgba(239, 68, 68, 0.15)', color: '#f87171', border: '1px solid rgba(239, 68, 68, 0.35)' }}
                                 onClick={() => handleSetDossierStatus(item.id, 'review')}
                                 title="Kembalikan ke status peninjauan"
                               >
@@ -2143,7 +2204,7 @@ export default function AdminPage() {
                 className="btn btn-gold btn-sm" 
                 onClick={handleCmsSave} 
                 disabled={isSavingCms}
-                style={{ fontWeight: 700, padding: '0.55rem 1.5rem', display: 'inline-flex', alignItems: 'center', gap: '8px', boxShadow: hasUnsavedCms ? '0 0 0 3px rgba(104, 61, 151,0.3)' : 'none' }}
+                style={{ fontWeight: 700, padding: '0.55rem 1.5rem', display: 'inline-flex', alignItems: 'center', gap: '8px', boxShadow: hasUnsavedCms ? '0 0 0 3px rgba(0, 145, 255,0.3)' : 'none' }}
               >
                 {isSavingCms ? (
                   <svg className="animate-spin" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="12" cy="12" r="10" strokeOpacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10" /></svg>
@@ -2265,7 +2326,7 @@ export default function AdminPage() {
                                     position: 'absolute',
                                     bottom: '6px',
                                     left: '6px',
-                                    background: media.isVideo ? 'rgba(45, 19, 75, 0.9)' : 'rgba(15, 23, 42, 0.85)',
+                                    background: media.isVideo ? 'rgba(0, 18, 42, 0.9)' : 'rgba(15, 23, 42, 0.85)',
                                     color: '#fff',
                                     fontSize: '0.68rem',
                                     fontWeight: 700,
@@ -2389,7 +2450,7 @@ export default function AdminPage() {
                                 position: 'absolute',
                                 bottom: '6px',
                                 left: '6px',
-                                background: media.isVideo ? 'rgba(45, 19, 75, 0.9)' : 'rgba(15, 23, 42, 0.85)',
+                                background: media.isVideo ? 'rgba(0, 18, 42, 0.9)' : 'rgba(15, 23, 42, 0.85)',
                                 color: '#fff',
                                 fontSize: '0.68rem',
                                 fontWeight: 700,
@@ -2722,7 +2783,7 @@ export default function AdminPage() {
                                 position: 'absolute',
                                 bottom: '6px',
                                 left: '6px',
-                                background: media.isVideo ? 'rgba(45, 19, 75, 0.9)' : 'rgba(15, 23, 42, 0.85)',
+                                background: media.isVideo ? 'rgba(0, 18, 42, 0.9)' : 'rgba(15, 23, 42, 0.85)',
                                 color: '#fff',
                                 fontSize: '0.68rem',
                                 fontWeight: 700,
@@ -2929,7 +2990,7 @@ export default function AdminPage() {
                               : 'Publik'}
                           </span>
                           {!ann.active && (
-                            <span style={{ padding: '3px 8px', borderRadius: '4px', fontSize: '0.72rem', fontWeight: 700, background: '#fee2e2', color: '#991b1b' }}>
+                            <span style={{ padding: '3px 8px', borderRadius: '4px', fontSize: '0.72rem', fontWeight: 700, background: 'rgba(239, 68, 68, 0.15)', color: '#f87171', border: '1px solid rgba(239, 68, 68, 0.3)' }}>
                               Nonaktif
                             </span>
                           )}
@@ -3200,7 +3261,7 @@ export default function AdminPage() {
               {/* Toggle Tampilkan Finalis di Public View */}
               <div className="settings-card">
                 <div className="settings-card-header">
-                  <div className="settings-card-icon" style={{ background: 'rgba(104, 61, 151, 0.15)', color: 'var(--gold)' }}>
+                  <div className="settings-card-icon" style={{ background: 'rgba(0, 145, 255, 0.15)', color: 'var(--gold)' }}>
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                   </div>
                   <div>
@@ -3432,10 +3493,10 @@ export default function AdminPage() {
                       marginTop: '1rem',
                       padding: '1rem',
                       borderRadius: '12px',
-                      background: driveTestResult.success ? '#f0fdf4' : (driveTestResult.needsPermission ? '#fffbeb' : '#fef2f2'),
+                      background: driveTestResult.success ? 'rgba(34, 197, 94, 0.12)' : (driveTestResult.needsPermission ? 'rgba(245, 158, 11, 0.12)' : 'rgba(239, 68, 68, 0.12)'),
                       border: `1px solid ${driveTestResult.success ? '#bbf7d0' : (driveTestResult.needsPermission ? '#fde68a' : '#fecaca')}`,
                       borderLeft: `4px solid ${driveTestResult.success ? '#16a34a' : (driveTestResult.needsPermission ? '#d97706' : '#dc2626')}`,
-                      color: driveTestResult.success ? '#166534' : (driveTestResult.needsPermission ? '#92400e' : '#991b1b'),
+                      color: driveTestResult.success ? '#4ade80' : (driveTestResult.needsPermission ? '#fbbf24' : '#f87171'),
                       fontSize: '0.875rem'
                     }}>
                       <div style={{ fontWeight: 700, marginBottom: '0.35rem' }}>
@@ -3558,7 +3619,7 @@ export default function AdminPage() {
                   background: 'linear-gradient(135deg, #001f3f 0%, #0091ff 100%)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   fontSize: '1.85rem', fontWeight: 800, color: '#ffffff',
-                  boxShadow: '0 6px 18px rgba(45, 19, 75, 0.25)', flexShrink: 0
+                  boxShadow: '0 6px 18px rgba(0, 18, 42, 0.25)', flexShrink: 0
                 }}>
                   {mergedSelectedItem.namaLengkap?.charAt(0) || 'U'}
                 </div>
@@ -3647,7 +3708,7 @@ export default function AdminPage() {
                           type="button"
                           onClick={() => toggleRevealPassword(mergedSelectedItem.email)}
                           className="btn btn-sm"
-                          style={{ padding: '3px 8px', fontSize: '0.72rem', border: '1px solid var(--border)', background: '#050505' }}
+                          style={{ padding: '3px 8px', fontSize: '0.72rem', border: '1px solid rgba(0, 145, 255, 0.35)', background: 'rgba(0, 145, 255, 0.1)', color: 'var(--white)' }}
                         >
                           {revealedPasswords[mergedSelectedItem.email] ? 'Sembunyikan' : 'Lihat'}
                         </button>
@@ -3739,7 +3800,7 @@ export default function AdminPage() {
                           </div>
                         </div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexShrink: 0 }}>
-                          <span style={{ fontSize: '0.7rem', fontWeight: 700, padding: '2px 8px', borderRadius: '4px', background: doc.required ? '#fee2e2' : '#f1f5f9', color: doc.required ? '#991b1b' : '#64748b' }}>
+                          <span style={{ fontSize: '0.7rem', fontWeight: 700, padding: '2px 8px', borderRadius: '4px', background: doc.required ? 'rgba(239, 68, 68, 0.15)' : 'rgba(0, 145, 255, 0.12)', color: doc.required ? '#f87171' : '#38bdf8', border: doc.required ? '1px solid rgba(239, 68, 68, 0.3)' : '1px solid rgba(0, 145, 255, 0.25)' }}>
                             {doc.required ? 'Wajib' : doc.conditionalNote || 'Opsional'}
                           </span>
                         </div>
@@ -3790,9 +3851,9 @@ export default function AdminPage() {
                                   gap: '5px',
                                   padding: '4px 8px',
                                   borderRadius: '9999px',
-                                  background: '#fee2e2',
-                                  border: '1px solid #fca5a5',
-                                  color: '#991b1b',
+                                  background: 'rgba(239, 68, 68, 0.15)',
+                                  border: '1px solid rgba(239, 68, 68, 0.35)',
+                                  color: '#f87171',
                                   fontSize: '0.72rem',
                                   fontWeight: 700,
                                   animation: 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite'
@@ -3900,9 +3961,9 @@ export default function AdminPage() {
                         style={{
                           padding: '6px 14px',
                           borderRadius: '12px',
-                          border: mergedSelectedItem.finalistStatus === 'finalis' ? '1.5px solid #16a34a' : '1px solid #cbd5e1',
-                          background: mergedSelectedItem.finalistStatus === 'finalis' ? '#16a34a' : '#fff',
-                          color: mergedSelectedItem.finalistStatus === 'finalis' ? '#fff' : '#166534',
+                          border: mergedSelectedItem.finalistStatus === 'finalis' ? '1.5px solid #16a34a' : '1px solid rgba(0, 145, 255, 0.3)',
+                          background: mergedSelectedItem.finalistStatus === 'finalis' ? '#16a34a' : 'rgba(0, 18, 42, 0.8)',
+                          color: mergedSelectedItem.finalistStatus === 'finalis' ? '#fff' : '#4ade80',
                           fontWeight: 700,
                           fontSize: '0.8rem',
                           cursor: 'pointer'
@@ -3917,9 +3978,9 @@ export default function AdminPage() {
                         style={{
                           padding: '6px 14px',
                           borderRadius: '12px',
-                          border: mergedSelectedItem.finalistStatus === 'tidak_lolos' ? '1.5px solid #dc2626' : '1px solid #cbd5e1',
-                          background: mergedSelectedItem.finalistStatus === 'tidak_lolos' ? '#dc2626' : '#fff',
-                          color: mergedSelectedItem.finalistStatus === 'tidak_lolos' ? '#fff' : '#991b1b',
+                          border: mergedSelectedItem.finalistStatus === 'tidak_lolos' ? '1.5px solid #dc2626' : '1px solid rgba(0, 145, 255, 0.3)',
+                          background: mergedSelectedItem.finalistStatus === 'tidak_lolos' ? '#dc2626' : 'rgba(0, 18, 42, 0.8)',
+                          color: mergedSelectedItem.finalistStatus === 'tidak_lolos' ? '#fff' : '#f87171',
                           fontWeight: 700,
                           fontSize: '0.8rem',
                           cursor: 'pointer'
@@ -3989,7 +4050,7 @@ export default function AdminPage() {
                     <button
                       type="button"
                       className="btn"
-                      style={{ border: '1px solid var(--border)', background: '#050505', color: 'var(--white)', padding: '0.75rem 1.4rem', fontWeight: 600, borderRadius: '12px', cursor: 'pointer' }}
+                      style={{ border: '1px solid rgba(0, 145, 255, 0.35)', background: 'rgba(0, 18, 42, 0.7)', color: 'var(--white)', padding: '0.75rem 1.4rem', fontWeight: 600, borderRadius: '12px', cursor: 'pointer' }}
                       onClick={() => { handleSetDossierStatus(mergedSelectedItem.id, 'review', customMsg); }}
                     >
                       Atur Dalam Peninjauan
@@ -4359,7 +4420,7 @@ export default function AdminPage() {
         >
           <div style={{ position: 'relative', display: 'inline-flex' }}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-            {applicants.length > 0 && <span className="admin-bottom-badge">{applicants.length}</span>}
+            {combinedApplicants.length > 0 && <span className="admin-bottom-badge">{combinedApplicants.length}</span>}
           </div>
           <span>Berkas</span>
         </button>
@@ -4410,8 +4471,10 @@ export default function AdminPage() {
               width: '56px',
               height: '56px',
               borderRadius: '50%',
-              background: confirmModal.isDestructive ? '#fee2e2' : '#fef3c7',
-              color: confirmModal.isDestructive ? '#dc2626' : '#d97706',
+              background: confirmModal.isDestructive ? 'rgba(239, 68, 68, 0.15)' : 'rgba(245, 158, 11, 0.15)',
+              color: confirmModal.isDestructive ? '#f87171' : '#fbbf24',
+              border: confirmModal.isDestructive ? '1px solid rgba(239, 68, 68, 0.35)' : '1px solid rgba(245, 158, 11, 0.35)',
+              backdropFilter: 'blur(8px)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',

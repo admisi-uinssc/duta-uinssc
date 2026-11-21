@@ -782,7 +782,7 @@ export default function UserDashboard({ user, onLogout }) {
           justifyContent: 'space-between',
           flexShrink: 0,
           background: 'linear-gradient(180deg, var(--navy) 0%, #0f2436 100%)',
-          borderRight: '1px solid rgba(104, 61, 151, 0.2)',
+          borderRight: '1px solid rgba(0, 145, 255, 0.2)',
           boxShadow: '4px 0 24px rgba(0, 0, 0, 0.25)',
           zIndex: 40
         }}
@@ -792,18 +792,18 @@ export default function UserDashboard({ user, onLogout }) {
           <div
             style={{
               padding: '1.25rem 1.25rem',
-              borderBottom: '1px solid rgba(104, 61, 151, 0.15)',
+              borderBottom: '1px solid rgba(0, 145, 255, 0.15)',
               display: 'flex',
               alignItems: 'center',
               gap: '0.85rem',
-              background: 'rgba(45, 19, 75, 0.5)'
+              background: 'rgba(0, 18, 42, 0.5)'
             }}
           >
             <div style={{
               padding: '2px',
               borderRadius: '50%',
               background: 'linear-gradient(135deg, var(--gold), var(--blue-sky))',
-              boxShadow: '0 2px 8px rgba(104, 61, 151, 0.3)',
+              boxShadow: '0 2px 8px rgba(0, 145, 255, 0.3)',
               flexShrink: 0
             }}>
               <Image
@@ -842,8 +842,8 @@ export default function UserDashboard({ user, onLogout }) {
                 width: '100%',
                 padding: '0.7rem 0.85rem',
                 borderRadius: '12px',
-                border: activeTab === 'beranda' ? '1px solid rgba(104, 61, 151, 0.35)' : '1px solid transparent',
-                background: activeTab === 'beranda' ? 'linear-gradient(90deg, rgba(104, 61, 151, 0.2) 0%, rgba(104, 61, 151, 0.08) 100%)' : 'transparent',
+                border: activeTab === 'beranda' ? '1px solid rgba(0, 145, 255, 0.35)' : '1px solid transparent',
+                background: activeTab === 'beranda' ? 'linear-gradient(90deg, rgba(0, 145, 255, 0.2) 0%, rgba(0, 145, 255, 0.08) 100%)' : 'transparent',
                 color: activeTab === 'beranda' ? 'var(--blue-ice)' : '#cbd5e1',
                 fontWeight: activeTab === 'beranda' ? 600 : 500,
                 fontSize: '0.85rem',
@@ -866,8 +866,8 @@ export default function UserDashboard({ user, onLogout }) {
                 width: '100%',
                 padding: '0.7rem 0.85rem',
                 borderRadius: '12px',
-                border: activeTab === 'pendaftaran' ? '1px solid rgba(104, 61, 151, 0.35)' : '1px solid transparent',
-                background: activeTab === 'pendaftaran' ? 'linear-gradient(90deg, rgba(104, 61, 151, 0.2) 0%, rgba(104, 61, 151, 0.08) 100%)' : 'transparent',
+                border: activeTab === 'pendaftaran' ? '1px solid rgba(0, 145, 255, 0.35)' : '1px solid transparent',
+                background: activeTab === 'pendaftaran' ? 'linear-gradient(90deg, rgba(0, 145, 255, 0.2) 0%, rgba(0, 145, 255, 0.08) 100%)' : 'transparent',
                 color: activeTab === 'pendaftaran' ? 'var(--blue-ice)' : '#cbd5e1',
                 fontWeight: activeTab === 'pendaftaran' ? 600 : 500,
                 fontSize: '0.85rem',
@@ -902,8 +902,8 @@ export default function UserDashboard({ user, onLogout }) {
                 width: '100%',
                 padding: '0.7rem 0.85rem',
                 borderRadius: '12px',
-                border: activeTab === 'riwayat' ? '1px solid rgba(104, 61, 151, 0.35)' : '1px solid transparent',
-                background: activeTab === 'riwayat' ? 'linear-gradient(90deg, rgba(104, 61, 151, 0.2) 0%, rgba(104, 61, 151, 0.08) 100%)' : 'transparent',
+                border: activeTab === 'riwayat' ? '1px solid rgba(0, 145, 255, 0.35)' : '1px solid transparent',
+                background: activeTab === 'riwayat' ? 'linear-gradient(90deg, rgba(0, 145, 255, 0.2) 0%, rgba(0, 145, 255, 0.08) 100%)' : 'transparent',
                 color: activeTab === 'riwayat' ? 'var(--blue-ice)' : '#cbd5e1',
                 fontWeight: activeTab === 'riwayat' ? 600 : 500,
                 fontSize: '0.85rem',
@@ -941,8 +941,8 @@ export default function UserDashboard({ user, onLogout }) {
                 width: '100%',
                 padding: '0.7rem 0.85rem',
                 borderRadius: '12px',
-                border: activeTab === 'pengaturan' ? '1px solid rgba(104, 61, 151, 0.35)' : '1px solid transparent',
-                background: activeTab === 'pengaturan' ? 'linear-gradient(90deg, rgba(104, 61, 151, 0.2) 0%, rgba(104, 61, 151, 0.08) 100%)' : 'transparent',
+                border: activeTab === 'pengaturan' ? '1px solid rgba(0, 145, 255, 0.35)' : '1px solid transparent',
+                background: activeTab === 'pengaturan' ? 'linear-gradient(90deg, rgba(0, 145, 255, 0.2) 0%, rgba(0, 145, 255, 0.08) 100%)' : 'transparent',
                 color: activeTab === 'pengaturan' ? 'var(--blue-ice)' : '#cbd5e1',
                 fontWeight: activeTab === 'pengaturan' ? 600 : 500,
                 fontSize: '0.85rem',
@@ -958,7 +958,7 @@ export default function UserDashboard({ user, onLogout }) {
         </div>
 
         {/* User Card & Logout (Sidebar Footer) */}
-        <div style={{ padding: '1rem', borderTop: '1px solid rgba(104, 61, 151, 0.15)', background: 'rgba(15, 36, 54, 0.7)' }}>
+        <div style={{ padding: '1rem', borderTop: '1px solid rgba(0, 145, 255, 0.15)', background: 'rgba(15, 36, 54, 0.7)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.75rem' }}>
             <div
               style={{
@@ -1208,7 +1208,7 @@ export default function UserDashboard({ user, onLogout }) {
                   borderRadius: '12px',
                   padding: '1.5rem 1.75rem',
                   color: '#ffffff',
-                  boxShadow: '0 8px 24px rgba(45, 19, 75, 0.15)'
+                  boxShadow: '0 8px 24px rgba(0, 18, 42, 0.15)'
                 }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.75rem' }}>
                     <span style={{
@@ -1261,7 +1261,7 @@ export default function UserDashboard({ user, onLogout }) {
                   border: '1.5px solid var(--border)',
                   borderRadius: '16px',
                   padding: '1.5rem',
-                  boxShadow: '0 4px 18px rgba(104, 61, 151, 0.2)'
+                  boxShadow: '0 4px 18px rgba(0, 145, 255, 0.2)'
                 }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1rem', borderBottom: '1px solid var(--border)', paddingBottom: '0.75rem' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -1351,7 +1351,7 @@ export default function UserDashboard({ user, onLogout }) {
                                 triggerAlert('Gagal menyimpan foto profil: ' + err.message, 'danger');
                               }
                             }}
-                            className="btn btn-sm btn-accent"
+                            className="btn btn-sm btn-gold"
                             style={{ whiteSpace: 'nowrap', borderRadius: '12px', padding: '0 1rem' }}
                           >
                             Simpan Link
@@ -1407,16 +1407,16 @@ export default function UserDashboard({ user, onLogout }) {
               {/* STATUS TIDAK LOLOS KE FINAL (JIKA DITETAPKAN TIDAK LOLOS FINAL) */}
               {isNotFinalist && (
                 <div style={{
-                  background: '#fef2f2',
-                  border: '1.5px solid #fca5a5',
+                  background: 'rgba(239, 68, 68, 0.12)',
+                  border: '1.5px solid rgba(239, 68, 68, 0.35)',
                   borderRadius: '12px',
                   padding: '1.25rem 1.5rem',
-                  color: '#991b1b'
+                  color: '#f87171'
                 }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.5rem' }}>
                     <span style={{
-                      background: '#fee2e2',
-                      color: '#991b1b',
+                      background: 'rgba(239, 68, 68, 0.2)',
+                      color: '#fca5a5',
                       fontSize: '0.72rem',
                       fontWeight: 800,
                       padding: '3px 8px',
@@ -1506,25 +1506,25 @@ export default function UserDashboard({ user, onLogout }) {
                           </div>
                           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.75rem' }}>
                             {ann.date && (
-                              <div style={{ background: '#050505', padding: '0.75rem', borderRadius: '12px', border: '1px solid #dcfce7' }}>
+                              <div style={{ background: '#050505', padding: '0.75rem', borderRadius: '12px', border: '1px solid rgba(0, 145, 255, 0.3)' }}>
                                 <div style={{ fontSize: '0.7rem', textTransform: 'uppercase', color: '#4ade80', fontWeight: 700 }}>Hari & Tanggal</div>
                                 <div style={{ fontSize: '0.92rem', fontWeight: 800, color: 'var(--white)', marginTop: '2px' }}>{ann.date}</div>
                               </div>
                             )}
                             {ann.time && (
-                              <div style={{ background: '#050505', padding: '0.75rem', borderRadius: '12px', border: '1px solid #dcfce7' }}>
+                              <div style={{ background: '#050505', padding: '0.75rem', borderRadius: '12px', border: '1px solid rgba(0, 145, 255, 0.3)' }}>
                                 <div style={{ fontSize: '0.7rem', textTransform: 'uppercase', color: '#4ade80', fontWeight: 700 }}>Waktu</div>
                                 <div style={{ fontSize: '0.92rem', fontWeight: 800, color: 'var(--white)', marginTop: '2px' }}>{ann.time}</div>
                               </div>
                             )}
                             {ann.location && (
-                              <div style={{ background: '#050505', padding: '0.75rem', borderRadius: '12px', border: '1px solid #dcfce7' }}>
+                              <div style={{ background: '#050505', padding: '0.75rem', borderRadius: '12px', border: '1px solid rgba(0, 145, 255, 0.3)' }}>
                                 <div style={{ fontSize: '0.7rem', textTransform: 'uppercase', color: '#4ade80', fontWeight: 700 }}>Tempat / Lokasi</div>
                                 <div style={{ fontSize: '0.92rem', fontWeight: 800, color: 'var(--white)', marginTop: '2px' }}>{ann.location}</div>
                               </div>
                             )}
                             {ann.dressCode && (
-                              <div style={{ background: '#050505', padding: '0.75rem', borderRadius: '12px', border: '1px solid #dcfce7' }}>
+                              <div style={{ background: '#050505', padding: '0.75rem', borderRadius: '12px', border: '1px solid rgba(0, 145, 255, 0.3)' }}>
                                 <div style={{ fontSize: '0.7rem', textTransform: 'uppercase', color: '#4ade80', fontWeight: 700 }}>Dress Code</div>
                                 <div style={{ fontSize: '0.92rem', fontWeight: 800, color: 'var(--white)', marginTop: '2px' }}>{ann.dressCode}</div>
                               </div>
@@ -1973,7 +1973,7 @@ export default function UserDashboard({ user, onLogout }) {
               <div
                 className="registration-status-bar"
                 style={{
-                  background: isFinalist ? '#f0fdf4' : isRegistrationClosed ? '#fffbeb' : dossierStatus.bg,
+                  background: isFinalist ? 'rgba(34, 197, 94, 0.12)' : isRegistrationClosed ? 'rgba(245, 158, 11, 0.12)' : dossierStatus.bg,
                   border: `1.5px solid ${isFinalist ? '#86efac' : isRegistrationClosed ? '#fde68a' : dossierStatus.border}`,
                   padding: '1.25rem 1.5rem',
                   borderRadius: '12px',
@@ -2041,9 +2041,9 @@ export default function UserDashboard({ user, onLogout }) {
               {formAlert.show && (
                 <div
                   style={{
-                    background: formAlert.type === 'danger' ? '#fef2f2' : formAlert.type === 'success' ? '#f0fdf4' : '#eff6ff',
+                    background: formAlert.type === 'danger' ? 'rgba(239, 68, 68, 0.15)' : formAlert.type === 'success' ? 'rgba(34, 197, 94, 0.15)' : 'rgba(0, 145, 255, 0.15)',
                     border: `1.5px solid ${formAlert.type === 'danger' ? '#f87171' : formAlert.type === 'success' ? '#86efac' : '#93c5fd'}`,
-                    color: formAlert.type === 'danger' ? '#991b1b' : formAlert.type === 'success' ? '#166534' : '#1e40af',
+                    color: formAlert.type === 'danger' ? '#f87171' : formAlert.type === 'success' ? '#4ade80' : '#38bdf8',
                     padding: '1rem 1.25rem',
                     borderRadius: '10px',
                     marginBottom: '1.5rem',
@@ -2091,7 +2091,7 @@ export default function UserDashboard({ user, onLogout }) {
               >
                 {/* SECTION 1: DATA PRIBADI & MAHASISWA */}
                 <div className="user-form-section" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-                  <div style={{ borderBottom: '1.5px solid #f1f5f9', paddingBottom: '0.75rem' }}>
+                  <div style={{ borderBottom: '1px solid var(--border)', paddingBottom: '0.75rem' }}>
                     <h4 style={{ margin: '0 0 0.25rem', color: 'var(--white)', fontSize: '1.1rem', fontWeight: 700 }}>
                       1. Identitas Pribadi & Kemahasiswaan
                     </h4>
@@ -2165,7 +2165,7 @@ export default function UserDashboard({ user, onLogout }) {
 
                 {/* SECTION 2: DATA AKADEMIK & KONTAK */}
                 <div className="user-form-section" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-                  <div style={{ borderBottom: '1.5px solid #f1f5f9', paddingBottom: '0.75rem' }}>
+                  <div style={{ borderBottom: '1px solid var(--border)', paddingBottom: '0.75rem' }}>
                     <h4 style={{ margin: '0 0 0.25rem', color: 'var(--white)', fontSize: '1.1rem', fontWeight: 700 }}>
                       2. Data Akademik & Kontak Aktif
                     </h4>
@@ -2243,7 +2243,7 @@ export default function UserDashboard({ user, onLogout }) {
 
                 {/* DOKUMEN PERSYARATAN */}
                 <div className="user-form-section user-form-section-dossier" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-                  <div className="dossier-section-header" style={{ borderBottom: '1.5px solid #f1f5f9', paddingBottom: '0.75rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
+                  <div className="dossier-section-header" style={{ borderBottom: '1px solid var(--border)', paddingBottom: '0.75rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
                     <div>
                       <h4 style={{ margin: '0 0 0.25rem', color: 'var(--white)', fontSize: '1.1rem', fontWeight: 700 }}>
                         3. Berkas Dokumen Persyaratan
@@ -2252,7 +2252,7 @@ export default function UserDashboard({ user, onLogout }) {
                         Lampirkan dokumen resmi persyaratan seleksi Pemilihan Duta Kampus 2026.
                       </p>
                     </div>
-                    <span className="dossier-count-badge" style={{ fontSize: '0.8rem', fontWeight: 700, padding: '4px 12px', borderRadius: '6px', background: dossierStatus.isComplete ? '#dcfce7' : '#fef9c3', color: dossierStatus.isComplete ? '#166534' : '#854d0e' }}>
+                    <span className="dossier-count-badge" style={{ fontSize: '0.8rem', fontWeight: 700, padding: '4px 12px', borderRadius: '6px', background: dossierStatus.isComplete ? 'rgba(34, 197, 94, 0.15)' : 'rgba(245, 158, 11, 0.15)', color: dossierStatus.isComplete ? '#4ade80' : '#fbbf24', border: dossierStatus.isComplete ? '1px solid rgba(34, 197, 94, 0.35)' : '1px solid rgba(245, 158, 11, 0.35)' }}>
                       Terunggah: {dossierStatus.filledCount} / {DOSSIER_DOCUMENTS.length} Berkas
                     </span>
                   </div>
@@ -2270,7 +2270,7 @@ export default function UserDashboard({ user, onLogout }) {
                           key={doc.key}
                           className={`dossier-item-card ${isUploaded ? 'dossier-item-uploaded' : 'dossier-item-empty'}`}
                           style={{
-                            background: isUploaded ? '#f0fdf4' : '#f8fafc',
+                            background: isUploaded ? 'rgba(34, 197, 94, 0.08)' : 'rgba(0, 18, 42, 0.6)',
                             border: `1.5px solid ${isUploaded ? '#86efac' : isMandatory ? '#cbd5e1' : '#e2e8f0'}`,
                             borderRadius: '12px',
                             padding: '1.25rem',
@@ -2289,8 +2289,9 @@ export default function UserDashboard({ user, onLogout }) {
                                   fontWeight: 700,
                                   padding: '2px 8px',
                                   borderRadius: '4px',
-                                  background: isMandatory ? '#fee2e2' : '#f1f5f9',
-                                  color: isMandatory ? '#991b1b' : '#64748b'
+                                  background: isMandatory ? 'rgba(239, 68, 68, 0.15)' : 'rgba(0, 145, 255, 0.12)',
+                                  color: isMandatory ? '#f87171' : '#38bdf8',
+                                  border: isMandatory ? '1px solid rgba(239, 68, 68, 0.35)' : '1px solid rgba(0, 145, 255, 0.25)'
                                 }}
                               >
                                 {isMandatory ? 'Wajib' : doc.conditionalNote || 'Tidak Wajib'}
@@ -2316,9 +2317,9 @@ export default function UserDashboard({ user, onLogout }) {
                                 gap: '6px',
                                 padding: '4px 10px',
                                 borderRadius: '6px',
-                                background: '#fee2e2',
-                                border: '1px solid #fca5a5',
-                                color: '#991b1b',
+                                background: 'rgba(239, 68, 68, 0.15)',
+                                border: '1px solid rgba(239, 68, 68, 0.35)',
+                                color: '#f87171',
                                 fontSize: '0.75rem',
                                 fontWeight: 700,
                                 animation: 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite'
@@ -2333,9 +2334,9 @@ export default function UserDashboard({ user, onLogout }) {
                                 gap: '6px',
                                 padding: '4px 10px',
                                 borderRadius: '6px',
-                                background: '#fef3c7',
-                                border: '1px solid #fde68a',
-                                color: '#92400e',
+                                background: 'rgba(245, 158, 11, 0.15)',
+                                border: '1px solid rgba(245, 158, 11, 0.35)',
+                                color: '#fbbf24',
                                 fontSize: '0.75rem',
                                 fontWeight: 700,
                                 animation: 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite'
@@ -2473,7 +2474,7 @@ export default function UserDashboard({ user, onLogout }) {
                 </div>
 
                 {/* FORM ACTIONS */}
-                <div className="user-form-actions" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', paddingTop: '1rem', borderTop: '1px solid #f1f5f9' }}>
+                <div className="user-form-actions" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', paddingTop: '1rem', borderTop: '1px solid var(--border)' }}>
                   <button
                     type="button"
                     onClick={handleSaveDraft}
@@ -2555,7 +2556,7 @@ export default function UserDashboard({ user, onLogout }) {
                     ? undefined 
                     : selectionStage === 'tidak_lolos' 
                     ? undefined 
-                    : isSubmitted ? '#fffbeb' : '#f8fafc',
+                    : isSubmitted ? 'rgba(245, 158, 11, 0.12)' : 'rgba(0, 18, 42, 0.75)',
                   border: selectionStage === 'lolos' || selectionStage === 'tidak_lolos'
                     ? undefined
                     : `1.5px solid ${isSubmitted ? '#fde68a' : '#e2e8f0'}`,
@@ -2746,8 +2747,9 @@ export default function UserDashboard({ user, onLogout }) {
                               fontWeight: 700,
                               padding: '2px 8px',
                               borderRadius: '4px',
-                              background: step.isDone ? '#dcfce7' : step.isCurrent ? '#fef3c7' : '#f1f5f9',
-                              color: step.isDone ? '#166534' : step.isCurrent ? '#92400e' : '#64748b'
+                              background: step.isDone ? 'rgba(34, 197, 94, 0.15)' : step.isCurrent ? 'rgba(245, 158, 11, 0.15)' : 'rgba(0, 145, 255, 0.12)',
+                              color: step.isDone ? '#4ade80' : step.isCurrent ? '#fbbf24' : '#38bdf8',
+                              border: step.isDone ? '1px solid rgba(34, 197, 94, 0.35)' : step.isCurrent ? '1px solid rgba(245, 158, 11, 0.35)' : '1px solid rgba(0, 145, 255, 0.25)'
                             }}
                           >
                             {step.badge}
@@ -2775,7 +2777,7 @@ export default function UserDashboard({ user, onLogout }) {
                 }}
               >
                 <div style={{ marginBottom: '1.25rem' }}>
-                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(45, 19, 75, 0.08)', color: 'var(--white)', fontSize: '0.72rem', fontWeight: 700, padding: '3px 8px', borderRadius: '4px', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '8px' }}>
+                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(0, 18, 42, 0.08)', color: 'var(--white)', fontSize: '0.72rem', fontWeight: 700, padding: '3px 8px', borderRadius: '4px', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '8px' }}>
                     Akses Masuk Akun
                   </div>
                   <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--white)', margin: '0 0 6px 0' }}>
@@ -2794,9 +2796,9 @@ export default function UserDashboard({ user, onLogout }) {
                       marginBottom: '1.25rem',
                       fontSize: '0.85rem',
                       fontWeight: 500,
-                      background: emailMessage.type === 'success' ? '#f0fdf4' : '#fef2f2',
-                      color: emailMessage.type === 'success' ? '#166534' : '#991b1b',
-                      border: emailMessage.type === 'success' ? '1px solid #bbf7d0' : '1px solid #fecaca'
+                      background: emailMessage.type === 'success' ? 'rgba(34, 197, 94, 0.15)' : 'rgba(239, 68, 68, 0.15)',
+                      color: emailMessage.type === 'success' ? '#4ade80' : '#f87171',
+                      border: emailMessage.type === 'success' ? '1px solid rgba(34, 197, 94, 0.35)' : '1px solid rgba(239, 68, 68, 0.35)'
                     }}
                   >
                     {emailMessage.text}
@@ -2928,7 +2930,7 @@ export default function UserDashboard({ user, onLogout }) {
                 }}
               >
                 <div style={{ marginBottom: '1.25rem' }}>
-                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(104, 61, 151, 0.15)', color: 'var(--blue-dark)', fontSize: '0.72rem', fontWeight: 700, padding: '3px 8px', borderRadius: '4px', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '8px' }}>
+                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(0, 145, 255, 0.15)', color: 'var(--blue-dark)', fontSize: '0.72rem', fontWeight: 700, padding: '3px 8px', borderRadius: '4px', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '8px' }}>
                     Keamanan Sandi
                   </div>
                   <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--white)', margin: '0 0 6px 0' }}>
@@ -2947,9 +2949,9 @@ export default function UserDashboard({ user, onLogout }) {
                       marginBottom: '1.25rem',
                       fontSize: '0.85rem',
                       fontWeight: 500,
-                      background: passMessage.type === 'success' ? '#f0fdf4' : '#fef2f2',
-                      color: passMessage.type === 'success' ? '#166534' : '#991b1b',
-                      border: passMessage.type === 'success' ? '1px solid #bbf7d0' : '1px solid #fecaca'
+                      background: passMessage.type === 'success' ? 'rgba(34, 197, 94, 0.15)' : 'rgba(239, 68, 68, 0.15)',
+                      color: passMessage.type === 'success' ? '#4ade80' : '#f87171',
+                      border: passMessage.type === 'success' ? '1px solid rgba(34, 197, 94, 0.35)' : '1px solid rgba(239, 68, 68, 0.35)'
                     }}
                   >
                     {passMessage.text}
