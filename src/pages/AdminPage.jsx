@@ -1373,10 +1373,20 @@ export default function AdminPage() {
       <main className="admin-main" style={{ background: 'radial-gradient(circle at 85% 5%, rgba(0, 145, 255, 0.05) 0%, #000000 70%)' }} style={{ overflowY: 'auto', flex: 1, width: '100%' }}>
         {/* TOPBAR */}
         <div className="topbar">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.875rem' }}>
-            <h2>{pageTitles[page]}</h2>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', overflow: 'hidden' }}>
+            <div className="mobile-only" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexShrink: 0 }}>
+              <img src="/assets/logo-circle.png" alt="Logo" width="28" height="28" style={{ borderRadius: '50%' }} />
+            </div>
+            <div style={{ overflow: 'hidden' }}>
+              <h2 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: '#ffffff', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                {pageTitles[page]}
+              </h2>
+              <div className="mobile-only" style={{ fontSize: '0.65rem', color: 'var(--muted)', marginTop: '1px' }}>
+                Admin Portal PADUKA
+              </div>
+            </div>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexShrink: 0 }}>
             <button 
               className="btn btn-outline-gold btn-sm" 
               onClick={() => {
@@ -1386,16 +1396,16 @@ export default function AdminPage() {
                 showToast('Data pendaftar & akun berhasil disegarkan.');
               }}
               title="Segarkan data pendaftar & akun terkini"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.78rem', padding: '5px 10px' }}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '0.75rem', padding: '4px 8px' }}
             >
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-              <span>Sinkron Data</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+              <span>Sinkron</span>
             </button>
-            <div className="admin-badge"><span className="admin-dot"></span>Administrator</div>
+            <div className="admin-badge desktop-only"><span className="admin-dot"></span>Administrator</div>
             <button 
               className="btn btn-sm mobile-only" 
               onClick={handleLogout}
-              style={{ background: 'rgba(239, 68, 68, 0.1)', color: '#ef4444', border: '1px solid rgba(239, 68, 68, 0.2)', padding: '4px 10px' }}
+              style={{ background: 'rgba(239, 68, 68, 0.15)', color: '#fca5a5', border: '1px solid rgba(239, 68, 68, 0.3)', padding: '4px 8px', fontSize: '0.75rem' }}
             >
               Keluar
             </button>
@@ -3613,7 +3623,7 @@ export default function AdminPage() {
               flexWrap: 'wrap',
               gap: '1.5rem'
             }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', minWidth: '300px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', minWidth: '0', maxWidth: '100%' }}>
                 <div style={{
                   width: 76, height: 76, borderRadius: '50%',
                   background: 'linear-gradient(135deg, #001f3f 0%, #0091ff 100%)',
@@ -3643,7 +3653,7 @@ export default function AdminPage() {
               </div>
 
               {/* Completeness Indicator Widget */}
-              <div style={{ background: '#000000', border: '1px solid var(--border)', borderRadius: '12px', padding: '1.125rem 1.5rem', minWidth: '260px' }}>
+              <div style={{ background: '#000000', border: '1px solid var(--border)', borderRadius: '12px', padding: '1.125rem 1.5rem', minWidth: '0', maxWidth: '100%' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
                   <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--white)' }}>Kelengkapan Berkas</span>
                   <span style={{ fontSize: '0.95rem', fontWeight: 800, color: selectedDossier.color }}>

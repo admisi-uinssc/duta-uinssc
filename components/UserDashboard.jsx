@@ -769,8 +769,8 @@ export default function UserDashboard({ user, onLogout }) {
       <aside 
         className="user-dashboard-sidebar"
         style={{
-          width: '270px',
-          minWidth: '270px',
+          width: '248px',
+          minWidth: '248px',
           height: '100vh',
           maxHeight: '100vh',
           overflowY: 'auto',
@@ -781,9 +781,9 @@ export default function UserDashboard({ user, onLogout }) {
           flexDirection: 'column',
           justifyContent: 'space-between',
           flexShrink: 0,
-          background: 'linear-gradient(180deg, var(--navy) 0%, #0f2436 100%)',
-          borderRight: '1px solid rgba(0, 145, 255, 0.2)',
-          boxShadow: '4px 0 24px rgba(0, 0, 0, 0.25)',
+          background: 'rgba(0, 10, 24, 0.98)',
+          borderRight: '1px solid var(--border)',
+          boxShadow: '4px 0 24px rgba(0, 0, 0, 0.35)',
           zIndex: 40
         }}
       >
@@ -792,11 +792,11 @@ export default function UserDashboard({ user, onLogout }) {
           <div
             style={{
               padding: '1.25rem 1.25rem',
-              borderBottom: '1px solid rgba(0, 145, 255, 0.15)',
+              borderBottom: '1px solid var(--border)',
               display: 'flex',
               alignItems: 'center',
               gap: '0.85rem',
-              background: 'rgba(0, 18, 42, 0.5)'
+              background: 'transparent'
             }}
           >
             <div style={{
@@ -844,7 +844,7 @@ export default function UserDashboard({ user, onLogout }) {
                 borderRadius: '12px',
                 border: activeTab === 'beranda' ? '1px solid rgba(0, 145, 255, 0.35)' : '1px solid transparent',
                 background: activeTab === 'beranda' ? 'linear-gradient(90deg, rgba(0, 145, 255, 0.2) 0%, rgba(0, 145, 255, 0.08) 100%)' : 'transparent',
-                color: activeTab === 'beranda' ? 'var(--blue-ice)' : '#cbd5e1',
+                color: activeTab === 'beranda' ? '#ffffff' : 'var(--muted)',
                 fontWeight: activeTab === 'beranda' ? 600 : 500,
                 fontSize: '0.85rem',
                 cursor: 'pointer',
@@ -868,7 +868,7 @@ export default function UserDashboard({ user, onLogout }) {
                 borderRadius: '12px',
                 border: activeTab === 'pendaftaran' ? '1px solid rgba(0, 145, 255, 0.35)' : '1px solid transparent',
                 background: activeTab === 'pendaftaran' ? 'linear-gradient(90deg, rgba(0, 145, 255, 0.2) 0%, rgba(0, 145, 255, 0.08) 100%)' : 'transparent',
-                color: activeTab === 'pendaftaran' ? 'var(--blue-ice)' : '#cbd5e1',
+                color: activeTab === 'pendaftaran' ? '#ffffff' : 'var(--muted)',
                 fontWeight: activeTab === 'pendaftaran' ? 600 : 500,
                 fontSize: '0.85rem',
                 cursor: 'pointer',
@@ -904,7 +904,7 @@ export default function UserDashboard({ user, onLogout }) {
                 borderRadius: '12px',
                 border: activeTab === 'riwayat' ? '1px solid rgba(0, 145, 255, 0.35)' : '1px solid transparent',
                 background: activeTab === 'riwayat' ? 'linear-gradient(90deg, rgba(0, 145, 255, 0.2) 0%, rgba(0, 145, 255, 0.08) 100%)' : 'transparent',
-                color: activeTab === 'riwayat' ? 'var(--blue-ice)' : '#cbd5e1',
+                color: activeTab === 'riwayat' ? '#ffffff' : 'var(--muted)',
                 fontWeight: activeTab === 'riwayat' ? 600 : 500,
                 fontSize: '0.85rem',
                 cursor: 'pointer',
@@ -943,7 +943,7 @@ export default function UserDashboard({ user, onLogout }) {
                 borderRadius: '12px',
                 border: activeTab === 'pengaturan' ? '1px solid rgba(0, 145, 255, 0.35)' : '1px solid transparent',
                 background: activeTab === 'pengaturan' ? 'linear-gradient(90deg, rgba(0, 145, 255, 0.2) 0%, rgba(0, 145, 255, 0.08) 100%)' : 'transparent',
-                color: activeTab === 'pengaturan' ? 'var(--blue-ice)' : '#cbd5e1',
+                color: activeTab === 'pengaturan' ? '#ffffff' : 'var(--muted)',
                 fontWeight: activeTab === 'pengaturan' ? 600 : 500,
                 fontSize: '0.85rem',
                 cursor: 'pointer',
@@ -958,7 +958,7 @@ export default function UserDashboard({ user, onLogout }) {
         </div>
 
         {/* User Card & Logout (Sidebar Footer) */}
-        <div style={{ padding: '1rem', borderTop: '1px solid rgba(0, 145, 255, 0.15)', background: 'rgba(15, 36, 54, 0.7)' }}>
+        <div style={{ padding: '0.875rem 0.75rem', borderTop: '1px solid var(--border)', background: 'transparent' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.75rem' }}>
             <div
               style={{
