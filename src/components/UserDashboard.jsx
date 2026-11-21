@@ -1203,17 +1203,18 @@ export default function UserDashboard({ user, onLogout }) {
               {/* STATUS TERPILIH SEBAGAI FINALIS (JIKA STATUS FINALIS ON) */}
               {isFinalist && (
                 <div style={{
-                  background: 'linear-gradient(135deg, var(--navy) 0%, #0d2233 100%)',
-                  border: '1.5px solid var(--gold)',
+                  background: 'linear-gradient(135deg, rgba(0, 24, 56, 0.85) 0%, rgba(2, 9, 22, 0.95) 100%)',
+                  border: '1.5px solid rgba(0, 145, 255, 0.35)',
                   borderRadius: '12px',
                   padding: '1.5rem 1.75rem',
                   color: '#ffffff',
-                  boxShadow: '0 8px 24px rgba(0, 18, 42, 0.15)'
+                  boxShadow: '0 8px 24px rgba(0, 145, 255, 0.12)'
                 }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.75rem' }}>
                     <span style={{
-                      background: 'var(--gold)',
-                      color: 'var(--white)',
+                      background: 'rgba(0, 145, 255, 0.2)',
+                      color: '#38bdf8',
+                      border: '1px solid rgba(0, 145, 255, 0.4)',
                       fontSize: '0.75rem',
                       fontWeight: 800,
                       padding: '3px 10px',
@@ -1237,7 +1238,7 @@ export default function UserDashboard({ user, onLogout }) {
                       href={cmsData?.contacts?.whatsappUrl || 'https://wa.me/6285122927628'}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn btn-sm btn-accent"
+                      className="btn btn-sm btn-gold"
                       style={{ textDecoration: 'none', padding: '0.45rem 1rem', fontSize: '0.82rem', fontWeight: 700, borderRadius: '4px' }}
                     >
                       Hubungi Panitia
@@ -1246,7 +1247,7 @@ export default function UserDashboard({ user, onLogout }) {
                       type="button"
                       onClick={() => setActiveTab('pendaftaran')}
                       className="btn btn-sm btn-outline-gold"
-                      style={{ padding: '0.45rem 1rem', fontSize: '0.82rem', fontWeight: 700, borderRadius: '4px', color: 'var(--blue-ice)', borderColor: 'var(--gold)' }}
+                      style={{ padding: '0.45rem 1rem', fontSize: '0.82rem', fontWeight: 700, borderRadius: '4px', color: '#ffffff', borderColor: 'rgba(0, 145, 255, 0.35)' }}
                     >
                       Kelola Foto Profil Finalis
                     </button>

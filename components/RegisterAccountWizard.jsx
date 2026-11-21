@@ -231,9 +231,9 @@ export default function RegisterAccountWizard({ onSwitchToLogin }) {
       <div className="closed-container" style={{
         padding: '1.75rem 1.25rem',
         textAlign: 'center',
-        background: '#ffffff',
+        background: '#050505',
         borderRadius: '14px',
-        border: '1px solid rgba(196, 158, 89, 0.3)',
+        border: '1px solid rgba(0, 145, 255, 0.3)',
         boxShadow: '0 4px 20px rgba(10, 25, 47, 0.06)',
         width: '100%',
         boxSizing: 'border-box'
@@ -250,7 +250,7 @@ export default function RegisterAccountWizard({ onSwitchToLogin }) {
         <h3 style={{
           fontSize: '1.2rem',
           fontWeight: 700,
-          color: 'var(--navy)',
+          color: 'var(--white)',
           marginBottom: '0.65rem',
           lineHeight: 1.35
         }}>
@@ -259,7 +259,7 @@ export default function RegisterAccountWizard({ onSwitchToLogin }) {
 
         <p style={{
           fontSize: '0.88rem',
-          color: '#475569',
+          color: 'var(--muted)',
           lineHeight: 1.6,
           maxWidth: '460px',
           margin: '0 auto 1.25rem'
@@ -270,15 +270,15 @@ export default function RegisterAccountWizard({ onSwitchToLogin }) {
         {/* Cek Nomor Pendaftaran Form */}
         <div className="token-box-wrapper" style={{
           padding: '1rem',
-          background: '#f8fafc',
+          background: '#000000',
           borderRadius: '10px',
-          border: '1px solid #e2e8f0',
+          border: '1px solid var(--border)',
           marginBottom: '1.25rem',
           textAlign: 'left',
           width: '100%',
           boxSizing: 'border-box'
         }}>
-          <div style={{ fontWeight: 700, color: 'var(--navy)', fontSize: '0.88rem', marginBottom: '8px' }}>
+          <div style={{ fontWeight: 700, color: 'var(--white)', fontSize: '0.88rem', marginBottom: '8px' }}>
             Cek Nomor Pendaftaran
           </div>
 
@@ -341,7 +341,7 @@ export default function RegisterAccountWizard({ onSwitchToLogin }) {
             {tokenSuccess && (
               <div style={{
                 fontSize: '0.78rem',
-                color: '#15803d',
+                color: '#4ade80',
                 background: '#f0fdf4',
                 border: '1px solid #bbf7d0',
                 padding: '6px 10px',
@@ -355,16 +355,16 @@ export default function RegisterAccountWizard({ onSwitchToLogin }) {
 
         <div className="info-box-wrapper" style={{
           padding: '0.9rem',
-          background: '#f8fafc',
+          background: '#000000',
           borderRadius: '10px',
-          border: '1px solid #e2e8f0',
+          border: '1px solid var(--border)',
           fontSize: '0.82rem',
-          color: '#334155',
+          color: 'var(--white)',
           lineHeight: 1.55,
           marginBottom: '1.25rem',
           textAlign: 'left'
         }}>
-          <div style={{ fontWeight: 700, color: 'var(--navy)', marginBottom: '4px' }}>
+          <div style={{ fontWeight: 700, color: 'var(--white)', marginBottom: '4px' }}>
             Bagi Calon Duta yang Sudah Mendaftar:
           </div>
           Silakan masuk ke akun Anda untuk mengecek kelengkapan berkas dan melihat informasi pengumuman tahap berikutnya.
@@ -378,10 +378,11 @@ export default function RegisterAccountWizard({ onSwitchToLogin }) {
             style={{
               width: '100%',
               padding: '0.8rem',
-              borderRadius: '8px',
+              borderRadius: '9999px',
               fontWeight: 700,
               fontSize: '0.88rem',
-              justifyContent: 'center'
+              justifyContent: 'center',
+              boxShadow: '0 4px 16px rgba(219, 31, 38, 0.45)'
             }}
           >
             Masuk ke Akun Peserta
@@ -392,7 +393,7 @@ export default function RegisterAccountWizard({ onSwitchToLogin }) {
               padding: '0.65rem',
               borderRadius: '8px',
               fontSize: '0.82rem',
-              color: 'var(--text-mid)',
+              color: '#e2e8f0',
               textDecoration: 'none',
               fontWeight: 600,
               display: 'block'
@@ -410,10 +411,10 @@ export default function RegisterAccountWizard({ onSwitchToLogin }) {
       {/* 2-Step Simple Header Tracker */}
       <div style={{ marginBottom: '1.25rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.5rem', flexWrap: 'wrap', gap: '4px' }}>
-          <span style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--navy)' }}>
+          <span style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--white)' }}>
             Formulir Pendaftaran Akun
           </span>
-          <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-mid)' }}>
+          <span style={{ fontSize: '0.8rem', fontWeight: 600, color: '#e2e8f0' }}>
             Langkah {step} dari 2
           </span>
         </div>
@@ -452,10 +453,10 @@ export default function RegisterAccountWizard({ onSwitchToLogin }) {
       {step === 1 && (
         <form onSubmit={handleNextToStep2} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
           <div style={{ borderBottom: '1px solid var(--border-soft)', paddingBottom: '0.75rem' }}>
-            <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--navy)', margin: 0 }}>
+            <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--white)', margin: 0 }}>
               Informasi Akun
             </h3>
-            <p style={{ fontSize: '0.825rem', color: 'var(--text-mid)', margin: '0.25rem 0 0 0' }}>
+            <p style={{ fontSize: '0.825rem', color: '#e2e8f0', margin: '0.25rem 0 0 0' }}>
               Masukkan alamat email aktif dan kata sandi akun pendaftar.
             </p>
           </div>
@@ -463,7 +464,7 @@ export default function RegisterAccountWizard({ onSwitchToLogin }) {
           {/* Email Field with smart validation */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <label htmlFor={emailInputId} style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--navy)' }}>
+              <label htmlFor={emailInputId} style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--white)' }}>
                 Alamat Email <span style={{ color: '#dc2626' }}>*</span>
               </label>
               {email.trim() && (
@@ -505,7 +506,7 @@ export default function RegisterAccountWizard({ onSwitchToLogin }) {
             {errors.email ? (
               <span style={{ fontSize: '0.78rem', color: '#dc2626' }}>{errors.email}</span>
             ) : (
-              <span style={{ fontSize: '0.75rem', color: 'var(--text-light)' }}>
+              <span style={{ fontSize: '0.75rem', color: '#cbd5e1' }}>
                 Gunakan alamat email aktif.
               </span>
             )}
@@ -513,7 +514,7 @@ export default function RegisterAccountWizard({ onSwitchToLogin }) {
 
           {/* Password Field */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-            <label htmlFor={passwordInputId} style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--navy)' }}>
+            <label htmlFor={passwordInputId} style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--white)' }}>
               Kata Sandi <span style={{ color: '#dc2626' }}>*</span>
             </label>
             <div style={{ position: 'relative' }}>
@@ -544,7 +545,7 @@ export default function RegisterAccountWizard({ onSwitchToLogin }) {
                 onClick={() => setShowPassword(!showPassword)}
                 style={{
                   position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)',
-                  background: 'none', border: 'none', color: 'var(--text-mid)', cursor: 'pointer',
+                  background: 'none', border: 'none', color: '#e2e8f0', cursor: 'pointer',
                   fontSize: '0.78rem', fontWeight: 600
                 }}
               >
@@ -559,14 +560,14 @@ export default function RegisterAccountWizard({ onSwitchToLogin }) {
           {/* Confirm Password Field */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <label htmlFor={confirmPasswordInputId} style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--navy)' }}>
+              <label htmlFor={confirmPasswordInputId} style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--white)' }}>
                 Konfirmasi Kata Sandi <span style={{ color: '#dc2626' }}>*</span>
               </label>
               {confirmPassword && (
                 <span style={{ 
                   fontSize: '0.74rem', 
                   fontWeight: 600, 
-                  color: password === confirmPassword ? '#15803d' : '#dc2626' 
+                  color: password === confirmPassword ? '#4ade80' : '#f87171' 
                 }}>
                   {password === confirmPassword ? 'Kata sandi cocok' : 'Belum cocok'}
                 </span>
@@ -600,7 +601,7 @@ export default function RegisterAccountWizard({ onSwitchToLogin }) {
                 onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                 style={{
                   position: 'absolute', right: '10px', top: '50%', transform: 'translateY(-50%)',
-                  background: 'none', border: 'none', color: 'var(--text-mid)', cursor: 'pointer',
+                  background: 'none', border: 'none', color: '#e2e8f0', cursor: 'pointer',
                   fontSize: '0.78rem', fontWeight: 600
                 }}
               >
@@ -619,10 +620,11 @@ export default function RegisterAccountWizard({ onSwitchToLogin }) {
             style={{
               width: '100%',
               marginTop: '0.5rem',
-              borderRadius: '8px',
-              padding: '0.85rem',
+              borderRadius: '9999px',
+              padding: '0.85rem 1.5rem',
               fontSize: '0.95rem',
               fontWeight: 600,
+              boxShadow: '0 4px 16px rgba(0, 145, 255, 0.35)', background: '#0091ff', border: '1px solid #0091ff',
             }}
           >
             Lanjut ke Informasi Pribadi
@@ -634,17 +636,17 @@ export default function RegisterAccountWizard({ onSwitchToLogin }) {
       {step === 2 && (
         <form onSubmit={handleFinalSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
           <div style={{ borderBottom: '1px solid var(--border-soft)', paddingBottom: '0.75rem' }}>
-            <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--navy)', margin: 0 }}>
+            <h3 style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--white)', margin: 0 }}>
               Informasi Pribadi
             </h3>
-            <p style={{ fontSize: '0.825rem', color: 'var(--text-mid)', margin: '0.25rem 0 0 0' }}>
+            <p style={{ fontSize: '0.825rem', color: '#e2e8f0', margin: '0.25rem 0 0 0' }}>
               Lengkapi data identitas calon pendaftar sesuai dengan data akademik.
             </p>
           </div>
 
           {/* Kewarganegaraan */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-            <label htmlFor={kewarganegaraanSelectId} style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--navy)' }}>
+            <label htmlFor={kewarganegaraanSelectId} style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--white)' }}>
               Kewarganegaraan <span style={{ color: '#dc2626' }}>*</span>
             </label>
             <select
@@ -666,7 +668,7 @@ export default function RegisterAccountWizard({ onSwitchToLogin }) {
 
           {/* Nama Lengkap */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-            <label htmlFor={namaInputId} style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--navy)' }}>
+            <label htmlFor={namaInputId} style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--white)' }}>
               Nama Lengkap <span style={{ color: '#dc2626' }}>*</span>
             </label>
             <input
@@ -690,7 +692,7 @@ export default function RegisterAccountWizard({ onSwitchToLogin }) {
 
           {/* NIM */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-            <label htmlFor={nimInputId} style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--navy)' }}>
+            <label htmlFor={nimInputId} style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--white)' }}>
               Nomor Induk Mahasiswa (NIM) <span style={{ color: '#dc2626' }}>*</span>
             </label>
             <input
@@ -714,7 +716,7 @@ export default function RegisterAccountWizard({ onSwitchToLogin }) {
 
           {/* Fakultas Dropdown */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-            <label htmlFor={fakultasSelectId} style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--navy)' }}>
+            <label htmlFor={fakultasSelectId} style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--white)' }}>
               Fakultas <span style={{ color: '#dc2626' }}>*</span>
             </label>
             <select
@@ -740,7 +742,7 @@ export default function RegisterAccountWizard({ onSwitchToLogin }) {
 
           {/* Jurusan / Program Studi Dropdown (Dinamis sesuai fakultas) */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-            <label htmlFor={jurusanSelectId} style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--navy)' }}>
+            <label htmlFor={jurusanSelectId} style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--white)' }}>
               Program Studi / Jurusan <span style={{ color: '#dc2626' }}>*</span>
             </label>
             <select
@@ -775,7 +777,7 @@ export default function RegisterAccountWizard({ onSwitchToLogin }) {
 
           {/* Semester Saat Ini */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-            <label htmlFor={semesterSelectId} style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--navy)' }}>
+            <label htmlFor={semesterSelectId} style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--white)' }}>
               Semester Saat Ini <span style={{ color: '#dc2626' }}>*</span>
             </label>
             <select
@@ -807,7 +809,7 @@ export default function RegisterAccountWizard({ onSwitchToLogin }) {
           {/* Tempat Lahir & Tanggal Lahir in 2 columns */}
           <div className="wizard-two-cols" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '0.75rem' }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-              <label htmlFor={tempatLahirInputId} style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--navy)' }}>
+              <label htmlFor={tempatLahirInputId} style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--white)' }}>
                 Tempat Lahir <span style={{ color: '#dc2626' }}>*</span>
               </label>
               <input
@@ -830,7 +832,7 @@ export default function RegisterAccountWizard({ onSwitchToLogin }) {
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-              <label htmlFor={tanggalLahirInputId} style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--navy)' }}>
+              <label htmlFor={tanggalLahirInputId} style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--white)' }}>
                 Tanggal Lahir <span style={{ color: '#dc2626' }}>*</span>
               </label>
               <input
@@ -854,7 +856,7 @@ export default function RegisterAccountWizard({ onSwitchToLogin }) {
 
           {/* Jenis Kelamin */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-            <label style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--navy)' }}>
+            <label style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--white)' }}>
               Jenis Kelamin <span style={{ color: '#dc2626' }}>*</span>
             </label>
             <div className="wizard-two-cols" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '0.75rem' }}>
@@ -862,7 +864,7 @@ export default function RegisterAccountWizard({ onSwitchToLogin }) {
                 display: 'flex', alignItems: 'center', gap: '0.5rem',
                 padding: '0.75rem 1rem', borderRadius: '8px',
                 border: `1px solid ${jenisKelamin === 'Laki-laki' ? 'var(--gold)' : 'var(--border)'}`,
-                background: jenisKelamin === 'Laki-laki' ? 'rgba(196,158,89,0.06)' : 'var(--bg)',
+                background: jenisKelamin === 'Laki-laki' ? 'rgba(0, 145, 255,0.06)' : 'var(--bg)',
                 cursor: 'pointer', fontSize: '0.88rem', fontWeight: 500, boxSizing: 'border-box'
               }}>
                 <input
@@ -880,7 +882,7 @@ export default function RegisterAccountWizard({ onSwitchToLogin }) {
                 display: 'flex', alignItems: 'center', gap: '0.5rem',
                 padding: '0.75rem 1rem', borderRadius: '8px',
                 border: `1px solid ${jenisKelamin === 'Perempuan' ? 'var(--gold)' : 'var(--border)'}`,
-                background: jenisKelamin === 'Perempuan' ? 'rgba(196,158,89,0.06)' : 'var(--bg)',
+                background: jenisKelamin === 'Perempuan' ? 'rgba(0, 145, 255,0.06)' : 'var(--bg)',
                 cursor: 'pointer', fontSize: '0.88rem', fontWeight: 500, boxSizing: 'border-box'
               }}>
                 <input
@@ -929,7 +931,7 @@ export default function RegisterAccountWizard({ onSwitchToLogin }) {
       )}
 
       {/* Switch to Login Link */}
-      <div style={{ textAlign: 'center', marginTop: '1.5rem', fontSize: '0.85rem', color: 'var(--text-mid)' }}>
+      <div style={{ textAlign: 'center', marginTop: '1.5rem', fontSize: '0.85rem', color: '#e2e8f0' }}>
         Sudah memiliki akun?{' '}
         <button
           type="button"

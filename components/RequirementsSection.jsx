@@ -37,14 +37,14 @@ export default function RequirementsSection() {
         
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '2rem', marginBottom: '3rem' }}>
           {/* KRITERIA UMUM */}
-          <div style={{ background: '#ffffff', borderRadius: '16px', border: '1px solid #e2e8f0', padding: '2rem', boxShadow: '0 4px 20px rgba(0,0,0,0.03)' }}>
+          <div style={{ background: '#050505', borderRadius: '16px', border: '1px solid var(--border)', padding: '2rem', boxShadow: '0 4px 20px rgba(0,0,0,0.03)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '1.25rem' }}>
               <div style={{ width: '10px', height: '10px', borderRadius: '50%', background: 'var(--gold)' }} />
-              <h3 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 800, color: 'var(--navy)' }}>Kriteria Umum Peserta</h3>
+              <h3 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 800, color: 'var(--white)' }}>Kriteria Umum Peserta</h3>
             </div>
             <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
               {generalCriteria.map((crit, i) => (
-                <li key={i} style={{ display: 'flex', gap: '10px', alignItems: 'flex-start', fontSize: '0.9rem', color: '#475569', lineHeight: 1.5 }}>
+                <li key={i} style={{ display: 'flex', gap: '10px', alignItems: 'flex-start', fontSize: '0.9rem', color: 'var(--muted)', lineHeight: 1.5 }}>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: '2px' }}><polyline points="20 6 9 17 4 12" /></svg>
                   <span>{crit}</span>
                 </li>
@@ -53,19 +53,19 @@ export default function RequirementsSection() {
           </div>
 
           {/* 10 BERKAS DOKUMEN */}
-          <div style={{ background: '#ffffff', borderRadius: '16px', border: '1px solid #e2e8f0', padding: '2rem', boxShadow: '0 4px 20px rgba(0,0,0,0.03)' }}>
+          <div style={{ background: '#050505', borderRadius: '16px', border: '1px solid var(--border)', padding: '2rem', boxShadow: '0 4px 20px rgba(0,0,0,0.03)' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '1.25rem' }}>
               <div style={{ width: '10px', height: '10px', borderRadius: '50%', background: 'var(--navy)' }} />
-              <h3 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 800, color: 'var(--navy)' }}>10 Berkas Dokumen Persyaratan</h3>
+              <h3 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 800, color: 'var(--white)' }}>10 Berkas Dokumen Persyaratan</h3>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', maxHeight: '420px', overflowY: 'auto', paddingRight: '4px' }}>
               {documentList.map((doc, i) => (
-                <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px', padding: '0.6rem 0.75rem', background: '#f8fafc', borderRadius: '8px', border: '1px solid #f1f5f9' }}>
+                <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px', padding: '0.6rem 0.75rem', background: '#000000', borderRadius: '8px', border: '1px solid #f1f5f9' }}>
                   <div>
-                    <div style={{ fontSize: '0.875rem', fontWeight: 700, color: 'var(--navy)' }}>
+                    <div style={{ fontSize: '0.875rem', fontWeight: 700, color: 'var(--white)' }}>
                       {i + 1}. {doc.title}
                     </div>
-                    <div style={{ fontSize: '0.75rem', color: '#64748b', marginTop: '2px' }}>
+                    <div style={{ fontSize: '0.75rem', color: 'var(--white)', marginTop: '2px' }}>
                       {doc.note}
                     </div>
                   </div>
@@ -88,7 +88,7 @@ export default function RequirementsSection() {
           </div>
         </div>
 
-        <div className="req-cta text-center" style={{ background: 'var(--navy)', color: '#fff', borderRadius: '16px', padding: '2.5rem 2rem', maxWidth: '780px', margin: '0 auto' }}>
+        <div className="req-cta text-center" style={{ background: 'linear-gradient(180deg, rgba(12, 28, 52, 0.7) 0%, rgba(2, 9, 22, 0.95) 100%)', border: '1px solid rgba(0, 145, 255, 0.28)', color: '#fff', borderRadius: '16px', padding: '2.5rem 2rem', maxWidth: '780px', margin: '0 auto', boxShadow: '0 8px 30px rgba(0, 0, 0, 0.6)' }}>
           <h3 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#fff', marginBottom: '0.5rem' }}>Siap Menjadi Representasi Mahasiswa Unggul?</h3>
           <p style={{ color: 'rgba(255,255,255,0.85)', fontSize: '0.95rem', marginBottom: '1.5rem' }}>
             Siapkan seluruh dokumen persyaratan Anda dan daftarkan diri pada Pemilihan Duta Kampus 2026.
@@ -102,7 +102,7 @@ export default function RequirementsSection() {
               target="_blank" 
               rel="noopener noreferrer" 
               className="btn btn-outline-white btn-lg" 
-              style={{ padding: '0.85rem 1.75rem', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '8px', color: '#fff', borderColor: 'rgba(255,255,255,0.4)' }}
+              style={{ padding: '0.85rem 1.75rem', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '8px', color: '#fff', borderColor: 'rgba(0, 145, 255, 0.45)' }}
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
               Unduh Booklet

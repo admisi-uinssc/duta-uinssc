@@ -2,10 +2,16 @@ import React, { useEffect } from 'react';
 import Image from './Image';
 import { parseMediaUrl } from '../lib/media';
 
+/**
+ * Overlay badge with golden play icon to indicate video content
+ */
 export function VideoPlayBadge() {
   return null;
 }
 
+/**
+ * Universal Modal / Lightbox for viewing both Photos and Videos seamlessly
+ */
 export default function MediaModal({ isOpen, onClose, item, fallbackTitle = '' }) {
   useEffect(() => {
     if (!isOpen) return;
@@ -18,6 +24,7 @@ export default function MediaModal({ isOpen, onClose, item, fallbackTitle = '' }
 
   if (!isOpen || !item) return null;
 
+  // Support passing either a raw URL string or an object with img/src/url/mediaType
   const rawUrl = typeof item === 'string' ? item : (item.img || item.src || item.url || item.videoUrl || '');
   const explicitType = typeof item === 'object' ? item.mediaType : null;
   const caption = typeof item === 'object' ? (item.caption || item.title || fallbackTitle) : fallbackTitle;
@@ -33,7 +40,7 @@ export default function MediaModal({ isOpen, onClose, item, fallbackTitle = '' }
       style={{
         position: 'fixed',
         inset: 0,
-        backgroundColor: 'rgba(11, 19, 41, 0.94)',
+        backgroundColor: 'rgba(0, 0, 0, 0.88)',
         zIndex: 99999,
         display: 'flex',
         alignItems: 'center',
@@ -49,14 +56,15 @@ export default function MediaModal({ isOpen, onClose, item, fallbackTitle = '' }
         style={{
           maxWidth: parsed.isVideo ? '860px' : '720px',
           width: '100%',
-          background: '#16324a',
+          background: '#050505',
           borderRadius: '16px',
           overflow: 'hidden',
-          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.6)',
-          border: '1px solid rgba(196, 158, 89, 0.35)',
+          boxShadow: '0 25px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(0, 145, 255, 0.15)',
+          border: '1px solid rgba(0, 145, 255, 0.28)',
           position: 'relative'
         }}
       >
+        {/* Tombol Tutup */}
         <button
           type="button"
           onClick={onClose}
@@ -69,7 +77,7 @@ export default function MediaModal({ isOpen, onClose, item, fallbackTitle = '' }
             borderRadius: '20px',
             background: 'rgba(0, 0, 0, 0.65)',
             color: '#ffffff',
-            border: '1px solid rgba(255, 255, 255, 0.2)',
+            border: '1px solid rgba(0, 145, 255, 0.35)',
             fontSize: '0.8rem',
             fontWeight: 600,
             cursor: 'pointer',
@@ -80,14 +88,18 @@ export default function MediaModal({ isOpen, onClose, item, fallbackTitle = '' }
           Tutup
         </button>
 
+        {/* Media Container */}
         <div style={{ width: '100%', background: '#000000', position: 'relative' }}>
           {parsed.isVideo ? (
             parsed.source === 'direct' && parsed.directVideoUrl ? (
               <video
                 src={parsed.directVideoUrl}
                 controls
+                controlsList="nodownload noremoteplayback"
+                disablePictureInPicture
                 autoPlay
                 playsInline
+                onContextMenu={(e) => e.preventDefault()}
                 style={{
                   width: '100%',
                   maxHeight: '75vh',
@@ -96,7 +108,7 @@ export default function MediaModal({ isOpen, onClose, item, fallbackTitle = '' }
                 }}
               />
             ) : autoplayEmbed ? (
-              <div style={{ position: 'relative', width: '100%', paddingTop: '56.25%' }}>
+              <div style={{ position: 'relative', width: '100%', paddingTop: '56.25%' /* 16:9 Aspect Ratio */ }}>
                 <iframe
                   src={autoplayEmbed}
                   title={caption || 'Video Duta Kampus'}
@@ -130,12 +142,13 @@ export default function MediaModal({ isOpen, onClose, item, fallbackTitle = '' }
           )}
         </div>
 
+        {/* Footer Info Bar */}
         {(caption || parsed.isVideo) && (
           <div
             style={{
               padding: '0.9rem 1.25rem',
-              background: '#16324a',
-              borderTop: '1px solid rgba(196, 158, 89, 0.2)',
+              background: 'linear-gradient(180deg, rgba(8, 24, 48, 0.9) 0%, rgba(2, 8, 18, 0.98) 100%)',
+              borderTop: '1px solid rgba(0, 145, 255, 0.25)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
@@ -153,8 +166,9 @@ export default function MediaModal({ isOpen, onClose, item, fallbackTitle = '' }
               style={{
                 fontSize: '0.7rem',
                 fontWeight: 700,
-                color: parsed.isVideo ? '#F8E7C9' : '#C49E59',
-                background: parsed.isVideo ? 'rgba(196, 158, 89, 0.25)' : 'rgba(255, 255, 255, 0.08)',
+                color: '#ffffff',
+                background: parsed.isVideo ? '#0091ff' : '#db1f26',
+                boxShadow: '0 2px 8px rgba(0,0,0,0.4)',
                 padding: '2px 8px',
                 borderRadius: '4px',
                 letterSpacing: '0.5px',

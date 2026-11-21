@@ -70,7 +70,7 @@ export default function FAQSection() {
       );
 
   return (
-    <section className="section-pad" id="faq" style={{ background: 'var(--bg-alt)' }}>
+    <section className="section-pad" id="faq">
       <div className="container">
         <div className="section-header text-center" style={{ maxWidth: '720px', margin: '0 auto 2.5rem' }}>
           <h2 className="heading-lg">Tanya Jawab <span>(FAQ)</span></h2>
@@ -87,11 +87,11 @@ export default function FAQSection() {
               style={{
                 width: '100%',
                 padding: '0.85rem 1.25rem 0.85rem 2.75rem',
-                borderRadius: '9999px',
-                border: '1.5px solid #cbd5e1',
+                borderRadius: '8px',
+                border: '1.5px solid var(--border)',
                 fontSize: '0.9rem',
                 outline: 'none',
-                background: '#ffffff',
+                background: '#050505',
                 boxShadow: '0 2px 8px rgba(0,0,0,0.04)',
                 boxSizing: 'border-box'
               }}
@@ -124,7 +124,7 @@ export default function FAQSection() {
                   onClick={() => setOpenIdx(isOpen ? null : idx)}
                   style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', textAlign: 'left', width: '100%' }}
                 >
-                  <span style={{ fontWeight: 600, color: 'var(--navy)', fontSize: '0.975rem' }}>{item.q}</span>
+                  <span style={{ fontWeight: 600, color: 'var(--white)', fontSize: '0.975rem' }}>{item.q}</span>
                   <span
                     className="faq-icon"
                     style={{
@@ -157,7 +157,7 @@ export default function FAQSection() {
                   </span>
                 </button>
                 {isOpen && (
-                  <div className="faq-answer" style={{ padding: '0.75rem 1.25rem 1.25rem', color: '#475569', fontSize: '0.925rem', lineHeight: 1.65 }}>
+                  <div className="faq-answer" style={{ padding: '0.75rem 1.25rem 1.25rem', color: 'var(--muted)', fontSize: '0.925rem', lineHeight: 1.65 }}>
                     <p>{item.a}</p>
                   </div>
                 )}
@@ -165,7 +165,7 @@ export default function FAQSection() {
             );
           })}
           {filteredItems.length === 0 && (
-            <div style={{ textAlign: 'center', padding: '3rem 1rem', color: '#64748b' }}>
+            <div style={{ textAlign: 'center', padding: '3rem 1rem', color: 'var(--white)' }}>
               Tidak ditemukan pertanyaan yang cocok dengan pencarian &ldquo;{searchTerm}&rdquo;.
             </div>
           )}

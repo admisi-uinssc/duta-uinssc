@@ -50,7 +50,7 @@ export default function TimelineSection() {
             <div key={idx} className="timeline-item">
               <div className="timeline-dot">{step.num}</div>
               <div className="timeline-body">
-                <div className="timeline-date">{step.date}</div>
+                <div className="timeline-date" style={{ color: '#0091ff', fontWeight: 700, fontSize: '0.75rem', letterSpacing: '0.3px', marginBottom: '2px', textTransform: 'uppercase' }}>{step.date}</div>
                 <h3>{step.title}</h3>
                 <p>{step.desc}</p>
               </div>
@@ -62,10 +62,10 @@ export default function TimelineSection() {
         {announcements.length > 0 && (
           <div style={{ marginTop: '4rem', borderTop: '2px solid var(--border)', paddingTop: '3rem' }}>
             <div style={{ marginBottom: '2rem' }}>
-              <h3 style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--navy)', margin: '0 0 0.5rem 0' }}>
+              <h3 style={{ fontSize: '1.45rem', fontWeight: 800, color: 'var(--white)', margin: '0 0 0.5rem 0' }}>
                 Pengumuman Pelaksanaan Seleksi
               </h3>
-              <p style={{ color: 'var(--text-mid)', fontSize: '0.95rem', margin: 0 }}>
+              <p style={{ color: '#e2e8f0', fontSize: '0.95rem', margin: 0 }}>
                 Informasi dan agenda pelaksanaan tahapan Pemilihan Duta Kampus UIN Siber Syekh Nurjati Cirebon.
               </p>
             </div>
@@ -83,57 +83,58 @@ export default function TimelineSection() {
                 return (
                   <div 
                     key={ann.id || idx}
+                    className="timeline-announcement-card"
                     style={{
-                      background: '#ffffff',
-                      border: '1.5px solid var(--border)',
-                      borderLeft: '5px solid var(--gold)',
-                      borderRadius: '8px',
-                      padding: '2rem',
-                      boxShadow: '0 4px 16px rgba(0, 0, 0, 0.04)'
+                      background: 'linear-gradient(180deg, rgba(8, 24, 48, 0.6) 0%, rgba(2, 8, 18, 0.95) 100%)',
+                      border: '1px solid rgba(0, 145, 255, 0.25)',
+                      borderLeft: '4px solid #0091ff',
+                      borderRadius: '12px',
+                      padding: '1.75rem',
+                      boxShadow: '0 8px 24px rgba(0, 0, 0, 0.5)'
                     }}
                   >
-                    <h4 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--navy)', margin: '0 0 0.75rem 0' }}>
+                    <h4 style={{ fontSize: '1.35rem', fontWeight: 800, color: 'var(--white)', margin: '0 0 0.75rem 0' }}>
                       {ann.title}
                     </h4>
 
                     {ann.greeting && (
-                      <p style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--navy)', marginBottom: '0.75rem' }}>
+                      <p style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--white)', marginBottom: '0.75rem' }}>
                         {ann.greeting}
                       </p>
                     )}
 
-                    <p style={{ fontSize: '0.95rem', color: 'var(--text-mid)', lineHeight: 1.7, marginBottom: '1.5rem', whiteSpace: 'pre-line' }}>
+                    <p style={{ fontSize: '0.95rem', color: '#e2e8f0', lineHeight: 1.7, marginBottom: '1.5rem', whiteSpace: 'pre-line' }}>
                       {ann.content}
                     </p>
 
                     {(ann.date || ann.time || ann.location || ann.dressCode) && (
                       <div style={{ background: 'var(--bg-alt)', borderRadius: '6px', padding: '1.25rem', border: '1px solid var(--border)', marginBottom: '1.5rem' }}>
-                        <div style={{ fontWeight: 800, color: 'var(--navy)', fontSize: '0.95rem', marginBottom: '0.85rem' }}>
+                        <div style={{ fontWeight: 800, color: 'var(--white)', fontSize: '0.95rem', marginBottom: '0.85rem' }}>
                           Informasi Pelaksanaan yang Perlu Diperhatikan:
                         </div>
                         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '0.85rem' }}>
                           {ann.date && (
-                            <div style={{ background: '#ffffff', padding: '0.85rem', borderRadius: '4px', border: '1px solid var(--border)' }}>
-                              <div style={{ fontSize: '0.75rem', color: 'var(--text-light)', fontWeight: 700 }}>Hari & Tanggal</div>
-                              <div style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--navy)', marginTop: '2px' }}>{ann.date}</div>
+                            <div style={{ background: '#050505', padding: '0.85rem', borderRadius: '4px', border: '1px solid var(--border)' }}>
+                              <div style={{ fontSize: '0.75rem', color: '#cbd5e1', fontWeight: 700 }}>Hari & Tanggal</div>
+                              <div style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--white)', marginTop: '2px' }}>{ann.date}</div>
                             </div>
                           )}
                           {ann.time && (
-                            <div style={{ background: '#ffffff', padding: '0.85rem', borderRadius: '4px', border: '1px solid var(--border)' }}>
-                              <div style={{ fontSize: '0.75rem', color: 'var(--text-light)', fontWeight: 700 }}>Waktu</div>
-                              <div style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--navy)', marginTop: '2px' }}>{ann.time}</div>
+                            <div style={{ background: '#050505', padding: '0.85rem', borderRadius: '4px', border: '1px solid var(--border)' }}>
+                              <div style={{ fontSize: '0.75rem', color: '#cbd5e1', fontWeight: 700 }}>Waktu</div>
+                              <div style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--white)', marginTop: '2px' }}>{ann.time}</div>
                             </div>
                           )}
                           {ann.location && (
-                            <div style={{ background: '#ffffff', padding: '0.85rem', borderRadius: '4px', border: '1px solid var(--border)' }}>
-                              <div style={{ fontSize: '0.75rem', color: 'var(--text-light)', fontWeight: 700 }}>Tempat / Lokasi</div>
-                              <div style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--navy)', marginTop: '2px' }}>{ann.location}</div>
+                            <div style={{ background: '#050505', padding: '0.85rem', borderRadius: '4px', border: '1px solid var(--border)' }}>
+                              <div style={{ fontSize: '0.75rem', color: '#cbd5e1', fontWeight: 700 }}>Tempat / Lokasi</div>
+                              <div style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--white)', marginTop: '2px' }}>{ann.location}</div>
                             </div>
                           )}
                           {ann.dressCode && (
-                            <div style={{ background: '#ffffff', padding: '0.85rem', borderRadius: '4px', border: '1px solid var(--border)' }}>
-                              <div style={{ fontSize: '0.75rem', color: 'var(--text-light)', fontWeight: 700 }}>Dress Code</div>
-                              <div style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--navy)', marginTop: '2px' }}>{ann.dressCode}</div>
+                            <div style={{ background: '#050505', padding: '0.85rem', borderRadius: '4px', border: '1px solid var(--border)' }}>
+                              <div style={{ fontSize: '0.75rem', color: '#cbd5e1', fontWeight: 700 }}>Dress Code</div>
+                              <div style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--white)', marginTop: '2px' }}>{ann.dressCode}</div>
                             </div>
                           )}
                         </div>
@@ -144,7 +145,7 @@ export default function TimelineSection() {
                     )}
 
                     <div style={{ paddingTop: '1.25rem', borderTop: '1px solid var(--border)' }}>
-                      <div style={{ fontSize: '0.875rem', fontWeight: 700, color: 'var(--navy)', marginBottom: '0.65rem' }}>
+                      <div style={{ fontSize: '0.875rem', fontWeight: 700, color: 'var(--white)', marginBottom: '0.65rem' }}>
                         Hubungi panitia:
                       </div>
                       <div>
