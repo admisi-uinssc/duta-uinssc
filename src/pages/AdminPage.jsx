@@ -878,36 +878,18 @@ export default function AdminPage() {
     });
   };
 
-  // Shared bottom action bar helper for list-based CMS tabs
+  // Shared bottom add-content button helper for list-based CMS tabs
   const renderCmsBottomActions = (addLabel, onAdd) => (
     <div style={{
       display: 'flex',
-      justifyContent: 'space-between',
+      justifyContent: 'flex-end',
       alignItems: 'center',
-      flexWrap: 'wrap',
-      gap: '0.75rem',
       marginTop: '1.75rem',
       paddingTop: '1.25rem',
       borderTop: '1px solid var(--border-soft)'
     }}>
       <button type="button" className="btn btn-sm btn-outline-gold" onClick={onAdd}>
         {addLabel}
-      </button>
-      <button
-        type="button"
-        className="btn btn-gold btn-sm"
-        onClick={handleCmsSave}
-        disabled={isSavingCms}
-        style={{
-          fontWeight: 700,
-          padding: '0.5rem 1.35rem',
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '8px',
-          boxShadow: hasUnsavedCms ? '0 0 0 3px rgba(0, 145, 255, 0.25)' : 'none'
-        }}
-      >
-        <span>{isSavingCms ? 'Menyimpan...' : 'Simpan & Publikasikan'}</span>
       </button>
     </div>
   );
@@ -1456,23 +1438,29 @@ export default function AdminPage() {
       </aside>
 
       {/* MAIN CONTAINER (FULL WIDTH ON DESKTOP) */}
-      <main className="admin-main" style={{ background: 'radial-gradient(circle at 85% 5%, rgba(0, 145, 255, 0.05) 0%, #000000 70%)' }} style={{ overflowY: 'auto', flex: 1, width: '100%' }}>
-        {/* TOPBAR */}
+      <main className="admin-main" style={{ overflowY: 'auto', flex: 1, width: '100%' }}>
+        {/* TOPBAR (DESKTOP PAGE TITLE + UNIFIED PUBLIC-STYLE MOBILE HEADER) */}
         <div className="topbar">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', overflow: 'hidden' }}>
-            <div className="mobile-only" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexShrink: 0 }}>
-              <img src="/assets/logo-circle.png" alt="Logo" width="28" height="28" style={{ borderRadius: '50%' }} />
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', minWidth: 0 }}>
+            <div className="mobile-only" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', flexShrink: 0 }}>
+              <img src="/assets/logo-circle.png" alt="Logo" width="26" height="26" style={{ borderRadius: '50%', filter: 'brightness(0) invert(1)' }} />
+              <span style={{ fontSize: '1rem', fontWeight: 800, color: '#ffffff', letterSpacing: '-0.2px', whiteSpace: 'nowrap' }}>
+                PADUKA <span style={{ opacity: 0.45, fontWeight: 400 }}>|</span> <span style={{ color: '#0091ff' }}>Admin</span>
+              </span>
             </div>
-            <div style={{ overflow: 'hidden' }}>
-              <h2 style={{ margin: 0, fontSize: '1rem', fontWeight: 700, color: '#ffffff', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                {pageTitles[page]}
-              </h2>
-              <div className="mobile-only" style={{ fontSize: '0.65rem', color: 'var(--muted)', marginTop: '1px' }}>
-                Admin Portal PADUKA
-              </div>
-            </div>
+            <h2 className="desktop-only" style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: '#ffffff', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              {pageTitles[page]}
+            </h2>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexShrink: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexShrink: 0 }}>
+            <Link
+              href="/"
+              className="btn btn-outline-gold btn-sm mobile-only"
+              title="Lihat Halaman Publik"
+              style={{ height: '30px', minHeight: '30px', padding: '0 0.65rem', fontSize: '0.72rem', borderRadius: '8px', textDecoration: 'none' }}
+            >
+              Web
+            </Link>
             <button 
               className="btn btn-outline-gold btn-sm" 
               onClick={() => {
@@ -1482,7 +1470,7 @@ export default function AdminPage() {
                 showToast('Data pendaftar & akun berhasil disegarkan.');
               }}
               title="Segarkan data pendaftar & akun terkini"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '0.75rem', padding: '4px 8px' }}
+              style={{ height: '30px', minHeight: '30px', padding: '0 0.7rem', fontSize: '0.74rem', borderRadius: '8px' }}
             >
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
               <span>Sinkron</span>
@@ -1491,12 +1479,19 @@ export default function AdminPage() {
             <button 
               className="btn btn-sm mobile-only" 
               onClick={handleLogout}
-              style={{ background: 'rgba(239, 68, 68, 0.15)', color: '#fca5a5', border: '1px solid rgba(239, 68, 68, 0.3)', padding: '4px 8px', fontSize: '0.75rem' }}
+              style={{ background: 'rgba(239, 68, 68, 0.15)', color: '#fca5a5', border: '1px solid rgba(239, 68, 68, 0.3)', height: '30px', minHeight: '30px', padding: '0 0.65rem', fontSize: '0.72rem', borderRadius: '8px' }}
             >
               Keluar
             </button>
           </div>
         </div>
+
+        {/* MOBILE SECTION TITLE BAR (CLEAN NON-TRUNCATED HEADING LIKE PUBLIC VIEW) */}
+        {page !== 'direktori_berkas' && (
+          <div className="mobile-only admin-mobile-page-header">
+            <h1>{pageTitles[page]}</h1>
+          </div>
+        )}
 
         {/* ========================================================
             PAGE 1: DASHBOARD / RINGKASAN
@@ -1543,7 +1538,7 @@ export default function AdminPage() {
                 </div>
 
                 {/* Quick Action Pending Cards List */}
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '0.75rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))', gap: '0.75rem' }}>
                   {registeredUsers.filter(u => (u.accountStatus || 'pending') === 'pending').slice(0, 3).map((u) => (
                     <div
                       key={u.id}
@@ -1811,17 +1806,17 @@ export default function AdminPage() {
                 </select>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+              <div className="toolbar-actions">
                 <button 
                   type="button"
                   className="btn btn-outline-danger btn-sm" 
                   onClick={handleClearDemoData}
-                  style={{ border: '1px solid #fca5a5', color: '#dc2626', background: '#050505', fontWeight: 600, padding: '0.45rem 0.85rem' }}
                   title="Bersihkan semua data pendaftar untuk menguji dari awal"
                 >
-                  Bersihkan Semua Data (Uji dari Nol)
+                  Bersihkan Semua Data
                 </button>
                 <button 
+                  type="button"
                   className="btn btn-gold btn-sm" 
                   onClick={() => setIsAddUserModalOpen(true)}
                 >
@@ -2044,7 +2039,7 @@ export default function AdminPage() {
                   <option value="review">Dalam Peninjauan</option>
                 </select>
 
-                <div style={{ marginLeft: 'auto', display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                <div className="toolbar-actions" style={{ marginLeft: 'auto' }}>
                   <button className="btn btn-outline-danger btn-sm" onClick={handleClearDemoData} title="Bersihkan seluruh berkas pendaftar dan akun pelamar untuk mulai uji dari awal">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
                     Bersihkan Semua Data
@@ -2312,7 +2307,7 @@ export default function AdminPage() {
             </div>
 
             {/* CMS Navigation Tabs */}
-            <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '2rem', borderBottom: '1px solid var(--border-soft)', paddingBottom: '0.5rem', flexWrap: 'wrap' }}>
+            <div className="cms-tabs-bar">
               <button 
                 className={`btn btn-sm ${cmsTab === 'slider' ? 'btn-gold' : 'btn-outline-gold'}`} 
                 onClick={() => setCmsTab('slider')}
@@ -2371,24 +2366,24 @@ export default function AdminPage() {
 
             {/* TAB 1: HERO SLIDER */}
             {cmsTab === 'slider' && (
-              <div className="settings-card" style={{ marginBottom: '2rem', width: '100%' }}>
+              <div className="cms-section-shell">
                 <div className="settings-card-header">
                   <div>
                     <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--white)' }}>Slider Hero Beranda</h3>
                     <p>Atur foto atau video latar, judul, deskripsi, dan tombol aksi di beranda. Jika judul, deskripsi, dan tombol dikosongkan, slide hanya akan menampilkan video atau foto secara penuh.</p>
                   </div>
-                  <button className="btn btn-sm btn-outline-gold" onClick={addSlide}>+ Tambah Slide Baru</button>
+                  <button type="button" className="btn btn-sm btn-outline-gold" onClick={addSlide}>+ Tambah Slide Baru</button>
                 </div>
 
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem', marginTop: '1.5rem' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                   {cmsData.slider.map((slide, idx) => (
-                    <div key={slide.id || idx} style={{ background: 'var(--bg-alt)', padding: '1.75rem', borderRadius: '16px', border: '1.5px solid var(--border)' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1.25rem', alignItems: 'center' }}>
-                        <h4 style={{ fontWeight: 800, color: 'var(--white)', fontSize: '1.1rem', margin: 0 }}>Slide #{idx + 1}</h4>
-                        <button className="btn btn-sm btn-danger" onClick={() => removeSlide(idx)}>Hapus Slide</button>
+                    <div key={slide.id || idx} className="cms-item-card">
+                      <div className="cms-item-card-header">
+                        <h4 style={{ fontWeight: 800, color: 'var(--white)', fontSize: '1.05rem', margin: 0 }}>Slide #{idx + 1}</h4>
+                        <button type="button" className="btn btn-sm btn-danger cms-icon-btn" onClick={() => removeSlide(idx)}>Hapus Slide</button>
                       </div>
 
-                      <div className="form-responsive-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.25rem' }}>
+                      <div className="form-responsive-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '1.25rem' }}>
                         <div className="form-group">
                           <label>Tautan Foto atau Video Latar</label>
                           <input 
@@ -2485,21 +2480,21 @@ export default function AdminPage() {
 
             {/* TAB 2: PROMO BANNER SLIDER */}
             {cmsTab === 'promo' && (
-              <div className="settings-card" style={{ marginBottom: '2rem', width: '100%' }}>
+              <div className="cms-section-shell">
                 <div className="settings-card-header">
                   <div>
                     <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--white)' }}>Banner Promo Slider</h3>
                     <p>Atur banner slide promosi di beranda. Mendukung foto maupun video.</p>
                   </div>
-                  <button className="btn btn-sm btn-outline-gold" onClick={addPromoBanner}>+ Tambah Banner Promo</button>
+                  <button type="button" className="btn btn-sm btn-outline-gold" onClick={addPromoBanner}>+ Tambah Banner Promo</button>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: '1.5rem', marginTop: '1.5rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: '1.25rem' }}>
                   {cmsData.promoBanners?.map((item, idx) => (
-                    <div key={item.id || idx} style={{ background: 'var(--bg-alt)', padding: '1.5rem', borderRadius: '16px', border: '1.5px solid var(--border)' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1rem', alignItems: 'center' }}>
+                    <div key={item.id || idx} className="cms-item-card">
+                      <div className="cms-item-card-header">
                         <h4 style={{ fontWeight: 800, color: 'var(--white)', margin: 0 }}>Banner #{idx + 1}</h4>
-                        <button className="btn btn-sm btn-danger" onClick={() => removePromoBanner(idx)}>Hapus</button>
+                        <button type="button" className="btn btn-sm btn-danger cms-icon-btn" onClick={() => removePromoBanner(idx)}>Hapus</button>
                       </div>
 
                       <div className="form-group" style={{ marginBottom: '1rem' }}>
@@ -2578,23 +2573,21 @@ export default function AdminPage() {
 
             {/* TAB 3: PROFIL DUTA KAMPUS */}
             {cmsTab === 'ambassadors' && (
-              <div className="settings-card" style={{ marginBottom: '2rem', width: '100%' }}>
+              <div className="cms-section-shell">
                 <div className="settings-card-header">
                   <div>
                     <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--white)' }}>Profil Duta Kampus</h3>
                     <p>Atur daftar profil duta mahasiswa yang ditampilkan di halaman publik Profil Duta dan showcase Beranda.</p>
                   </div>
-                  <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-                    <button className="btn btn-sm btn-outline-gold" onClick={addAmbassador}>+ Tambah Duta Baru</button>
-                  </div>
+                  <button type="button" className="btn btn-sm btn-outline-gold" onClick={addAmbassador}>+ Tambah Duta Baru</button>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1.5rem', marginTop: '1.5rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '1.25rem' }}>
                   {cmsData.ambassadors?.map((item, idx) => (
-                    <div key={item.id || idx} style={{ background: 'var(--bg-alt)', padding: '1.5rem', borderRadius: '16px', border: '1.5px solid var(--border)' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1rem', alignItems: 'center' }}>
+                    <div key={item.id || idx} className="cms-item-card">
+                      <div className="cms-item-card-header">
                         <h4 style={{ fontWeight: 800, color: 'var(--white)', margin: 0 }}>Duta #{idx + 1}</h4>
-                        <button className="btn btn-sm btn-danger" onClick={() => removeAmbassador(idx)}>Hapus</button>
+                        <button type="button" className="btn btn-sm btn-danger cms-icon-btn" onClick={() => removeAmbassador(idx)}>Hapus</button>
                       </div>
 
                       <div className="form-group" style={{ marginBottom: '0.75rem' }}>
@@ -2703,19 +2696,19 @@ export default function AdminPage() {
 
             {/* TAB KHUSUS: SHOWCASE SLIDER FINALIS BERANDA */}
             {cmsTab === 'finalist_showcase' && (
-              <div className="settings-card" style={{ marginBottom: '2rem', width: '100%' }}>
+              <div className="cms-section-shell">
                 <div className="settings-card-header">
                   <div>
                     <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--white)' }}>
                       Pengaturan Showcase Slider Finalis di Beranda Utama
                     </h3>
                     <p>
-                      Atur apakah deretan Finalis Duta Kampus 2026 disorot langsung dalam slider tampak depan halaman utama. Foto finalis akan otomatis terisi dari input foto profil masing-masing finalis atau dapat ditambahkan secara manual di bawah.
+                      Atur apakah deretan Finalis Duta Kampus 2026 disorot langsung dalam slider tampak depan halaman utama. Foto finalis otomatis terisi dari profil masing-masing finalis.
                     </p>
                   </div>
                 </div>
 
-                <div style={{ background: '#000000', padding: '1.25rem', borderRadius: '12px', border: '1px solid var(--border-soft)', marginBottom: '1.5rem' }}>
+                <div className="cms-item-card" style={{ marginBottom: '1.25rem' }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
                     <div>
                       <strong style={{ fontSize: '0.95rem', color: 'var(--white)' }}>Status Tampil di Halaman Utama (Slider Beranda)</strong>
@@ -2743,8 +2736,8 @@ export default function AdminPage() {
                     </label>
                   </div>
 
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1rem', marginTop: '1.25rem', paddingTop: '1rem', borderTop: '1px solid var(--border-soft)' }}>
-                    <div>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '1rem', marginTop: '1.25rem', paddingTop: '1rem', borderTop: '1px solid var(--border-soft)' }}>
+                    <div className="form-group" style={{ marginBottom: 0 }}>
                       <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#e2e8f0', marginBottom: '0.35rem' }}>
                         Judul Bagian Showcase
                       </label>
@@ -2762,10 +2755,9 @@ export default function AdminPage() {
                           }));
                           setHasUnsavedCms(true);
                         }}
-                        style={{ width: '100%', padding: '0.6rem 0.85rem', fontSize: '0.85rem', borderRadius: '12px', border: '1px solid var(--border)' }}
                       />
                     </div>
-                    <div>
+                    <div className="form-group" style={{ marginBottom: 0 }}>
                       <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#e2e8f0', marginBottom: '0.35rem' }}>
                         Subjudul / Keterangan Singkat
                       </label>
@@ -2783,7 +2775,6 @@ export default function AdminPage() {
                           }));
                           setHasUnsavedCms(true);
                         }}
-                        style={{ width: '100%', padding: '0.6rem 0.85rem', fontSize: '0.85rem', borderRadius: '12px', border: '1px solid var(--border)' }}
                       />
                     </div>
                   </div>
@@ -2791,16 +2782,16 @@ export default function AdminPage() {
 
                 <div style={{
                   background: 'rgba(22,163,74,0.08)',
-                  border: '1.5px solid #86efac',
+                  border: '1px solid rgba(74, 222, 128, 0.35)',
                   borderRadius: '12px',
-                  padding: '1rem 1.25rem',
+                  padding: '0.9rem 1.15rem',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '0.75rem'
                 }}>
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16a34a" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-                  <div style={{ fontSize: '0.825rem', color: '#4ade80', lineHeight: 1.5 }}>
-                    <strong>Otomatis Terhubung:</strong> Setiap peserta yang Anda tetapkan sebagai <em>"Lolos Finalis"</em> dan telah memasukkan foto profil di dashboard mereka akan otomatis tampil pada slider beranda ini tanpa perlu input ulang manual.
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" strokeWidth="2" style={{ flexShrink: 0 }}><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                  <div style={{ fontSize: '0.82rem', color: '#4ade80', lineHeight: 1.5 }}>
+                    <strong>Otomatis Terhubung:</strong> Setiap peserta yang Anda tetapkan sebagai <em>&ldquo;Lolos Finalis&rdquo;</em> dan telah memasukkan foto profil di dashboard mereka akan otomatis tampil pada slider beranda ini tanpa perlu input ulang manual.
                   </div>
                 </div>
               </div>
@@ -2808,23 +2799,23 @@ export default function AdminPage() {
 
             {/* TAB KHUSUS: SPONSOR GRAND FINAL SLIDER */}
             {cmsTab === 'sponsors' && (
-              <div className="settings-card cms-flat-mobile" style={{ marginBottom: '2rem', width: '100%' }}>
-                <div className="settings-card-header" style={{ justifyContent: 'space-between', flexWrap: 'wrap' }}>
+              <div className="cms-section-shell">
+                <div className="settings-card-header">
                   <div>
                     <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--white)' }}>
                       Slide Logo Sponsor & Mitra Grand Final
                     </h3>
                     <p>
-                      Kelola deretan logo sponsor dan media partner acara Grand Final Duta Kampus menggunakan tautan Google Drive. Logo otomatis tampil sebagai slider di halaman beranda (Desktop & HP).
+                      Kelola logo sponsor dan media partner Grand Final via link Google Drive (set akses <strong>&ldquo;Anyone with the link&rdquo;</strong>). Disarankan format PNG transparan atau gambar logo beresolusi baik.
                     </p>
                   </div>
-                  <button className="btn btn-sm btn-gold" onClick={addSponsor}>
+                  <button type="button" className="btn btn-sm btn-outline-gold" onClick={addSponsor}>
                     + Tambah Logo Sponsor
                   </button>
                 </div>
 
                 {/* Pengaturan Header & Status Tampil */}
-                <div style={{ background: 'rgba(0, 12, 28, 0.75)', padding: '1.25rem', borderRadius: '12px', border: '1px solid var(--border-soft)', marginBottom: '1.5rem' }}>
+                <div className="cms-item-card" style={{ marginBottom: '1.25rem' }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
                     <div>
                       <strong style={{ fontSize: '0.95rem', color: 'var(--white)' }}>Status Tampil Slider Sponsor di Beranda</strong>
@@ -2900,20 +2891,6 @@ export default function AdminPage() {
                   </div>
                 </div>
 
-                {/* Panduan Google Drive */}
-                <div style={{
-                  background: 'rgba(0, 145, 255, 0.1)',
-                  border: '1px solid rgba(0, 145, 255, 0.35)',
-                  borderRadius: '12px',
-                  padding: '0.85rem 1.15rem',
-                  marginBottom: '1.5rem',
-                  fontSize: '0.82rem',
-                  color: '#cbd5e1',
-                  lineHeight: 1.5
-                }}>
-                  <strong style={{ color: '#38bdf8' }}>Tips Google Drive Logo:</strong> Pastikan akses link logo di Google Drive disetel ke <strong>&ldquo;Anyone with the link / Siapa saja yang memiliki link&rdquo;</strong>. Gunakan format <strong>PNG transparan</strong> atau gambar logo resolusi baik agar tampil tajam.
-                </div>
-
                 <datalist id="sponsor-tier-presets">
                   <option value="Sponsor Utama" />
                   <option value="Sponsor Resmi" />
@@ -2930,31 +2907,31 @@ export default function AdminPage() {
                     const total = (cmsData.sponsors || []).length;
 
                     return (
-                      <div key={item.id || idx} style={{ background: 'var(--bg-alt)', padding: '1.35rem', borderRadius: '16px', border: '1.5px solid var(--border)' }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1rem', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                      <div key={item.id || idx} className="cms-item-card">
+                        <div className="cms-item-card-header">
                           <h4 style={{ fontWeight: 800, color: 'var(--white)', margin: 0 }}>Sponsor #{idx + 1}</h4>
-                          <div style={{ display: 'flex', gap: '0.35rem', alignItems: 'center' }}>
+                          <div className="cms-card-action-group">
                             <button
                               type="button"
-                              className="btn btn-sm btn-outline-gold"
+                              className="btn btn-sm btn-outline-gold cms-icon-btn"
                               onClick={() => moveSponsor(idx, -1)}
                               disabled={idx === 0}
                               title="Geser ke kiri / sebelumnya"
-                              style={{ padding: '0.3rem 0.6rem', opacity: idx === 0 ? 0.4 : 1 }}
+                              style={{ opacity: idx === 0 ? 0.35 : 1 }}
                             >
                               ←
                             </button>
                             <button
                               type="button"
-                              className="btn btn-sm btn-outline-gold"
+                              className="btn btn-sm btn-outline-gold cms-icon-btn"
                               onClick={() => moveSponsor(idx, 1)}
                               disabled={idx === total - 1}
                               title="Geser ke kanan / selanjutnya"
-                              style={{ padding: '0.3rem 0.6rem', opacity: idx === total - 1 ? 0.4 : 1 }}
+                              style={{ opacity: idx === total - 1 ? 0.35 : 1 }}
                             >
                               →
                             </button>
-                            <button type="button" className="btn btn-sm btn-danger" onClick={() => removeSponsor(idx)}>
+                            <button type="button" className="btn btn-sm btn-danger cms-icon-btn" onClick={() => removeSponsor(idx)}>
                               Hapus
                             </button>
                           </div>
@@ -2980,7 +2957,7 @@ export default function AdminPage() {
                           />
                         </div>
 
-                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem', marginBottom: '0.9rem' }}>
+                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 190px), 1fr))', gap: '0.75rem', marginBottom: '0.9rem' }}>
                           <div className="form-group" style={{ marginBottom: 0 }}>
                             <label>Kategori / Label (Opsional)</label>
                             <input
@@ -3069,20 +3046,24 @@ export default function AdminPage() {
 
             {/* TAB 4: GALERI DOKUMENTASI */}
             {cmsTab === 'gallery' && (
-              <div className="settings-card" style={{ marginBottom: '2rem', width: '100%' }}>
+              <div className="cms-section-shell">
                 <div className="settings-card-header">
                   <div>
                     <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--white)' }}>Galeri Foto & Video Dokumentasi</h3>
                     <p>Atur dokumentasi momen dan kegiatan Duta Kampus. Mendukung tautan foto maupun video.</p>
                   </div>
-                  <button className="btn btn-sm btn-outline-gold" onClick={addGallery}>+ Tambah Media (Foto / Video)</button>
+                  <button type="button" className="btn btn-sm btn-outline-gold" onClick={addGallery}>+ Tambah Media (Foto / Video)</button>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.5rem', marginTop: '1.5rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '1.25rem' }}>
                   {cmsData.gallery.map((item, idx) => {
                     const media = parseMediaUrl(item.img, item.mediaType);
                     return (
-                      <div key={item.id || idx} style={{ background: 'var(--bg-alt)', padding: '1.25rem', borderRadius: '16px', border: '1.5px solid var(--border)' }}>
+                      <div key={item.id || idx} className="cms-item-card">
+                        <div className="cms-item-card-header">
+                          <h4 style={{ fontWeight: 800, color: 'var(--white)', margin: 0 }}>Media #{idx + 1}</h4>
+                          <button type="button" className="btn btn-sm btn-danger cms-icon-btn" onClick={() => removeGallery(idx)}>Hapus</button>
+                        </div>
                         <div className="form-group" style={{ marginBottom: '0.75rem' }}>
                           <label>Tautan Foto atau Video</label>
                           <input 
@@ -3156,14 +3137,13 @@ export default function AdminPage() {
                             <button
                               type="button"
                               className="btn btn-xs btn-outline-gold"
-                              style={{ marginTop: '0.35rem', width: '100%' }}
+                              style={{ marginTop: '0.45rem', width: '100%' }}
                               onClick={() => setAdminMediaPreview({ url: item.img, title: item.caption || 'Galeri Dokumentasi', caption: item.caption, mediaType: item.mediaType })}
                             >
                               Pratinjau Media
                             </button>
                           </div>
                         )}
-                        <button className="btn btn-sm btn-danger" style={{ width: '100%', marginTop: '0.75rem' }} onClick={() => removeGallery(idx)}>Hapus Media</button>
                       </div>
                     );
                   })}
@@ -3175,7 +3155,7 @@ export default function AdminPage() {
 
             {/* TAB 5: ABOUT / PROGRAM SECTION */}
             {cmsTab === 'about' && (
-              <div className="settings-card" style={{ marginBottom: '2rem', width: '100%' }}>
+              <div className="cms-section-shell">
                 <div className="settings-card-header">
                   <div>
                     <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--white)' }}>Media Showcase & Konten Program (Tentang)</h3>
@@ -3183,7 +3163,7 @@ export default function AdminPage() {
                   </div>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '2.5rem', marginTop: '1.5rem', alignItems: 'start' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '2rem', alignItems: 'start' }}>
                   {/* Left Column: Form Fields */}
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                     <div className="form-group">
@@ -3207,7 +3187,7 @@ export default function AdminPage() {
                       </div>
                     </div>
 
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '1rem' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: '1rem' }}>
                       <div className="form-group">
                         <label style={{ fontWeight: 700 }}>Tahun Lencana</label>
                         <input 
@@ -3319,30 +3299,29 @@ export default function AdminPage() {
 
             {/* TAB 6: PENGUMUMAN & AGENDA SELEKSI */}
             {cmsTab === 'announcements' && (
-              <div className="settings-card" style={{ marginBottom: '2rem', width: '100%' }}>
+              <div className="cms-section-shell">
                 <div className="settings-card-header">
                   <div>
                     <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--white)' }}>Pengumuman & Agenda Seleksi</h3>
                     <p>Tambah, edit, atau hapus pengumuman. Setiap pengumuman dapat ditampilkan ke publik, khusus peserta, atau keduanya.</p>
                   </div>
-                  <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-                    <button className="btn btn-sm btn-outline-gold" onClick={addAnnouncement}>+ Tambah Pengumuman Baru</button>
-                  </div>
+                  <button type="button" className="btn btn-sm btn-outline-gold" onClick={addAnnouncement}>+ Tambah Pengumuman Baru</button>
                 </div>
 
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem', marginTop: '1.5rem' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                   {(cmsData.announcements || []).map((ann, idx) => (
-                    <div key={ann.id || idx} style={{ background: 'var(--bg-alt)', padding: '1.75rem', borderRadius: '16px', border: '1.5px solid var(--border)' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1.25rem', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
+                    <div key={ann.id || idx} className="cms-item-card">
+                      <div className="cms-item-card-header">
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-                          <h4 style={{ fontWeight: 800, color: 'var(--white)', fontSize: '1.1rem', margin: 0 }}>Pengumuman #{idx + 1}</h4>
+                          <h4 style={{ fontWeight: 800, color: 'var(--white)', fontSize: '1.05rem', margin: 0 }}>Pengumuman #{idx + 1}</h4>
                           <span style={{
                             padding: '3px 10px',
-                            borderRadius: '4px',
-                            fontSize: '0.75rem',
+                            borderRadius: '6px',
+                            fontSize: '0.72rem',
                             fontWeight: 700,
-                            background: (ann.target === 'peserta' || ann.target === 'lolos') ? '#dcfce7' : ann.target === 'all' ? '#e0e7ff' : '#e0f2fe',
-                            color: (ann.target === 'peserta' || ann.target === 'lolos') ? '#166534' : ann.target === 'all' ? '#3730a3' : '#0369a1'
+                            background: (ann.target === 'peserta' || ann.target === 'lolos') ? 'rgba(34, 197, 94, 0.2)' : ann.target === 'all' ? 'rgba(0, 145, 255, 0.2)' : 'rgba(56, 189, 248, 0.2)',
+                            color: (ann.target === 'peserta' || ann.target === 'lolos') ? '#4ade80' : '#38bdf8',
+                            border: (ann.target === 'peserta' || ann.target === 'lolos') ? '1px solid rgba(34, 197, 94, 0.35)' : '1px solid rgba(0, 145, 255, 0.35)'
                           }}>
                             {(ann.target === 'peserta' || ann.target === 'lolos') 
                               ? 'Peserta' 
@@ -3351,15 +3330,15 @@ export default function AdminPage() {
                               : 'Publik'}
                           </span>
                           {!ann.active && (
-                            <span style={{ padding: '3px 8px', borderRadius: '4px', fontSize: '0.72rem', fontWeight: 700, background: 'rgba(239, 68, 68, 0.15)', color: '#f87171', border: '1px solid rgba(239, 68, 68, 0.3)' }}>
+                            <span style={{ padding: '3px 8px', borderRadius: '6px', fontSize: '0.72rem', fontWeight: 700, background: 'rgba(239, 68, 68, 0.15)', color: '#f87171', border: '1px solid rgba(239, 68, 68, 0.3)' }}>
                               Nonaktif
                             </span>
                           )}
                         </div>
-                        <button className="btn btn-sm btn-danger" onClick={() => removeAnnouncement(idx)}>Hapus Pengumuman</button>
+                        <button type="button" className="btn btn-sm btn-danger cms-icon-btn" onClick={() => removeAnnouncement(idx)}>Hapus Pengumuman</button>
                       </div>
 
-                      <div className="form-responsive-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.25rem' }}>
+                      <div className="form-responsive-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '1.25rem' }}>
                         <div className="form-group">
                           <label style={{ fontWeight: 700 }}>Judul Pengumuman</label>
                           <input 
@@ -3401,7 +3380,7 @@ export default function AdminPage() {
                           </div>
                         </div>
 
-                        <div className="form-group" style={{ gridColumn: 'span 2' }}>
+                        <div className="form-group" style={{ gridColumn: '1 / -1' }}>
                           <label style={{ fontWeight: 700 }}>Salam Pembuka</label>
                           <input 
                             type="text" 
@@ -3426,10 +3405,10 @@ export default function AdminPage() {
                         />
                       </div>
 
-                      <div style={{ marginTop: '1.25rem', background: 'var(--surface)', padding: '1.25rem', borderRadius: '12px', border: '1px solid var(--border-soft)' }}>
-                        <div style={{ fontWeight: 700, color: 'var(--white)', marginBottom: '0.75rem', fontSize: '0.95rem' }}>Detail Pelaksanaan / Agenda Resmi (Opsional)</div>
-                        <div className="form-responsive-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1rem' }}>
-                          <div className="form-group">
+                      <div style={{ marginTop: '1.25rem', paddingTop: '1.15rem', borderTop: '1px solid var(--border-soft)' }}>
+                        <div style={{ fontWeight: 700, color: 'var(--white)', marginBottom: '0.75rem', fontSize: '0.92rem' }}>Detail Pelaksanaan / Agenda Resmi (Opsional)</div>
+                        <div className="form-responsive-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '1rem' }}>
+                          <div className="form-group" style={{ marginBottom: 0 }}>
                             <label style={{ fontSize: '0.85rem' }}>Hari & Tanggal</label>
                             <input 
                               type="text" 
@@ -3438,7 +3417,7 @@ export default function AdminPage() {
                               placeholder="Contoh: Selasa, 03 November 2026" 
                             />
                           </div>
-                          <div className="form-group">
+                          <div className="form-group" style={{ marginBottom: 0 }}>
                             <label style={{ fontSize: '0.85rem' }}>Waktu Pelaksanaan</label>
                             <input 
                               type="text" 
@@ -3447,7 +3426,7 @@ export default function AdminPage() {
                               placeholder="Contoh: 07.00 WIB s.d. selesai" 
                             />
                           </div>
-                          <div className="form-group">
+                          <div className="form-group" style={{ marginBottom: 0 }}>
                             <label style={{ fontSize: '0.85rem' }}>Lokasi / Tempat</label>
                             <input 
                               type="text" 
@@ -3456,7 +3435,7 @@ export default function AdminPage() {
                               placeholder="Contoh: Auditorium Rektorat Lt. 3" 
                             />
                           </div>
-                          <div className="form-group">
+                          <div className="form-group" style={{ marginBottom: 0 }}>
                             <label style={{ fontSize: '0.85rem' }}>Dress Code / Ketentuan Pakaian</label>
                             <input 
                               type="text" 
@@ -3468,8 +3447,8 @@ export default function AdminPage() {
                         </div>
                       </div>
 
-                      <div style={{ marginTop: '1.25rem', background: 'var(--surface)', padding: '1.25rem', borderRadius: '12px', border: '1px solid var(--border-soft)' }}>
-                        <div className="form-group" style={{ maxWidth: '340px' }}>
+                      <div style={{ marginTop: '1.15rem', paddingTop: '1.15rem', borderTop: '1px solid var(--border-soft)' }}>
+                        <div className="form-group" style={{ maxWidth: '340px', marginBottom: 0 }}>
                           <label style={{ fontSize: '0.85rem', fontWeight: 700 }}>WhatsApp Narahubung</label>
                           <input 
                             type="text" 
@@ -3504,7 +3483,7 @@ export default function AdminPage() {
 
             {/* TAB 7: KONTAK & NARAHUBUNG GLOBAL */}
             {cmsTab === 'contacts' && (
-              <div className="settings-card" style={{ marginBottom: '2rem', width: '100%' }}>
+              <div className="cms-section-shell">
                 <div className="settings-card-header">
                   <div>
                     <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--white)' }}>Kontak & Media Sosial</h3>
@@ -3512,7 +3491,8 @@ export default function AdminPage() {
                   </div>
                 </div>
 
-                <div className="form-responsive-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem', marginTop: '1.5rem' }}>
+                <div className="cms-item-card">
+                  <div className="form-responsive-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '1.25rem' }}>
                   <div className="form-group">
                     <label style={{ fontWeight: 700 }}>WhatsApp</label>
                     <input 
@@ -3566,31 +3546,9 @@ export default function AdminPage() {
                     />
                   </div>
                 </div>
-              </div>
-            )}
-
-            {/* SAVE BUTTON FOR CMS */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', background: '#000000', padding: '1.25rem 1.5rem', borderRadius: '14px', border: '1px solid var(--border)', marginBottom: '4rem' }}>
-              <div>
-                <div style={{ fontWeight: 700, color: 'var(--white)', fontSize: '1rem' }}>Publikasikan Konten Website</div>
-                <div style={{ fontSize: '0.825rem', color: hasUnsavedCms ? '#b45309' : 'var(--text-light)', marginTop: '2px' }}>
-                  {hasUnsavedCms 
-                    ? 'Pastikan seluruh teks dan tautan foto sudah sesuai sebelum mempublikasikan.' 
-                    : 'Tidak ada perubahan baru yang belum dipublikasikan.'}
                 </div>
               </div>
-              <button 
-                className="btn btn-gold btn-lg" 
-                onClick={handleCmsSave} 
-                disabled={isSavingCms}
-                style={{ padding: '0.875rem 2.5rem', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '8px' }}
-              >
-                {isSavingCms && (
-                  <svg className="animate-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="12" cy="12" r="10" strokeOpacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10" /></svg>
-                )}
-                <span>{isSavingCms ? 'Menyimpan & Mempublikasikan...' : 'Simpan & Publikasikan'}</span>
-              </button>
-            </div>
+            )}
           </div>
         )}
 

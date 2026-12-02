@@ -330,6 +330,7 @@ span, label, small, strong, li {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.45rem;
   padding: 0.75rem 1.6rem;
   font-size: 0.9rem;
   font-weight: 500;
@@ -339,9 +340,12 @@ span, label, small, strong, li {
   transition: all 0.25s ease;
   border: 1.5px solid transparent;
   line-height: 1.2;
+  box-sizing: border-box;
+  white-space: nowrap;
 }
-.btn-lg { padding: 0.9rem 2.25rem; font-size: 0.95rem; }
-.btn-sm { padding: 0.45rem 1.15rem; font-size: 0.8rem; }
+.btn-lg { padding: 0.85rem 2rem; font-size: 0.95rem; min-height: 44px; }
+.btn-sm { padding: 0.45rem 1rem; font-size: 0.8rem; min-height: 34px; }
+.btn-xs { padding: 0.3rem 0.75rem; font-size: 0.74rem; min-height: 28px; }
 .btn-gold { 
   background: #0091ff; 
   color: #ffffff; 
