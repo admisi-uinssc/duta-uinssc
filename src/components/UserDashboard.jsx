@@ -1079,25 +1079,24 @@ export default function UserDashboard({ user, onLogout }) {
           </div>
         </header>
 
-        {/* MOBILE TOPBAR */}
+        {/* MOBILE TOPBAR (Matched 1:1 with Public View Header) */}
         <div className="user-dashboard-mobile-header">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.625rem' }}>
+          <Link
+            href="/"
+            title="Ke Halaman Publik"
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', textDecoration: 'none', minWidth: 0 }}
+          >
             <Image
               src="/assets/logo-circle.png"
               alt="Logo"
-              width={30}
-              height={30}
-              style={{ borderRadius: '50%' }}
+              width={24}
+              height={24}
+              style={{ borderRadius: '50%', filter: 'brightness(0) invert(1)', flexShrink: 0 }}
             />
-            <div>
-              <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#ffffff', lineHeight: 1.2, letterSpacing: '0.4px' }}>
-                <span style={{ color: 'var(--gold)', fontWeight: 800 }}>PADUKA</span> <span style={{ opacity: 0.45, fontWeight: 400 }}>|</span> dutauinssc
-              </div>
-              <div style={{ fontSize: '0.68rem', color: 'rgba(255,255,255,0.75)' }}>
-                Portal Peserta Duta Kampus
-              </div>
-            </div>
-          </div>
+            <span style={{ fontSize: '0.98rem', fontWeight: 800, color: '#ffffff', letterSpacing: '-0.2px', whiteSpace: 'nowrap' }}>
+              PADUKA <span style={{ opacity: 0.45, fontWeight: 400 }}>|</span> dutauinssc
+            </span>
+          </Link>
 
           <button
             type="button"
@@ -1106,15 +1105,29 @@ export default function UserDashboard({ user, onLogout }) {
               background: 'rgba(239, 68, 68, 0.15)',
               border: '1px solid rgba(239, 68, 68, 0.3)',
               color: '#fca5a5',
-              padding: '5px 10px',
-              borderRadius: '6px',
+              height: '30px',
+              minHeight: '30px',
+              padding: '0 0.7rem',
+              borderRadius: '8px',
               fontSize: '0.72rem',
               fontWeight: 600,
-              cursor: 'pointer'
+              cursor: 'pointer',
+              whiteSpace: 'nowrap',
+              flexShrink: 0
             }}
           >
             Keluar
           </button>
+        </div>
+
+        {/* MOBILE SECTION TITLE */}
+        <div className="mobile-only" style={{ padding: '0.85rem 1rem 0', color: '#ffffff' }}>
+          <h2 style={{ fontSize: '1.1rem', fontWeight: 800, margin: 0, color: '#ffffff' }}>
+            {activeTab === 'beranda' && 'Beranda Peserta'}
+            {activeTab === 'pendaftaran' && 'Profil & Berkas'}
+            {activeTab === 'riwayat' && 'Riwayat & Linimasa'}
+            {activeTab === 'pengaturan' && 'Email & Sandi'}
+          </h2>
         </div>
 
         {/* TOAST / NOTICE */}
@@ -1233,7 +1246,7 @@ export default function UserDashboard({ user, onLogout }) {
                   <p style={{ fontSize: '0.9rem', color: '#e2e8f0', lineHeight: 1.6, margin: '0 0 1rem 0' }}>
                     Berdasarkan hasil penilaian rangkaian tahapan seleksi Pemilihan Duta Kampus UIN Siber Syekh Nurjati Cirebon 2026, Anda dinyatakan resmi terpilih sebagai Finalis. Persiapkan diri Anda untuk tahapan pembekalan dan Grand Final. Informasi teknis serta jadwal kegiatan akan disampaikan melalui pengumuman berkala pada portal ini.
                   </p>
-                  <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center' }}>
+                  <div className="user-action-stack-mobile" style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center' }}>
                     <a
                       href={cmsData?.contacts?.whatsappUrl || 'https://wa.me/6285122927628'}
                       target="_blank"
@@ -1324,7 +1337,7 @@ export default function UserDashboard({ user, onLogout }) {
                         <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--white)', marginBottom: '0.35rem' }}>
                           Tautan Foto Google Drive (Rekomendasi)
                         </label>
-                        <div style={{ display: 'flex', gap: '6px' }}>
+                        <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
                           <input
                             type="url"
                             placeholder="Contoh: https://drive.google.com/file/d/.../view"
@@ -1334,11 +1347,13 @@ export default function UserDashboard({ user, onLogout }) {
                               setFormData(prev => ({ ...prev, fotoProfil: val }));
                             }}
                             style={{
-                              flex: 1,
-                              padding: '0.6rem 0.85rem',
+                              flex: '1 1 180px',
+                              minWidth: 0,
+                              height: '38px',
+                              padding: '0 0.85rem',
                               fontSize: '0.825rem',
                               border: '1.5px solid var(--border)', background: '#000000', color: 'var(--white)',
-                              borderRadius: '12px',
+                              borderRadius: '10px',
                               outline: 'none'
                             }}
                           />
@@ -1353,7 +1368,7 @@ export default function UserDashboard({ user, onLogout }) {
                               }
                             }}
                             className="btn btn-sm btn-gold"
-                            style={{ whiteSpace: 'nowrap', borderRadius: '12px', padding: '0 1rem' }}
+                            style={{ whiteSpace: 'nowrap', borderRadius: '10px', height: '38px', minHeight: '38px', padding: '0 1rem' }}
                           >
                             Simpan Link
                           </button>
@@ -1656,7 +1671,7 @@ export default function UserDashboard({ user, onLogout }) {
                     </div>
                   </div>
 
-                  <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+                  <div className="user-action-stack-mobile" style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
                     <button
                       type="button"
                       onClick={() => {

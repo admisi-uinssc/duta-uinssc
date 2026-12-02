@@ -878,18 +878,40 @@ export default function AdminPage() {
     });
   };
 
-  // Shared bottom add-content button helper for list-based CMS tabs
-  const renderCmsBottomActions = (addLabel, onAdd) => (
+  // Shared bottom action bar helper for CMS tabs (no nested wrapper shape)
+  const renderCmsBottomActions = (addLabel = null, onAdd = null) => (
     <div style={{
       display: 'flex',
-      justifyContent: 'flex-end',
+      justifyContent: addLabel && onAdd ? 'space-between' : 'flex-end',
       alignItems: 'center',
+      flexWrap: 'wrap',
+      gap: '0.75rem',
       marginTop: '1.75rem',
       paddingTop: '1.25rem',
       borderTop: '1px solid var(--border-soft)'
     }}>
-      <button type="button" className="btn btn-sm btn-outline-gold" onClick={onAdd}>
-        {addLabel}
+      {addLabel && onAdd && (
+        <button type="button" className="btn btn-sm btn-outline-gold" onClick={onAdd}>
+          {addLabel}
+        </button>
+      )}
+      <button
+        type="button"
+        className="btn btn-gold btn-sm"
+        onClick={handleCmsSave}
+        disabled={isSavingCms}
+        style={{
+          fontWeight: 700,
+          padding: '0.5rem 1.35rem',
+          boxShadow: hasUnsavedCms ? '0 0 0 3px rgba(0, 145, 255, 0.25)' : 'none'
+        }}
+      >
+        {isSavingCms ? (
+          <svg className="animate-spin" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="12" cy="12" r="10" strokeOpacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10" /></svg>
+        ) : (
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        )}
+        <span>{isSavingCms ? 'Menyimpan & Mempublikasikan...' : 'Simpan & Publikasikan'}</span>
       </button>
     </div>
   );
@@ -1442,25 +1464,22 @@ export default function AdminPage() {
         {/* TOPBAR (DESKTOP PAGE TITLE + UNIFIED PUBLIC-STYLE MOBILE HEADER) */}
         <div className="topbar">
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', minWidth: 0 }}>
-            <div className="mobile-only" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', flexShrink: 0 }}>
-              <img src="/assets/logo-circle.png" alt="Logo" width="26" height="26" style={{ borderRadius: '50%', filter: 'brightness(0) invert(1)' }} />
-              <span style={{ fontSize: '1rem', fontWeight: 800, color: '#ffffff', letterSpacing: '-0.2px', whiteSpace: 'nowrap' }}>
+            <Link
+              href="/"
+              className="mobile-only"
+              title="Ke Halaman Publik"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', flexShrink: 0, textDecoration: 'none' }}
+            >
+              <img src="/assets/logo-circle.png" alt="Logo" width="24" height="24" style={{ borderRadius: '50%', filter: 'brightness(0) invert(1)' }} />
+              <span style={{ fontSize: '0.98rem', fontWeight: 800, color: '#ffffff', letterSpacing: '-0.2px', whiteSpace: 'nowrap' }}>
                 PADUKA <span style={{ opacity: 0.45, fontWeight: 400 }}>|</span> <span style={{ color: '#0091ff' }}>Admin</span>
               </span>
-            </div>
+            </Link>
             <h2 className="desktop-only" style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: '#ffffff', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
               {pageTitles[page]}
             </h2>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexShrink: 0 }}>
-            <Link
-              href="/"
-              className="btn btn-outline-gold btn-sm mobile-only"
-              title="Lihat Halaman Publik"
-              style={{ height: '30px', minHeight: '30px', padding: '0 0.65rem', fontSize: '0.72rem', borderRadius: '8px', textDecoration: 'none' }}
-            >
-              Web
-            </Link>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexShrink: 0 }}>
             <button 
               className="btn btn-outline-gold btn-sm" 
               onClick={() => {
@@ -1470,7 +1489,7 @@ export default function AdminPage() {
                 showToast('Data pendaftar & akun berhasil disegarkan.');
               }}
               title="Segarkan data pendaftar & akun terkini"
-              style={{ height: '30px', minHeight: '30px', padding: '0 0.7rem', fontSize: '0.74rem', borderRadius: '8px' }}
+              style={{ height: '30px', minHeight: '30px', padding: '0 0.65rem', fontSize: '0.72rem', borderRadius: '8px', whiteSpace: 'nowrap' }}
             >
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
               <span>Sinkron</span>
@@ -1479,7 +1498,7 @@ export default function AdminPage() {
             <button 
               className="btn btn-sm mobile-only" 
               onClick={handleLogout}
-              style={{ background: 'rgba(239, 68, 68, 0.15)', color: '#fca5a5', border: '1px solid rgba(239, 68, 68, 0.3)', height: '30px', minHeight: '30px', padding: '0 0.65rem', fontSize: '0.72rem', borderRadius: '8px' }}
+              style={{ background: 'rgba(239, 68, 68, 0.15)', color: '#fca5a5', border: '1px solid rgba(239, 68, 68, 0.3)', height: '30px', minHeight: '30px', padding: '0 0.65rem', fontSize: '0.72rem', borderRadius: '8px', whiteSpace: 'nowrap' }}
             >
               Keluar
             </button>
@@ -2794,6 +2813,7 @@ export default function AdminPage() {
                     <strong>Otomatis Terhubung:</strong> Setiap peserta yang Anda tetapkan sebagai <em>&ldquo;Lolos Finalis&rdquo;</em> dan telah memasukkan foto profil di dashboard mereka akan otomatis tampil pada slider beranda ini tanpa perlu input ulang manual.
                   </div>
                 </div>
+                {renderCmsBottomActions()}
               </div>
             )}
 
@@ -3294,6 +3314,7 @@ export default function AdminPage() {
                     </p>
                   </div>
                 </div>
+                {renderCmsBottomActions()}
               </div>
             )}
 
@@ -3547,6 +3568,7 @@ export default function AdminPage() {
                   </div>
                 </div>
                 </div>
+                {renderCmsBottomActions()}
               </div>
             )}
           </div>
@@ -3855,7 +3877,7 @@ export default function AdminPage() {
             TAMPILAN DIREKTORI PENUH (DESKTOP FULL WIDTH, TANPA TERPOTONG DI SISI KANAN)
             ======================================================== */}
         {page === 'direktori_berkas' && mergedSelectedItem && selectedDossier && (
-          <div className="page active" style={{ width: '100%', maxWidth: '1440px', margin: '0 auto', boxSizing: 'border-box', padding: '1.5rem 2rem' }}>
+          <div className="page active" style={{ width: '100%', maxWidth: '1440px', margin: '0 auto', boxSizing: 'border-box' }}>
             {/* Top Navigation & Breadcrumb */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.875rem' }}>
@@ -3895,9 +3917,8 @@ export default function AdminPage() {
                 {mergedSelectedItem.accountStatus === 'approved' && (
                   <button
                     type="button"
-                    className="btn btn-sm"
+                    className="btn btn-outline-danger btn-sm"
                     onClick={() => { handleRejectUser(mergedSelectedItem.email); }}
-                    style={{ border: '1px solid #fca5a5', color: '#dc2626', background: '#050505', padding: '6px 12px', fontSize: '0.75rem' }}
                   >
                     Batalkan Persetujuan
                   </button>
@@ -3905,8 +3926,7 @@ export default function AdminPage() {
 
                 <button
                   type="button"
-                  className="btn btn-sm"
-                  style={{ border: '1px solid #fca5a5', color: '#dc2626', background: '#050505', padding: '6px 10px', fontSize: '0.75rem' }}
+                  className="btn btn-outline-danger btn-sm"
                   onClick={() => handleDeleteUser(mergedSelectedItem.email)}
                 >
                   Hapus Akun

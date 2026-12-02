@@ -486,25 +486,25 @@ span, label, small, strong, li {
     display: flex !important;
     align-items: center;
     justify-content: space-between;
-    height: 58px;
-    padding: 0 1rem;
-    background: rgba(0, 10, 24, 0.96);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-bottom: 1px solid var(--border);
+    height: 54px !important;
+    padding: 0 1rem !important;
+    background: #000000 !important;
+    border-bottom: 1px solid var(--border) !important;
     color: #ffffff;
     position: sticky;
     top: 0;
-    z-index: 100;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    z-index: 500;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4) !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
   }
 
   .user-dashboard-main {
-    padding-bottom: 90px !important;
+    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important;
   }
 
   .user-dashboard-main > main {
-    padding: 1.25rem 1rem 90px !important;
+    padding: 1rem 1rem calc(88px + env(safe-area-inset-bottom, 0px)) !important;
   }
 
   /* Form responsive rules to prevent cramping on mobile HP */
@@ -526,17 +526,16 @@ span, label, small, strong, li {
     bottom: 0;
     left: 0;
     right: 0;
-    height: calc(60px + env(safe-area-inset-bottom, 0px));
-    padding-bottom: env(safe-area-inset-bottom, 0px);
-    background: rgba(0, 8, 20, 0.95);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    height: calc(68px + env(safe-area-inset-bottom, 0px));
+    padding: 0 0.25rem env(safe-area-inset-bottom, 0px);
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     border-top: 1px solid var(--border);
-    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.5);
-    z-index: 1000;
+    box-shadow: 0 -4px 30px rgba(0, 0, 0, 0.7);
+    z-index: 600;
     align-items: stretch;
     justify-content: space-around;
-    padding: 0 0.5rem;
   }
 
   .user-bottom-nav-item {
@@ -548,13 +547,14 @@ span, label, small, strong, li {
     gap: 4px;
     background: none;
     border: none;
-    font-size: 0.68rem;
-    font-weight: 500;
+    font-size: 0.65rem;
+    font-weight: 600;
     color: var(--muted);
     cursor: pointer;
-    transition: all 0.2s ease;
-    padding: 6px 0;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 4px 0;
     font-family: inherit;
+    position: relative;
   }
 
   .user-bottom-nav-item:hover,
@@ -581,7 +581,8 @@ span, label, small, strong, li {
   .user-bottom-nav-item.active svg {
     color: #0091ff !important;
     stroke: #0091ff !important;
-    stroke-width: 2.2px !important;
+    stroke-width: 2.3px !important;
+    filter: drop-shadow(0 1px 3px rgba(0, 145, 255, 0.3));
   }
 
   .user-bottom-nav-item svg {
@@ -1608,11 +1609,12 @@ span, label, small, strong, li {
     overflow-x: hidden !important;
   }
 
-  /* Header mobile full width edge-to-edge */
+  /* Header mobile full width edge-to-edge matched with Public View */
   .user-dashboard-mobile-header {
     width: 100% !important;
     max-width: 100% !important;
-    padding: 0.75rem 1rem !important;
+    height: 54px !important;
+    padding: 0 1rem !important;
     box-sizing: border-box !important;
     left: 0 !important;
     right: 0 !important;
@@ -1772,19 +1774,38 @@ span, label, small, strong, li {
 
   .dossier-uploaded-actions,
   .dossier-input-actions {
-    display: flex !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
     width: 100% !important;
-    gap: 6px !important;
+    gap: 0.45rem !important;
   }
 
   .dossier-btn-upload,
   .dossier-btn-drive,
   .dossier-btn-preview,
   .dossier-btn-remove {
-    flex: 1 1 auto !important;
+    width: 100% !important;
     height: 34px !important;
+    min-height: 34px !important;
+    padding: 0 0.5rem !important;
+    border-radius: 8px !important;
     justify-content: center !important;
     font-size: 0.74rem !important;
+  }
+
+  .user-action-stack-mobile {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    gap: 0.5rem !important;
+  }
+  .user-action-stack-mobile > .btn,
+  .user-action-stack-mobile > a,
+  .user-action-stack-mobile > button {
+    width: 100% !important;
+    justify-content: center !important;
+    min-height: 38px !important;
+    border-radius: 10px !important;
   }
 
   /* 10. Login & Register Account Mobile Optimization (Native App Typography) */
@@ -2008,16 +2029,25 @@ span, label, small, strong, li {
     color: #cbd5e1 !important;
   }
 
-  /* Uniform Mobile Buttons - Standard Touch Height 42-44px */
-  .btn {
-    padding: 0.6rem 1.25rem !important;
+  /* Uniform Mobile Buttons — Respect btn-sm, btn-xs, and icon buttons cleanly */
+  .btn:not(.btn-sm):not(.btn-xs):not(.cms-icon-btn) {
+    padding: 0.55rem 1.15rem !important;
     font-size: 0.825rem !important;
     font-weight: 600 !important;
     letter-spacing: -0.1px !important;
-    min-height: 42px !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
+    min-height: 40px !important;
+  }
+  .btn.btn-sm:not(.cms-icon-btn) {
+    padding: 0.4rem 0.85rem !important;
+    font-size: 0.76rem !important;
+    min-height: 32px !important;
+    border-radius: 10px !important;
+  }
+  .btn.btn-xs {
+    padding: 0.28rem 0.65rem !important;
+    font-size: 0.72rem !important;
+    min-height: 28px !important;
+    border-radius: 8px !important;
   }
 
   /* Container Gutters */

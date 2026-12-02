@@ -387,11 +387,9 @@ td { padding: 1rem; font-size: 0.875rem; color: var(--white); }
   }
   /* Admin Mobile Topbar — Matched 1:1 with Public View Mobile Header */
   .topbar { 
-    height: 56px;
+    height: 54px;
     padding: 0 1rem; 
-    background: rgba(0, 0, 0, 0.94);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    background: #000000;
     border-bottom: 1px solid var(--border);
     display: flex;
     align-items: center;
@@ -400,7 +398,7 @@ td { padding: 1rem; font-size: 0.875rem; color: var(--white); }
     position: sticky;
     top: 0;
     z-index: 500;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
   }
   .admin-mobile-page-header {
     padding: 0.9rem 1rem 0.25rem;
@@ -696,15 +694,19 @@ td { padding: 1rem; font-size: 0.875rem; color: var(--white); }
   .table-wrap .td-actions {
     width: 100% !important;
     display: grid !important;
-    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)) !important;
-    gap: 0.4rem !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 0.45rem !important;
   }
   .table-wrap .td-actions button,
   .table-wrap .td-actions a {
     justify-content: center !important;
     border-radius: 8px !important;
-    padding: 0.45rem 0.5rem !important;
-    font-size: 0.75rem !important;
+    min-height: 34px !important;
+    padding: 0.35rem 0.5rem !important;
+    font-size: 0.74rem !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
   }
 }
 
