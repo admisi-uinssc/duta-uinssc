@@ -72,7 +72,7 @@ export default function SponsorSlider() {
       if (isPaused || !el) return;
       if (el.scrollWidth <= el.clientWidth + 8) return;
 
-      const step = (el.firstElementChild?.clientWidth || 210) + 16;
+      const step = (el.firstElementChild?.clientWidth || 148) + 12;
       const maxScroll = el.scrollWidth - el.clientWidth;
 
       if (el.scrollLeft >= maxScroll - 16) {
