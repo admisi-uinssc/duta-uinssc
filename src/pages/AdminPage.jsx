@@ -668,6 +668,58 @@ export default function AdminPage() {
     });
   };
 
+  // CMS Sponsor Helpers
+  const updateSponsor = (idx, field, val) => {
+    const updatedSponsors = (cmsData.sponsors || []).map((item, i) =>
+      i === idx ? { ...item, [field]: val } : item
+    );
+    const newData = { ...cmsData, sponsors: updatedSponsors };
+    setCmsData(newData);
+    setHasUnsavedCms(true);
+  };
+  const addSponsor = () => {
+    const newData = {
+      ...cmsData,
+      sponsors: [
+        ...(cmsData.sponsors || []),
+        {
+          id: Date.now(),
+          name: '',
+          tier: 'Sponsor Resmi',
+          img: '',
+          link: '',
+          cardTheme: 'light'
+        }
+      ]
+    };
+    setCmsData(newData);
+    setHasUnsavedCms(true);
+    showToast('Slot sponsor baru ditambahkan ke draf. Masukkan link logo Google Drive lalu klik "Simpan & Publikasikan".');
+  };
+  const moveSponsor = (idx, direction) => {
+    const list = [...(cmsData.sponsors || [])];
+    const targetIdx = idx + direction;
+    if (targetIdx < 0 || targetIdx >= list.length) return;
+    [list[idx], list[targetIdx]] = [list[targetIdx], list[idx]];
+    setCmsData({ ...cmsData, sponsors: list });
+    setHasUnsavedCms(true);
+  };
+  const removeSponsor = (idx) => {
+    askConfirmation({
+      title: 'Hapus Logo Sponsor',
+      message: 'Hapus logo sponsor ini dari daftar sponsor Grand Final?',
+      confirmText: 'Hapus Sponsor',
+      isDestructive: true,
+      onConfirm: () => {
+        const updatedSponsors = (cmsData.sponsors || []).filter((_, i) => i !== idx);
+        const newData = { ...cmsData, sponsors: updatedSponsors };
+        setCmsData(newData);
+        setHasUnsavedCms(true);
+        showToast('Sponsor dihapus dari draf. Klik "Simpan & Publikasikan" untuk menayangkan.');
+      }
+    });
+  };
+
   // CMS Ambassador Helpers
   const updateAmbassador = (idx, field, val) => {
     const updatedAmbassadors = (cmsData.ambassadors || []).map((item, i) =>
@@ -2248,14 +2300,14 @@ export default function AdminPage() {
               <button 
                 className={`btn btn-sm ${cmsTab === 'finalist_showcase' ? 'btn-gold' : 'btn-outline-gold'}`} 
                 onClick={() => setCmsTab('finalist_showcase')}
-                style={{
-                  background: cmsTab === 'finalist_showcase' ? 'var(--gold)' : 'transparent',
-                  color: cmsTab === 'finalist_showcase' ? 'var(--navy)' : 'var(--gold)',
-                  borderColor: 'var(--gold)',
-                  fontWeight: 700
-                }}
               >
                 Showcase Finalis Beranda {cmsData.finalistShowcase?.enabled ? '(Aktif)' : '(Nonaktif)'}
+              </button>
+              <button 
+                className={`btn btn-sm ${cmsTab === 'sponsors' ? 'btn-gold' : 'btn-outline-gold'}`} 
+                onClick={() => setCmsTab('sponsors')}
+              >
+                Sponsor Grand Final ({cmsData.sponsors?.length || 0})
               </button>
               <button 
                 className={`btn btn-sm ${cmsTab === 'gallery' ? 'btn-gold' : 'btn-outline-gold'}`} 
@@ -2713,6 +2765,266 @@ export default function AdminPage() {
                   <div style={{ fontSize: '0.825rem', color: '#4ade80', lineHeight: 1.5 }}>
                     <strong>Otomatis Terhubung:</strong> Setiap peserta yang Anda tetapkan sebagai <em>"Lolos Finalis"</em> dan telah memasukkan foto profil di dashboard mereka akan otomatis tampil pada slider beranda ini tanpa perlu input ulang manual.
                   </div>
+                </div>
+              </div>
+            )}
+
+            {/* TAB KHUSUS: SPONSOR GRAND FINAL SLIDER */}
+            {cmsTab === 'sponsors' && (
+              <div className="settings-card cms-flat-mobile" style={{ marginBottom: '2rem', width: '100%' }}>
+                <div className="settings-card-header" style={{ justifyContent: 'space-between', flexWrap: 'wrap' }}>
+                  <div>
+                    <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--white)' }}>
+                      Slide Logo Sponsor & Mitra Grand Final
+                    </h3>
+                    <p>
+                      Kelola deretan logo sponsor dan media partner acara Grand Final Duta Kampus menggunakan tautan Google Drive. Logo otomatis tampil sebagai slider di halaman beranda (Desktop & HP).
+                    </p>
+                  </div>
+                  <button className="btn btn-sm btn-gold" onClick={addSponsor}>
+                    + Tambah Logo Sponsor
+                  </button>
+                </div>
+
+                {/* Pengaturan Header & Status Tampil */}
+                <div style={{ background: 'rgba(0, 12, 28, 0.75)', padding: '1.25rem', borderRadius: '12px', border: '1px solid var(--border-soft)', marginBottom: '1.5rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
+                    <div>
+                      <strong style={{ fontSize: '0.95rem', color: 'var(--white)' }}>Status Tampil Slider Sponsor di Beranda</strong>
+                      <div style={{ fontSize: '0.8rem', color: '#cbd5e1', marginTop: '2px' }}>
+                        {cmsData.sponsorShowcase?.enabled !== false
+                          ? 'Aktif — Ditampilkan di halaman utama jika minimal 1 logo sponsor terisi.'
+                          : 'Nonaktif — Bagian sponsor disembunyikan sementara dari halaman utama.'}
+                      </div>
+                    </div>
+                    <label className="toggle-switch">
+                      <input
+                        type="checkbox"
+                        checked={cmsData.sponsorShowcase?.enabled !== false}
+                        onChange={() => {
+                          const current = cmsData.sponsorShowcase?.enabled !== false;
+                          setCmsData(prev => ({
+                            ...prev,
+                            sponsorShowcase: {
+                              ...(prev.sponsorShowcase || {}),
+                              enabled: !current
+                            }
+                          }));
+                          setHasUnsavedCms(true);
+                        }}
+                      />
+                      <span className="toggle-slider"></span>
+                    </label>
+                  </div>
+
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '1rem', marginTop: '1.25rem', paddingTop: '1rem', borderTop: '1px solid var(--border-soft)' }}>
+                    <div className="form-group" style={{ marginBottom: 0 }}>
+                      <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#e2e8f0', marginBottom: '0.35rem' }}>
+                        Judul Bagian Sponsor
+                      </label>
+                      <input
+                        type="text"
+                        value={cmsData.sponsorShowcase?.title ?? 'Sponsor & Mitra Grand Final'}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setCmsData(prev => ({
+                            ...prev,
+                            sponsorShowcase: {
+                              ...(prev.sponsorShowcase || {}),
+                              title: val
+                            }
+                          }));
+                          setHasUnsavedCms(true);
+                        }}
+                        placeholder="Sponsor & Mitra Grand Final"
+                      />
+                    </div>
+                    <div className="form-group" style={{ marginBottom: 0 }}>
+                      <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#e2e8f0', marginBottom: '0.35rem' }}>
+                        Subjudul / Keterangan Singkat
+                      </label>
+                      <input
+                        type="text"
+                        value={cmsData.sponsorShowcase?.subtitle ?? 'Terima kasih atas dukungan sponsor dan mitra resmi dalam menyukseskan Grand Final Pemilihan Duta Kampus UIN Siber Syekh Nurjati Cirebon 2026.'}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setCmsData(prev => ({
+                            ...prev,
+                            sponsorShowcase: {
+                              ...(prev.sponsorShowcase || {}),
+                              subtitle: val
+                            }
+                          }));
+                          setHasUnsavedCms(true);
+                        }}
+                        placeholder="Keterangan singkat sponsor..."
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Panduan Google Drive */}
+                <div style={{
+                  background: 'rgba(0, 145, 255, 0.1)',
+                  border: '1px solid rgba(0, 145, 255, 0.35)',
+                  borderRadius: '12px',
+                  padding: '0.85rem 1.15rem',
+                  marginBottom: '1.5rem',
+                  fontSize: '0.82rem',
+                  color: '#cbd5e1',
+                  lineHeight: 1.5
+                }}>
+                  <strong style={{ color: '#38bdf8' }}>Tips Google Drive Logo:</strong> Pastikan akses link logo di Google Drive disetel ke <strong>&ldquo;Anyone with the link / Siapa saja yang memiliki link&rdquo;</strong>. Gunakan format <strong>PNG transparan</strong> atau gambar logo resolusi baik agar tampil tajam.
+                </div>
+
+                <datalist id="sponsor-tier-presets">
+                  <option value="Sponsor Utama" />
+                  <option value="Sponsor Resmi" />
+                  <option value="Supporting Partner" />
+                  <option value="Media Partner" />
+                  <option value="Wardrobe Partner" />
+                  <option value="Community Partner" />
+                </datalist>
+
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '1.25rem' }}>
+                  {(cmsData.sponsors || []).map((item, idx) => {
+                    const media = item.img ? parseMediaUrl(item.img, 'photo') : null;
+                    const isLight = item.cardTheme !== 'dark';
+                    const total = (cmsData.sponsors || []).length;
+
+                    return (
+                      <div key={item.id || idx} style={{ background: 'var(--bg-alt)', padding: '1.35rem', borderRadius: '16px', border: '1.5px solid var(--border)' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1rem', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                          <h4 style={{ fontWeight: 800, color: 'var(--white)', margin: 0 }}>Sponsor #{idx + 1}</h4>
+                          <div style={{ display: 'flex', gap: '0.35rem', alignItems: 'center' }}>
+                            <button
+                              type="button"
+                              className="btn btn-sm btn-outline-gold"
+                              onClick={() => moveSponsor(idx, -1)}
+                              disabled={idx === 0}
+                              title="Geser ke kiri / sebelumnya"
+                              style={{ padding: '0.3rem 0.6rem', opacity: idx === 0 ? 0.4 : 1 }}
+                            >
+                              ←
+                            </button>
+                            <button
+                              type="button"
+                              className="btn btn-sm btn-outline-gold"
+                              onClick={() => moveSponsor(idx, 1)}
+                              disabled={idx === total - 1}
+                              title="Geser ke kanan / selanjutnya"
+                              style={{ padding: '0.3rem 0.6rem', opacity: idx === total - 1 ? 0.4 : 1 }}
+                            >
+                              →
+                            </button>
+                            <button type="button" className="btn btn-sm btn-danger" onClick={() => removeSponsor(idx)}>
+                              Hapus
+                            </button>
+                          </div>
+                        </div>
+
+                        <div className="form-group" style={{ marginBottom: '0.9rem' }}>
+                          <label>Tautan Logo Google Drive *</label>
+                          <input
+                            type="text"
+                            value={item.img || ''}
+                            onChange={e => updateSponsor(idx, 'img', e.target.value)}
+                            placeholder="https://drive.google.com/file/d/.../view?usp=sharing"
+                          />
+                        </div>
+
+                        <div className="form-group" style={{ marginBottom: '0.9rem' }}>
+                          <label>Nama Sponsor / Mitra (Opsional)</label>
+                          <input
+                            type="text"
+                            value={item.name || ''}
+                            onChange={e => updateSponsor(idx, 'name', e.target.value)}
+                            placeholder="Contoh: Bank Syariah Indonesia"
+                          />
+                        </div>
+
+                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem', marginBottom: '0.9rem' }}>
+                          <div className="form-group" style={{ marginBottom: 0 }}>
+                            <label>Kategori / Label (Opsional)</label>
+                            <input
+                              type="text"
+                              list="sponsor-tier-presets"
+                              value={item.tier || ''}
+                              onChange={e => updateSponsor(idx, 'tier', e.target.value)}
+                              placeholder="Sponsor Resmi"
+                            />
+                          </div>
+
+                          <div className="form-group" style={{ marginBottom: 0 }}>
+                            <label>Latar Kartu Logo</label>
+                            <select
+                              value={item.cardTheme || 'light'}
+                              onChange={e => updateSponsor(idx, 'cardTheme', e.target.value)}
+                            >
+                              <option value="light">Terang (Logo Berwarna / Gelap)</option>
+                              <option value="dark">Gelap (Logo Putih Transparan)</option>
+                            </select>
+                          </div>
+                        </div>
+
+                        <div className="form-group" style={{ marginBottom: item.img ? '0.9rem' : 0 }}>
+                          <label>Tautan Website / Instagram Sponsor (Opsional)</label>
+                          <input
+                            type="text"
+                            value={item.link || ''}
+                            onChange={e => updateSponsor(idx, 'link', e.target.value)}
+                            placeholder="https://instagram.com/... (opsional)"
+                          />
+                        </div>
+
+                        {item.img && (
+                          <div style={{ marginTop: '0.75rem' }}>
+                            <div
+                              onClick={() => setAdminMediaPreview({ url: item.img, title: item.name || `Logo Sponsor #${idx + 1}`, mediaType: 'photo' })}
+                              title="Klik untuk pratinjau ukuran penuh"
+                              style={{
+                                borderRadius: '12px',
+                                height: '104px',
+                                padding: '0.85rem 1.25rem',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                cursor: 'pointer',
+                                border: '1px solid rgba(0, 145, 255, 0.3)',
+                                background: isLight ? '#f8fafc' : 'rgba(6, 20, 42, 0.92)'
+                              }}
+                            >
+                              <Image
+                                src={media?.thumbnailUrl || item.img}
+                                alt={item.name || `Sponsor #${idx + 1}`}
+                                fallbackSrc="/assets/logo-main.png"
+                                style={{ maxWidth: '100%', maxHeight: '100%', width: 'auto', height: 'auto', objectFit: 'contain' }}
+                              />
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+
+                  {(!cmsData.sponsors || cmsData.sponsors.length === 0) && (
+                    <div style={{
+                      gridColumn: '1 / -1',
+                      textAlign: 'center',
+                      color: '#cbd5e1',
+                      padding: '2.5rem 1.5rem',
+                      borderRadius: '14px',
+                      border: '1px dashed rgba(0, 145, 255, 0.35)',
+                      background: 'rgba(0, 145, 255, 0.04)'
+                    }}>
+                      <p style={{ margin: '0 0 1rem', fontSize: '0.92rem' }}>
+                        Belum ada logo sponsor yang ditambahkan. Klik tombol di bawah untuk menambahkan logo sponsor Grand Final menggunakan link Google Drive.
+                      </p>
+                      <button type="button" className="btn btn-sm btn-gold" onClick={addSponsor}>
+                        + Tambah Logo Sponsor Pertama
+                      </button>
+                    </div>
+                  )}
                 </div>
               </div>
             )}

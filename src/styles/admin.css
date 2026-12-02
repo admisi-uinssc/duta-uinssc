@@ -251,6 +251,7 @@ td { padding: 1rem; font-size: 0.875rem; color: var(--white); }
 
 @media (max-width: 768px) {
   /* STRICT MOBILE NATIVE APP ARCHITECTURE: NO SHAPES IN SHAPES */
+  .admin-main .page .cms-flat-mobile,
   .admin-main .page > div[style*="background: '#050505'"],
   .admin-main .page > div[style*="background: '#000000'"],
   .admin-main .page > div[style*="border: '1px solid var(--border)'"],
@@ -617,6 +618,7 @@ td { padding: 1rem; font-size: 0.875rem; color: var(--white); }
 
 @media (max-width: 768px) {
   /* STRICT MOBILE NATIVE APP ARCHITECTURE: NO SHAPES IN SHAPES */
+  .admin-main .page .cms-flat-mobile,
   .admin-main .page > div[style*="background: '#050505'"],
   .admin-main .page > div[style*="background: '#000000'"],
   .admin-main .page > div[style*="border: '1px solid var(--border)'"],

@@ -2201,3 +2201,219 @@
     line-height: 1.45 !important;
   }
 }
+
+/* ==========================================================================
+   SPONSOR & MITRA GRAND FINAL SLIDER
+   ========================================================================== */
+.sponsor-showcase-section {
+  padding: 3.75rem 0 4rem;
+  background: radial-gradient(ellipse at 50% 0%, rgba(0, 145, 255, 0.14) 0%, rgba(0, 14, 34, 0.72) 55%, #000000 100%);
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid rgba(0, 145, 255, 0.18);
+  border-bottom: 1px solid rgba(0, 145, 255, 0.18);
+}
+
+.sponsor-header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.sponsor-section-title {
+  font-family: "Instrument Serif", "Times New Roman", Georgia, serif !important;
+  font-size: 2.35rem !important;
+  font-weight: 400 !important;
+  color: #ffffff !important;
+  margin: 0 0 0.4rem !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.01em;
+}
+
+.sponsor-section-subtitle {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.72);
+  margin: 0;
+  max-width: 620px;
+  line-height: 1.55;
+}
+
+.sponsor-slider-track {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 0.25rem 0 0.5rem;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sponsor-slider-track::-webkit-scrollbar {
+  display: none;
+}
+
+.sponsor-slide-card {
+  flex: 0 0 210px;
+  scroll-snap-align: start;
+  border-radius: 14px;
+  padding: 1.1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+  box-sizing: border-box;
+}
+
+.sponsor-slide-card--light {
+  background: rgba(248, 250, 252, 0.96);
+  border: 1px solid rgba(0, 145, 255, 0.26);
+  color: #0f172a;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.sponsor-slide-card--dark {
+  background: linear-gradient(180deg, rgba(8, 24, 48, 0.88) 0%, rgba(2, 8, 18, 0.96) 100%);
+  border: 1px solid rgba(0, 145, 255, 0.24);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+a.sponsor-slide-card:hover {
+  transform: translateY(-4px);
+  border-color: #0091ff;
+  box-shadow: 0 8px 22px rgba(0, 145, 255, 0.2);
+}
+
+a.sponsor-slide-card:hover .sponsor-logo-img {
+  transform: scale(1.04);
+}
+
+.sponsor-logo-wrap {
+  width: 100%;
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: transparent;
+}
+
+.sponsor-logo-img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.25s ease;
+}
+
+.sponsor-logo-fallback-text {
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.sponsor-slide-meta {
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.sponsor-slide-tier {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sponsor-slide-card--light .sponsor-slide-tier {
+  color: #0284c7;
+}
+
+.sponsor-slide-card--dark .sponsor-slide-tier {
+  color: #38bdf8;
+}
+
+.sponsor-slide-name {
+  font-family: var(--font-sans) !important;
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  margin: 0 !important;
+  line-height: 1.3 !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.sponsor-slide-card--light .sponsor-slide-name {
+  color: #0f172a !important;
+}
+
+.sponsor-slide-card--dark .sponsor-slide-name {
+  color: #ffffff !important;
+}
+
+@media (max-width: 768px) {
+  .sponsor-showcase-section {
+    padding: 1.75rem 0 2rem !important;
+  }
+
+  .sponsor-header-row {
+    margin-bottom: 1rem !important;
+  }
+
+  .sponsor-section-title {
+    font-size: 1.45rem !important;
+    margin-bottom: 0.25rem !important;
+  }
+
+  .sponsor-section-subtitle {
+    font-size: 0.78rem !important;
+    line-height: 1.45 !important;
+  }
+
+  .sponsor-slider-track {
+    gap: 0.65rem !important;
+    padding-right: 0.85rem !important;
+  }
+
+  .sponsor-slide-card {
+    flex: 0 0 154px !important;
+    padding: 0.8rem 0.75rem !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+    gap: 0.45rem !important;
+  }
+
+  a.sponsor-slide-card:hover,
+  a.sponsor-slide-card:active {
+    transform: none !important;
+  }
+
+  .sponsor-logo-wrap {
+    height: 62px !important;
+  }
+
+  .sponsor-slide-tier {
+    font-size: 0.58rem !important;
+  }
+
+  .sponsor-slide-name {
+    font-size: 0.74rem !important;
+  }
+}

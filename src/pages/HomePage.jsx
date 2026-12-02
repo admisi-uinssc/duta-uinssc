@@ -20,6 +20,7 @@ import Navbar from '../components/Navbar';
 import HeroSlider from '../components/HeroSlider';
 import FinalistShowcaseSlider from '../components/FinalistShowcaseSlider';
 import PromoBannerSlider from '../components/PromoBannerSlider';
+import SponsorSlider from '../components/SponsorSlider';
 import AboutSection from '../components/AboutSection';
 import BenefitsSection from '../components/BenefitsSection';
 import GallerySection from '../components/GallerySection';
@@ -374,6 +375,9 @@ export default function HomePage() {
         <RequirementsSection />
         <FAQSection />
       </div>
+
+      {/* Sponsor & Mitra Resmi Grand Final (Desktop & Mobile) */}
+      <SponsorSlider />
 
       <CTABanner />
       <MediaModal
