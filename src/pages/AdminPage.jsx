@@ -878,6 +878,40 @@ export default function AdminPage() {
     });
   };
 
+  // Shared bottom action bar helper for list-based CMS tabs
+  const renderCmsBottomActions = (addLabel, onAdd) => (
+    <div style={{
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      flexWrap: 'wrap',
+      gap: '0.75rem',
+      marginTop: '1.75rem',
+      paddingTop: '1.25rem',
+      borderTop: '1px solid var(--border-soft)'
+    }}>
+      <button type="button" className="btn btn-sm btn-outline-gold" onClick={onAdd}>
+        {addLabel}
+      </button>
+      <button
+        type="button"
+        className="btn btn-gold btn-sm"
+        onClick={handleCmsSave}
+        disabled={isSavingCms}
+        style={{
+          fontWeight: 700,
+          padding: '0.5rem 1.35rem',
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: '8px',
+          boxShadow: hasUnsavedCms ? '0 0 0 3px rgba(0, 145, 255, 0.25)' : 'none'
+        }}
+      >
+        <span>{isSavingCms ? 'Menyimpan...' : 'Simpan & Publikasikan'}</span>
+      </button>
+    </div>
+  );
+
   // CMS Contacts Helper
   const updateContacts = (field, val) => {
     const updated = {
@@ -2445,6 +2479,7 @@ export default function AdminPage() {
                   ))}
                   {cmsData.slider.length === 0 && <p style={{ color: '#cbd5e1', textAlign: 'center' }}>Tidak ada slide hero. Silakan klik tambah slide.</p>}
                 </div>
+                {cmsData.slider?.length > 0 && renderCmsBottomActions('+ Tambah Slide Baru', addSlide)}
               </div>
             )}
 
@@ -2537,6 +2572,7 @@ export default function AdminPage() {
                   ))}
                   {(!cmsData.promoBanners || cmsData.promoBanners.length === 0) && <div style={{ textAlign: 'center', color: '#cbd5e1', gridColumn: '1 / -1' }}>Belum ada banner promo.</div>}
                 </div>
+                {cmsData.promoBanners?.length > 0 && renderCmsBottomActions('+ Tambah Banner Promo', addPromoBanner)}
               </div>
             )}
 
@@ -2661,6 +2697,7 @@ export default function AdminPage() {
                   ))}
                   {(!cmsData.ambassadors || cmsData.ambassadors.length === 0) && <div style={{ gridColumn: '1 / -1', textAlign: 'center', color: '#cbd5e1' }}>Belum ada profil duta.</div>}
                 </div>
+                {cmsData.ambassadors?.length > 0 && renderCmsBottomActions('+ Tambah Duta Baru', addAmbassador)}
               </div>
             )}
 
@@ -3026,6 +3063,7 @@ export default function AdminPage() {
                     </div>
                   )}
                 </div>
+                {cmsData.sponsors?.length > 0 && renderCmsBottomActions('+ Tambah Logo Sponsor', addSponsor)}
               </div>
             )}
 
@@ -3131,6 +3169,7 @@ export default function AdminPage() {
                   })}
                   {cmsData.gallery.length === 0 && <div style={{ gridColumn: '1 / -1', textAlign: 'center', color: '#cbd5e1' }}>Galeri kosong.</div>}
                 </div>
+                {cmsData.gallery?.length > 0 && renderCmsBottomActions('+ Tambah Media (Foto / Video)', addGallery)}
               </div>
             )}
 
@@ -3458,11 +3497,7 @@ export default function AdminPage() {
                     <p style={{ color: '#cbd5e1', textAlign: 'center', padding: '2rem 0' }}>Tidak ada pengumuman. Silakan klik tombol "+ Tambah Pengumuman Baru".</p>
                   )}
 
-                  {(cmsData.announcements && cmsData.announcements.length > 0) && (
-                    <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '1rem' }}>
-                      <button className="btn btn-outline-gold" onClick={addAnnouncement}>+ Tambah Pengumuman Baru</button>
-                    </div>
-                  )}
+                  {(cmsData.announcements && cmsData.announcements.length > 0) && renderCmsBottomActions('+ Tambah Pengumuman Baru', addAnnouncement)}
                 </div>
               </div>
             )}
