@@ -888,7 +888,7 @@ export default function AdminPage() {
       gap: '0.75rem',
       marginTop: '1.75rem',
       paddingTop: '1.25rem',
-      borderTop: '1px solid var(--border-soft)'
+      borderTop: '1px solid #e2e8f0'
     }}>
       {addLabel && onAdd && (
         <button type="button" className="btn btn-sm btn-outline-gold" onClick={onAdd}>
@@ -1437,7 +1437,7 @@ export default function AdminPage() {
       {/* SIDEBAR (Desktop) */}
       <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
         <div className="sidebar-header">
-          <Image src="/assets/logo-main.png" alt="Logo" width={36} height={36} className="sidebar-logo" style={{ filter: 'brightness(0) invert(1) opacity(0.85)' }} />
+          <Image src="/assets/logo-main.png" alt="Logo" width={36} height={36} className="sidebar-logo" style={{ filter: 'brightness(0) opacity(0.88)' }} />
           <div className="sidebar-brand">
             <span className="brand-title">Admin Panel</span>
             <span className="brand-sub">Duta Kampus UIN SSC</span>
@@ -1470,12 +1470,12 @@ export default function AdminPage() {
               title="Ke Halaman Publik"
               style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', flexShrink: 0, textDecoration: 'none' }}
             >
-              <img src="/assets/logo-circle.png" alt="Logo" width="24" height="24" style={{ borderRadius: '50%', filter: 'brightness(0) invert(1)' }} />
-              <span style={{ fontSize: '0.98rem', fontWeight: 800, color: '#ffffff', letterSpacing: '-0.2px', whiteSpace: 'nowrap' }}>
-                PADUKA <span style={{ opacity: 0.45, fontWeight: 400 }}>|</span> <span style={{ color: '#0091ff' }}>Admin</span>
+              <img src="/assets/logo-circle.png" alt="Logo" width="24" height="24" style={{ borderRadius: '50%' }} />
+              <span style={{ fontSize: '0.98rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.2px', whiteSpace: 'nowrap' }}>
+                PADUKA <span style={{ color: '#cbd5e1', fontWeight: 400 }}>|</span> <span style={{ color: '#0284c7' }}>Admin</span>
               </span>
             </Link>
-            <h2 className="desktop-only" style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: '#ffffff', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            <h2 className="desktop-only" style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800, color: '#0f172a', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
               {pageTitles[page]}
             </h2>
           </div>
@@ -1498,7 +1498,7 @@ export default function AdminPage() {
             <button 
               className="btn btn-sm mobile-only" 
               onClick={handleLogout}
-              style={{ background: 'rgba(239, 68, 68, 0.15)', color: '#fca5a5', border: '1px solid rgba(239, 68, 68, 0.3)', height: '30px', minHeight: '30px', padding: '0 0.65rem', fontSize: '0.72rem', borderRadius: '8px', whiteSpace: 'nowrap' }}
+              style={{ background: '#fef2f2', color: '#dc2626', border: '1px solid #fecaca', height: '30px', minHeight: '30px', padding: '0 0.65rem', fontSize: '0.72rem', fontWeight: 700, borderRadius: '8px', whiteSpace: 'nowrap' }}
             >
               Keluar
             </button>
@@ -1520,12 +1520,12 @@ export default function AdminPage() {
             {/* Banner info if there are pending accounts */}
             {pendingUsersCount > 0 && (
               <div style={{
-                background: 'rgba(245, 158, 11, 0.12)',
-                border: '1.5px solid rgba(245, 158, 11, 0.35)',
+                background: '#fffbeb',
+                border: '1px solid #fde68a',
                 borderRadius: '14px',
                 padding: '1.25rem 1.5rem',
                 marginBottom: '1.75rem',
-                boxShadow: '0 4px 14px rgba(217, 119, 6, 0.08)'
+                boxShadow: '0 2px 10px rgba(217, 119, 6, 0.06)'
               }}>
                 <div style={{
                   display: 'flex',
@@ -1562,8 +1562,8 @@ export default function AdminPage() {
                     <div
                       key={u.id}
                       style={{
-                        background: '#050505',
-                        border: '1px solid rgba(245, 158, 11, 0.35)',
+                        background: '#ffffff',
+                        border: '1px solid #fde68a',
                         borderRadius: '10px',
                         padding: '0.875rem 1rem',
                         display: 'flex',
@@ -1573,8 +1573,8 @@ export default function AdminPage() {
                       }}
                     >
                       <div>
-                        <div style={{ fontWeight: 700, color: 'var(--white)', fontSize: '0.875rem' }}>{resolveApplicantName(u, u.email)}</div>
-                        <div style={{ fontSize: '0.75rem', color: 'var(--white)' }}>NIM: {u.nim || '—'} · {u.fakultas || u.jurusan}</div>
+                        <div style={{ fontWeight: 700, color: '#0f172a', fontSize: '0.875rem' }}>{resolveApplicantName(u, u.email)}</div>
+                        <div style={{ fontSize: '0.75rem', color: '#475569' }}>NIM: {u.nim || '—'} · {u.fakultas || u.jurusan}</div>
                       </div>
                       <div style={{ display: 'flex', gap: '6px' }}>
                         <button
@@ -1612,7 +1612,7 @@ export default function AdminPage() {
                 style={{ cursor: 'pointer', transition: 'transform 0.2s, box-shadow 0.2s' }}
                 title="Klik untuk melihat semua akun pelamar"
               >
-                <div className="stat-card-icon" style={{ background: 'rgba(0, 18, 42,0.1)', color: 'var(--white)' }}>
+                <div className="stat-card-icon" style={{ background: '#eff6ff', color: '#0284c7' }}>
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                 </div>
                 <div>
@@ -1627,7 +1627,7 @@ export default function AdminPage() {
                 style={{ cursor: 'pointer', transition: 'transform 0.2s, box-shadow 0.2s' }}
                 title="Klik untuk melihat akun yang menunggu persetujuan"
               >
-                <div className="stat-card-icon" style={{ background: 'rgba(180,83,9,0.15)', color: '#b45309' }}>
+                <div className="stat-card-icon" style={{ background: '#fef3c7', color: '#b45309' }}>
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                 </div>
                 <div>
@@ -1642,7 +1642,7 @@ export default function AdminPage() {
                 style={{ cursor: 'pointer', transition: 'transform 0.2s, box-shadow 0.2s' }}
                 title="Klik untuk melihat berkas pendaftar yang 100% lengkap"
               >
-                <div className="stat-card-icon" style={{ background: 'rgba(22,163,74,0.15)', color: '#4ade80' }}>
+                <div className="stat-card-icon" style={{ background: '#dcfce7', color: '#15803d' }}>
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
                 </div>
                 <div>
@@ -1657,7 +1657,7 @@ export default function AdminPage() {
                 style={{ cursor: 'pointer', transition: 'transform 0.2s, box-shadow 0.2s' }}
                 title="Klik untuk melihat pendaftar yang berkasnya masih draf"
               >
-                <div className="stat-card-icon" style={{ background: 'rgba(245,158,11,0.15)', color: '#d97706' }}>
+                <div className="stat-card-icon" style={{ background: '#fff7ed', color: '#c2410c' }}>
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
                 </div>
                 <div>
@@ -1672,7 +1672,7 @@ export default function AdminPage() {
                 style={{ cursor: 'pointer', transition: 'transform 0.2s, box-shadow 0.2s' }}
                 title="Klik untuk melihat peserta yang lolos seleksi berkas"
               >
-                <div className="stat-card-icon" style={{ background: 'rgba(0, 18, 42,0.15)', color: 'var(--white)' }}>
+                <div className="stat-card-icon" style={{ background: '#e0f2fe', color: '#0369a1' }}>
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                 </div>
                 <div>
@@ -1683,13 +1683,13 @@ export default function AdminPage() {
             </div>
 
             {/* Quick Actions & Recent Applicants */}
-            <div style={{ marginTop: '2rem', background: '#050505', border: '1px solid var(--border)', borderRadius: '16px', padding: '1.75rem', boxShadow: 'var(--shadow-sm)' }}>
+            <div style={{ marginTop: '2rem', background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '16px', padding: '1.75rem', boxShadow: '0 2px 10px rgba(15, 23, 42, 0.04)' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '0.75rem' }}>
                 <div>
-                  <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--white)', margin: 0 }}>
+                  <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0f172a', margin: 0 }}>
                     Calon Duta Terdaftar Terbaru
                   </h3>
-                  <p style={{ margin: '4px 0 0', fontSize: '0.825rem', color: '#cbd5e1' }}>
+                  <p style={{ margin: '4px 0 0', fontSize: '0.825rem', color: '#64748b' }}>
                     Pantau kelengkapan berkas dan status akun secara real-time.
                   </p>
                 </div>
@@ -1730,10 +1730,10 @@ export default function AdminPage() {
 
                       return (
                         <tr key={u.id || idx}>
-                          <td style={{ color: '#cbd5e1' }}>{idx + 1}</td>
+                          <td style={{ color: '#64748b' }}>{idx + 1}</td>
                           <td>
                             <div className="td-name">{resolveApplicantName(u, u.email)}</div>
-                            <div style={{ fontSize: '0.75rem', color: '#cbd5e1' }}>{u.email}</div>
+                            <div style={{ fontSize: '0.75rem', color: '#64748b' }}>{u.email}</div>
                           </td>
                           <td className="td-nim">{u.nim || '—'}</td>
                           <td style={{ fontSize: '0.825rem' }}>{u.fakultas || u.jurusan || '—'}</td>
@@ -1768,8 +1768,8 @@ export default function AdminPage() {
                                 fontWeight: 700,
                                 padding: '2px 8px',
                                 borderRadius: '4px',
-                                background: currentStage === 'lolos' ? 'rgba(34, 197, 94, 0.15)' : currentStage === 'tidak_lolos' ? 'rgba(239, 68, 68, 0.15)' : 'rgba(0, 145, 255, 0.12)',
-                                color: currentStage === 'lolos' ? '#4ade80' : currentStage === 'tidak_lolos' ? '#f87171' : '#38bdf8'
+                                background: currentStage === 'lolos' ? '#dcfce7' : currentStage === 'tidak_lolos' ? '#fee2e2' : '#eff6ff',
+                                color: currentStage === 'lolos' ? '#15803d' : currentStage === 'tidak_lolos' ? '#dc2626' : '#0284c7'
                               }}
                             >
                               {currentStage === 'lolos' ? 'Lolos Seleksi' : currentStage === 'tidak_lolos' ? 'Tidak Lolos' : 'Dalam Peninjauan'}
@@ -1874,20 +1874,20 @@ export default function AdminPage() {
 
                       return (
                         <tr key={u.id || idx}>
-                          <td style={{ color: '#cbd5e1' }}>{idx + 1}</td>
+                          <td style={{ color: '#64748b' }}>{idx + 1}</td>
                           <td>
                             <div className="td-name">{resolveApplicantName(u, u.email)}</div>
-                            <div style={{ fontSize: '0.75rem', color: '#cbd5e1' }}>{u.email}</div>
+                            <div style={{ fontSize: '0.75rem', color: '#64748b' }}>{u.email}</div>
                           </td>
                           <td>
                             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                              <code style={{ fontSize: '0.8rem', background: '#0d0814', padding: '3px 7px', borderRadius: '4px', color: 'var(--white)', fontWeight: 600 }}>
+                              <code style={{ fontSize: '0.8rem', background: '#f1f5f9', padding: '3px 7px', borderRadius: '4px', color: '#0f172a', fontWeight: 600 }}>
                                 {revealedPasswords[u.email] ? (u.password || '—') : '••••••••'}
                               </code>
                               <button
                                 type="button"
                                 onClick={() => toggleRevealPassword(u.email)}
-                                style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '2px 4px', color: '#e2e8f0', display: 'inline-flex', alignItems: 'center' }}
+                                style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '2px 4px', color: '#475569', display: 'inline-flex', alignItems: 'center' }}
                                 title={revealedPasswords[u.email] ? "Sembunyikan Kata Sandi" : "Lihat Kata Sandi"}
                               >
                                 {revealedPasswords[u.email] ? (
@@ -1900,7 +1900,7 @@ export default function AdminPage() {
                                 type="button"
                                 onClick={() => handleOpenChangePassword(u)}
                                 className="btn btn-sm"
-                                style={{ padding: '3px 8px', fontSize: '0.72rem', border: '1px solid rgba(0, 145, 255, 0.35)', background: 'rgba(0, 145, 255, 0.12)', color: '#38bdf8', fontWeight: 600 }}
+                                style={{ padding: '3px 8px', fontSize: '0.72rem', border: '1px solid #bfdbfe', background: '#eff6ff', color: '#0284c7', fontWeight: 700 }}
                                 title="Ubah Kata Sandi Calon Duta"
                               >
                                 Ubah
@@ -1910,8 +1910,8 @@ export default function AdminPage() {
                           <td className="td-nim">{u.nim || '—'}</td>
                           <td style={{ fontSize: '0.825rem' }}>
                             <div>{u.fakultas || '—'}</div>
-                            <div style={{ fontSize: '0.72rem', color: '#cbd5e1' }}>{u.jurusan}</div>
-                            <div style={{ fontSize: '0.72rem', color: 'var(--gold)', fontWeight: 700, marginTop: '2px' }}>
+                            <div style={{ fontSize: '0.72rem', color: '#64748b' }}>{u.jurusan}</div>
+                            <div style={{ fontSize: '0.72rem', color: '#0284c7', fontWeight: 700, marginTop: '2px' }}>
                               Semester {u.semester && u.semester !== '—' ? u.semester : '—'}
                             </div>
                           </td>
@@ -1940,7 +1940,7 @@ export default function AdminPage() {
                             </span>
                           </td>
                           <td>
-                            <div style={{ display: 'flex', gap: '6px', alignItems: 'center', flexWrap: 'wrap' }}>
+                            <div className="td-actions" style={{ display: 'flex', gap: '6px', alignItems: 'center', flexWrap: 'wrap' }}>
                               {status === 'pending' && (
                                 <>
                                   <button 
@@ -1963,7 +1963,7 @@ export default function AdminPage() {
                               {status === 'approved' && (
                                 <button 
                                   className="btn btn-sm" 
-                                  style={{ padding: '4px 8px', fontSize: '0.75rem', border: '1px solid rgba(0, 145, 255, 0.3)', background: 'rgba(0, 145, 255, 0.08)', color: '#e2e8f0' }}
+                                  style={{ padding: '4px 8px', fontSize: '0.75rem', border: '1px solid #cbd5e1', background: '#f8fafc', color: '#334155', fontWeight: 600 }}
                                   onClick={() => handleRejectUser(u.email)}
                                 >
                                   Batalkan
@@ -2098,31 +2098,31 @@ export default function AdminPage() {
 
                     return (
                       <tr key={item.id}>
-                        <td style={{ color: '#cbd5e1' }}>{idx + 1}</td>
+                        <td style={{ color: '#64748b' }}>{idx + 1}</td>
                         <td>
                           <div className="td-name">{item.namaLengkap}</div>
-                          <div style={{ fontSize: '0.72rem', color: '#cbd5e1' }}>{item.email}</div>
+                          <div style={{ fontSize: '0.72rem', color: '#64748b' }}>{item.email}</div>
                           {(() => {
                             const uMatch = registeredUsers.find(u => (u.email || '').toLowerCase() === (item.email || '').toLowerCase());
                             const pwd = item.password || uMatch?.password;
                             if (!pwd) return null;
                             return (
                               <div style={{ marginTop: '3px', display: 'flex', alignItems: 'center', gap: '5px' }}>
-                                <span style={{ fontSize: '0.68rem', color: '#cbd5e1' }}>Sandi:</span>
-                                <code style={{ fontSize: '0.72rem', background: '#0d0814', padding: '1px 5px', borderRadius: '3px', color: 'var(--white)', fontWeight: 600 }}>
+                                <span style={{ fontSize: '0.68rem', color: '#64748b' }}>Sandi:</span>
+                                <code style={{ fontSize: '0.72rem', background: '#f1f5f9', padding: '1px 5px', borderRadius: '3px', color: '#0f172a', fontWeight: 600 }}>
                                   {revealedPasswords[item.email] ? pwd : '••••••'}
                                 </code>
                                 <button
                                   type="button"
                                   onClick={() => toggleRevealPassword(item.email)}
-                                  style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '0', fontSize: '0.68rem', color: 'var(--gold)', fontWeight: 600 }}
+                                  style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '0', fontSize: '0.68rem', color: '#0284c7', fontWeight: 600 }}
                                 >
                                   {revealedPasswords[item.email] ? 'Tutup' : 'Lihat'}
                                 </button>
                                 <button
                                   type="button"
                                   onClick={() => handleOpenChangePassword(uMatch || item)}
-                                  style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '0 4px', fontSize: '0.68rem', color: 'var(--white)', fontWeight: 600, textDecoration: 'underline' }}
+                                  style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '0 4px', fontSize: '0.68rem', color: '#334155', fontWeight: 600, textDecoration: 'underline' }}
                                 >
                                   Ubah
                                 </button>
@@ -2133,12 +2133,12 @@ export default function AdminPage() {
                         <td className="td-nim">{item.nim}</td>
                         <td style={{ fontSize: '0.8rem', maxWidth: 190 }}>
                           <div>{item.fakultas || '—'}</div>
-                          <div style={{ fontSize: '0.72rem', color: '#cbd5e1' }}>{item.prodi || item.jurusan}</div>
-                          <div style={{ fontSize: '0.72rem', color: 'var(--gold)', fontWeight: 700, marginTop: '2px' }}>
+                          <div style={{ fontSize: '0.72rem', color: '#64748b' }}>{item.prodi || item.jurusan}</div>
+                          <div style={{ fontSize: '0.72rem', color: '#0284c7', fontWeight: 700, marginTop: '2px' }}>
                             Semester {item.semester && item.semester !== '—' ? item.semester : '—'}
                           </div>
                         </td>
-                        <td style={{ fontWeight: 700, color: 'var(--white)' }}>
+                        <td style={{ fontWeight: 700, color: '#0f172a' }}>
                           {item.ipk || '—'}
                         </td>
                         <td>
@@ -2162,17 +2162,17 @@ export default function AdminPage() {
                         </td>
                         <td>
                           {stage === 'lolos' && (
-                            <span className="badge" style={{ background: 'rgba(22,163,74,0.15)', color: '#4ade80', border: '1px solid rgba(74,222,128,0.4)', fontWeight: 800 }}>
+                            <span className="badge" style={{ background: '#dcfce7', color: '#15803d', border: '1px solid #86efac', fontWeight: 800 }}>
                               BERKAS DITERIMA
                             </span>
                           )}
                           {stage === 'tidak_lolos' && (
-                            <span className="badge" style={{ background: 'rgba(239, 68, 68, 0.15)', color: '#f87171', border: '1px solid rgba(239, 68, 68, 0.35)', fontWeight: 800 }}>
+                            <span className="badge" style={{ background: '#fee2e2', color: '#dc2626', border: '1px solid #fca5a5', fontWeight: 800 }}>
                               TIDAK LOLOS
                             </span>
                           )}
                           {stage === 'review' && (
-                            <span className="badge" style={{ background: 'rgba(245, 158, 11, 0.15)', color: '#fbbf24', border: '1px solid rgba(245, 158, 11, 0.35)', fontWeight: 700 }}>
+                            <span className="badge" style={{ background: '#fef3c7', color: '#b45309', border: '1px solid #fcd34d', fontWeight: 700 }}>
                               DALAM PENINJAUAN
                             </span>
                           )}
@@ -2181,7 +2181,7 @@ export default function AdminPage() {
                           {(() => {
                             const fStatus = item.finalistStatus || (item.isFinalist ? 'finalis' : 'belum');
                             return (
-                              <div style={{ display: 'inline-flex', borderRadius: '9999px', border: '1px solid var(--border)', overflow: 'hidden', background: '#000000' }}>
+                              <div style={{ display: 'inline-flex', borderRadius: '9999px', border: '1px solid #cbd5e1', overflow: 'hidden', background: '#f8fafc' }}>
                                 <button
                                   type="button"
                                   onClick={(e) => { e.stopPropagation(); handleSetFinalistStatus(item.id, 'finalis'); }}
@@ -2191,8 +2191,8 @@ export default function AdminPage() {
                                     fontSize: '0.72rem',
                                     fontWeight: 700,
                                     cursor: 'pointer',
-                                    background: fStatus === 'finalis' ? '#166534' : 'transparent',
-                                    color: fStatus === 'finalis' ? '#ffffff' : 'var(--text-mid)',
+                                    background: fStatus === 'finalis' ? '#16a34a' : 'transparent',
+                                    color: fStatus === 'finalis' ? '#ffffff' : '#475569',
                                     transition: 'all 0.15s ease'
                                   }}
                                   title="Tetapkan Lolos sebagai Finalis"
@@ -2204,14 +2204,14 @@ export default function AdminPage() {
                                   onClick={(e) => { e.stopPropagation(); handleSetFinalistStatus(item.id, 'tidak_lolos'); }}
                                   style={{
                                     border: 'none',
-                                    borderLeft: '1px solid var(--border)',
-                                    borderRight: '1px solid var(--border)',
+                                    borderLeft: '1px solid #cbd5e1',
+                                    borderRight: '1px solid #cbd5e1',
                                     padding: '4px 8px',
                                     fontSize: '0.72rem',
                                     fontWeight: 700,
                                     cursor: 'pointer',
-                                    background: fStatus === 'tidak_lolos' ? '#991b1b' : 'transparent',
-                                    color: fStatus === 'tidak_lolos' ? '#ffffff' : 'var(--text-mid)',
+                                    background: fStatus === 'tidak_lolos' ? '#dc2626' : 'transparent',
+                                    color: fStatus === 'tidak_lolos' ? '#ffffff' : '#475569',
                                     transition: 'all 0.15s ease'
                                   }}
                                   title="Tetapkan Tidak Lolos ke Final"
@@ -2227,8 +2227,8 @@ export default function AdminPage() {
                                     fontSize: '0.7rem',
                                     fontWeight: 600,
                                     cursor: 'pointer',
-                                    background: fStatus === 'belum' ? '#cbd5e1' : 'transparent',
-                                    color: fStatus === 'belum' ? '#0f172a' : 'var(--text-light)',
+                                    background: fStatus === 'belum' ? '#e2e8f0' : 'transparent',
+                                    color: fStatus === 'belum' ? '#0f172a' : '#64748b',
                                     transition: 'all 0.15s ease'
                                   }}
                                   title="Reset / Belum Diputuskan"
@@ -2267,7 +2267,7 @@ export default function AdminPage() {
                             ) : (
                               <button
                                 className="btn btn-sm"
-                                style={{ padding: '4px 8px', fontSize: '0.72rem', background: 'rgba(239, 68, 68, 0.15)', color: '#f87171', border: '1px solid rgba(239, 68, 68, 0.35)' }}
+                                style={{ padding: '4px 8px', fontSize: '0.72rem', background: '#fee2e2', color: '#dc2626', border: '1px solid #fca5a5', fontWeight: 700 }}
                                 onClick={() => handleSetDossierStatus(item.id, 'review')}
                                 title="Kembalikan ke status peninjauan"
                               >
@@ -2290,20 +2290,20 @@ export default function AdminPage() {
             ======================================================== */}
         {page === 'cms' && !cmsData && (
           <div className="page active" style={{ width: '100%', boxSizing: 'border-box', textAlign: 'center', padding: '5rem 2rem' }}>
-            <div style={{ width: '38px', height: '38px', border: '3px solid #e2e8f0', borderTopColor: 'var(--gold)', borderRadius: '50%', margin: '0 auto 1.25rem', animation: 'spin 0.8s linear infinite' }} />
-            <h3 style={{ color: 'var(--white)', fontWeight: 800, margin: '0 0 0.5rem' }}>Memuat Konten Website...</h3>
-            <p style={{ color: '#cbd5e1', fontSize: '0.875rem', margin: 0 }}>Mengambil data konten dan tautan foto terkini dari server.</p>
+            <div style={{ width: '38px', height: '38px', border: '3px solid #e2e8f0', borderTopColor: '#0091ff', borderRadius: '50%', margin: '0 auto 1.25rem', animation: 'spin 0.8s linear infinite' }} />
+            <h3 style={{ color: '#0f172a', fontWeight: 800, margin: '0 0 0.5rem' }}>Memuat Konten Website...</h3>
+            <p style={{ color: '#64748b', fontSize: '0.875rem', margin: 0 }}>Mengambil data konten dan tautan foto terkini dari server.</p>
           </div>
         )}
 
         {page === 'cms' && cmsData && (
           <div className="page active" style={{ width: '100%', boxSizing: 'border-box' }}>
             {/* CMS Top Header & Instant Sync Action */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.5rem', background: '#000000', padding: '1rem 1.25rem', borderRadius: '12px', border: '1px solid var(--border)' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.5rem', background: '#ffffff', padding: '1rem 1.25rem', borderRadius: '12px', border: '1px solid #e2e8f0', boxShadow: '0 1px 3px rgba(15, 23, 42, 0.04)' }}>
               <div>
-                <div style={{ fontWeight: 800, color: 'var(--white)', fontSize: '1rem' }}>Manajemen Konten Publik (CMS)</div>
-                <div style={{ fontSize: '0.8rem', color: hasUnsavedCms ? '#b45309' : '#16a34a', display: 'flex', alignItems: 'center', gap: '6px', marginTop: '3px' }}>
-                  <span style={{ width: 8, height: 8, borderRadius: '50%', background: hasUnsavedCms ? '#f59e0b' : '#22c55e', display: 'inline-block' }} />
+                <div style={{ fontWeight: 800, color: '#0f172a', fontSize: '1rem' }}>Manajemen Konten Publik (CMS)</div>
+                <div style={{ fontSize: '0.8rem', color: hasUnsavedCms ? '#b45309' : '#15803d', display: 'flex', alignItems: 'center', gap: '6px', marginTop: '3px' }}>
+                  <span style={{ width: 8, height: 8, borderRadius: '50%', background: hasUnsavedCms ? '#f59e0b' : '#16a34a', display: 'inline-block' }} />
                   {hasUnsavedCms 
                     ? 'Ada perubahan yang belum dipublikasikan — Klik tombol untuk menayangkan ke website.' 
                     : 'Semua konten telah tersimpan dan tayang aktif di website.'}
@@ -2388,7 +2388,7 @@ export default function AdminPage() {
               <div className="cms-section-shell">
                 <div className="settings-card-header">
                   <div>
-                    <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--white)' }}>Slider Hero Beranda</h3>
+                    <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a' }}>Slider Hero Beranda</h3>
                     <p>Atur foto atau video latar, judul, deskripsi, dan tombol aksi di beranda. Jika judul, deskripsi, dan tombol dikosongkan, slide hanya akan menampilkan video atau foto secara penuh.</p>
                   </div>
                   <button type="button" className="btn btn-sm btn-outline-gold" onClick={addSlide}>+ Tambah Slide Baru</button>
@@ -2398,7 +2398,7 @@ export default function AdminPage() {
                   {cmsData.slider.map((slide, idx) => (
                     <div key={slide.id || idx} className="cms-item-card">
                       <div className="cms-item-card-header">
-                        <h4 style={{ fontWeight: 800, color: 'var(--white)', fontSize: '1.05rem', margin: 0 }}>Slide #{idx + 1}</h4>
+                        <h4 style={{ fontWeight: 800, color: '#0f172a', fontSize: '1.05rem', margin: 0 }}>Slide #{idx + 1}</h4>
                         <button type="button" className="btn btn-sm btn-danger cms-icon-btn" onClick={() => removeSlide(idx)}>Hapus Slide</button>
                       </div>
 
@@ -2491,7 +2491,7 @@ export default function AdminPage() {
                       </div>
                     </div>
                   ))}
-                  {cmsData.slider.length === 0 && <p style={{ color: '#cbd5e1', textAlign: 'center' }}>Tidak ada slide hero. Silakan klik tambah slide.</p>}
+                  {cmsData.slider.length === 0 && <p style={{ color: '#64748b', textAlign: 'center' }}>Tidak ada slide hero. Silakan klik tambah slide.</p>}
                 </div>
                 {cmsData.slider?.length > 0 && renderCmsBottomActions('+ Tambah Slide Baru', addSlide)}
               </div>
@@ -2502,7 +2502,7 @@ export default function AdminPage() {
               <div className="cms-section-shell">
                 <div className="settings-card-header">
                   <div>
-                    <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--white)' }}>Banner Promo Slider</h3>
+                    <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a' }}>Banner Promo Slider</h3>
                     <p>Atur banner slide promosi di beranda. Mendukung foto maupun video.</p>
                   </div>
                   <button type="button" className="btn btn-sm btn-outline-gold" onClick={addPromoBanner}>+ Tambah Banner Promo</button>
@@ -2512,7 +2512,7 @@ export default function AdminPage() {
                   {cmsData.promoBanners?.map((item, idx) => (
                     <div key={item.id || idx} className="cms-item-card">
                       <div className="cms-item-card-header">
-                        <h4 style={{ fontWeight: 800, color: 'var(--white)', margin: 0 }}>Banner #{idx + 1}</h4>
+                        <h4 style={{ fontWeight: 800, color: '#0f172a', margin: 0 }}>Banner #{idx + 1}</h4>
                         <button type="button" className="btn btn-sm btn-danger cms-icon-btn" onClick={() => removePromoBanner(idx)}>Hapus</button>
                       </div>
 
@@ -2533,7 +2533,7 @@ export default function AdminPage() {
                           <select 
                             value={item.mediaType || 'auto'} 
                             onChange={e => updatePromoBanner(idx, 'mediaType', e.target.value)}
-                            style={{ padding: '0.3rem 0.5rem', fontSize: '0.78rem', borderRadius: '9999px', border: '1px solid var(--border)', background: 'var(--surface)' }}
+                            style={{ padding: '0.3rem 0.5rem', fontSize: '0.78rem', borderRadius: '9999px', border: '1px solid #cbd5e1', background: '#ffffff', color: '#0f172a' }}
                           >
                             <option value="auto">Deteksi Otomatis</option>
                             <option value="photo">Foto</option>
@@ -2584,7 +2584,7 @@ export default function AdminPage() {
                       })()}
                     </div>
                   ))}
-                  {(!cmsData.promoBanners || cmsData.promoBanners.length === 0) && <div style={{ textAlign: 'center', color: '#cbd5e1', gridColumn: '1 / -1' }}>Belum ada banner promo.</div>}
+                  {(!cmsData.promoBanners || cmsData.promoBanners.length === 0) && <div style={{ textAlign: 'center', color: '#64748b', gridColumn: '1 / -1' }}>Belum ada banner promo.</div>}
                 </div>
                 {cmsData.promoBanners?.length > 0 && renderCmsBottomActions('+ Tambah Banner Promo', addPromoBanner)}
               </div>
@@ -2595,7 +2595,7 @@ export default function AdminPage() {
               <div className="cms-section-shell">
                 <div className="settings-card-header">
                   <div>
-                    <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--white)' }}>Profil Duta Kampus</h3>
+                    <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a' }}>Profil Duta Kampus</h3>
                     <p>Atur daftar profil duta mahasiswa yang ditampilkan di halaman publik Profil Duta dan showcase Beranda.</p>
                   </div>
                   <button type="button" className="btn btn-sm btn-outline-gold" onClick={addAmbassador}>+ Tambah Duta Baru</button>
@@ -2605,7 +2605,7 @@ export default function AdminPage() {
                   {cmsData.ambassadors?.map((item, idx) => (
                     <div key={item.id || idx} className="cms-item-card">
                       <div className="cms-item-card-header">
-                        <h4 style={{ fontWeight: 800, color: 'var(--white)', margin: 0 }}>Duta #{idx + 1}</h4>
+                        <h4 style={{ fontWeight: 800, color: '#0f172a', margin: 0 }}>Duta #{idx + 1}</h4>
                         <button type="button" className="btn btn-sm btn-danger cms-icon-btn" onClick={() => removeAmbassador(idx)}>Hapus</button>
                       </div>
 
@@ -2633,10 +2633,10 @@ export default function AdminPage() {
                             width: '100%',
                             padding: '0.6rem 0.75rem',
                             borderRadius: '12px',
-                            border: '1px solid var(--border)',
-                            background: '#050505',
+                            border: '1px solid #cbd5e1',
+                            background: '#ffffff',
                             fontWeight: 600,
-                            color: 'var(--white)'
+                            color: '#0f172a'
                           }}
                         >
                           {AMBASSADOR_YEARS.map(y => (
@@ -2657,10 +2657,10 @@ export default function AdminPage() {
                             width: '100%',
                             padding: '0.6rem 0.75rem',
                             borderRadius: '12px',
-                            border: '1px solid var(--border)',
-                            background: '#050505',
+                            border: '1px solid #cbd5e1',
+                            background: '#ffffff',
                             fontWeight: 600,
-                            color: 'var(--white)'
+                            color: '#0f172a'
                           }}
                         >
                           {AMBASSADOR_CATEGORIES.filter(c => c.id !== 'all').map(c => (
@@ -2683,11 +2683,11 @@ export default function AdminPage() {
                               onClick={() => setAdminMediaPreview({ url: item.img, title: item.name || 'Profil Duta' })}
                               title="Pratinjau"
                             >
-                              <Image src={media.thumbnailUrl || item.img} alt="" style={{ width: '60px', height: '60px', objectFit: 'cover', borderRadius: '50%', border: '2px solid var(--gold)' }} />
+                              <Image src={media.thumbnailUrl || item.img} alt="" style={{ width: '60px', height: '60px', objectFit: 'cover', borderRadius: '50%', border: '2px solid #0091ff' }} />
                             </div>
-                            <div style={{ fontSize: '0.8rem', color: '#e2e8f0', flex: 1 }}>
-                              <strong>{item.name || 'Nama'}</strong>
-                              <div style={{ color: 'var(--gold)', fontWeight: 600, fontSize: '0.75rem' }}>
+                            <div style={{ fontSize: '0.8rem', color: '#334155', flex: 1 }}>
+                              <strong style={{ color: '#0f172a' }}>{item.name || 'Nama'}</strong>
+                              <div style={{ color: '#0284c7', fontWeight: 700, fontSize: '0.75rem' }}>
                                 {getAmbassadorCategoryLabel(item.category || 'winner')} · Angkatan {item.year || '2026'}
                               </div>
                               <div>{item.faculty} · {item.major}</div>
@@ -2707,7 +2707,7 @@ export default function AdminPage() {
                       })()}
                     </div>
                   ))}
-                  {(!cmsData.ambassadors || cmsData.ambassadors.length === 0) && <div style={{ gridColumn: '1 / -1', textAlign: 'center', color: '#cbd5e1' }}>Belum ada profil duta.</div>}
+                  {(!cmsData.ambassadors || cmsData.ambassadors.length === 0) && <div style={{ gridColumn: '1 / -1', textAlign: 'center', color: '#64748b' }}>Belum ada profil duta.</div>}
                 </div>
                 {cmsData.ambassadors?.length > 0 && renderCmsBottomActions('+ Tambah Duta Baru', addAmbassador)}
               </div>
@@ -2718,7 +2718,7 @@ export default function AdminPage() {
               <div className="cms-section-shell">
                 <div className="settings-card-header">
                   <div>
-                    <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--white)' }}>
+                    <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a' }}>
                       Pengaturan Showcase Slider Finalis di Beranda Utama
                     </h3>
                     <p>
@@ -2730,8 +2730,8 @@ export default function AdminPage() {
                 <div className="cms-item-card" style={{ marginBottom: '1.25rem' }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
                     <div>
-                      <strong style={{ fontSize: '0.95rem', color: 'var(--white)' }}>Status Tampil di Halaman Utama (Slider Beranda)</strong>
-                      <div style={{ fontSize: '0.8rem', color: '#e2e8f0', marginTop: '2px' }}>
+                      <strong style={{ fontSize: '0.95rem', color: '#0f172a' }}>Status Tampil di Halaman Utama (Slider Beranda)</strong>
+                      <div style={{ fontSize: '0.8rem', color: '#64748b', marginTop: '2px' }}>
                         {cmsData.finalistShowcase?.enabled !== false ? 'Aktif — Ditampilkan sebagai sorotan utama tepat di bawah hero slider.' : 'Nonaktif — Slider finalis disembunyikan dari halaman depan.'}
                       </div>
                     </div>
@@ -2755,9 +2755,9 @@ export default function AdminPage() {
                     </label>
                   </div>
 
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '1rem', marginTop: '1.25rem', paddingTop: '1rem', borderTop: '1px solid var(--border-soft)' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '1rem', marginTop: '1.25rem', paddingTop: '1rem', borderTop: '1px solid #e2e8f0' }}>
                     <div className="form-group" style={{ marginBottom: 0 }}>
-                      <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#e2e8f0', marginBottom: '0.35rem' }}>
+                      <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#334155', marginBottom: '0.35rem' }}>
                         Judul Bagian Showcase
                       </label>
                       <input
@@ -2777,7 +2777,7 @@ export default function AdminPage() {
                       />
                     </div>
                     <div className="form-group" style={{ marginBottom: 0 }}>
-                      <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#e2e8f0', marginBottom: '0.35rem' }}>
+                      <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#334155', marginBottom: '0.35rem' }}>
                         Subjudul / Keterangan Singkat
                       </label>
                       <input
@@ -2800,16 +2800,16 @@ export default function AdminPage() {
                 </div>
 
                 <div style={{
-                  background: 'rgba(22,163,74,0.08)',
-                  border: '1px solid rgba(74, 222, 128, 0.35)',
+                  background: '#f0fdf4',
+                  border: '1px solid #86efac',
                   borderRadius: '12px',
                   padding: '0.9rem 1.15rem',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '0.75rem'
                 }}>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" strokeWidth="2" style={{ flexShrink: 0 }}><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-                  <div style={{ fontSize: '0.82rem', color: '#4ade80', lineHeight: 1.5 }}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15803d" strokeWidth="2" style={{ flexShrink: 0 }}><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                  <div style={{ fontSize: '0.82rem', color: '#15803d', lineHeight: 1.5 }}>
                     <strong>Otomatis Terhubung:</strong> Setiap peserta yang Anda tetapkan sebagai <em>&ldquo;Lolos Finalis&rdquo;</em> dan telah memasukkan foto profil di dashboard mereka akan otomatis tampil pada slider beranda ini tanpa perlu input ulang manual.
                   </div>
                 </div>
@@ -2822,7 +2822,7 @@ export default function AdminPage() {
               <div className="cms-section-shell">
                 <div className="settings-card-header">
                   <div>
-                    <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--white)' }}>
+                    <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a' }}>
                       Slide Logo Sponsor & Mitra Grand Final
                     </h3>
                     <p>
@@ -2838,8 +2838,8 @@ export default function AdminPage() {
                 <div className="cms-item-card" style={{ marginBottom: '1.25rem' }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
                     <div>
-                      <strong style={{ fontSize: '0.95rem', color: 'var(--white)' }}>Status Tampil Slider Sponsor di Beranda</strong>
-                      <div style={{ fontSize: '0.8rem', color: '#cbd5e1', marginTop: '2px' }}>
+                      <strong style={{ fontSize: '0.95rem', color: '#0f172a' }}>Status Tampil Slider Sponsor di Beranda</strong>
+                      <div style={{ fontSize: '0.8rem', color: '#64748b', marginTop: '2px' }}>
                         {cmsData.sponsorShowcase?.enabled !== false
                           ? 'Aktif — Ditampilkan di halaman utama jika minimal 1 logo sponsor terisi.'
                           : 'Nonaktif — Bagian sponsor disembunyikan sementara dari halaman utama.'}
@@ -2865,9 +2865,9 @@ export default function AdminPage() {
                     </label>
                   </div>
 
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '1rem', marginTop: '1.25rem', paddingTop: '1rem', borderTop: '1px solid var(--border-soft)' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '1rem', marginTop: '1.25rem', paddingTop: '1rem', borderTop: '1px solid #e2e8f0' }}>
                     <div className="form-group" style={{ marginBottom: 0 }}>
-                      <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#e2e8f0', marginBottom: '0.35rem' }}>
+                      <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#334155', marginBottom: '0.35rem' }}>
                         Judul Bagian Sponsor
                       </label>
                       <input
@@ -2888,7 +2888,7 @@ export default function AdminPage() {
                       />
                     </div>
                     <div className="form-group" style={{ marginBottom: 0 }}>
-                      <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#e2e8f0', marginBottom: '0.35rem' }}>
+                      <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#334155', marginBottom: '0.35rem' }}>
                         Subjudul / Keterangan Singkat
                       </label>
                       <input
@@ -2929,7 +2929,7 @@ export default function AdminPage() {
                     return (
                       <div key={item.id || idx} className="cms-item-card">
                         <div className="cms-item-card-header">
-                          <h4 style={{ fontWeight: 800, color: 'var(--white)', margin: 0 }}>Sponsor #{idx + 1}</h4>
+                          <h4 style={{ fontWeight: 800, color: '#0f172a', margin: 0 }}>Sponsor #{idx + 1}</h4>
                           <div className="cms-card-action-group">
                             <button
                               type="button"
@@ -3045,11 +3045,11 @@ export default function AdminPage() {
                     <div style={{
                       gridColumn: '1 / -1',
                       textAlign: 'center',
-                      color: '#cbd5e1',
+                      color: '#475569',
                       padding: '2.5rem 1.5rem',
                       borderRadius: '14px',
-                      border: '1px dashed rgba(0, 145, 255, 0.35)',
-                      background: 'rgba(0, 145, 255, 0.04)'
+                      border: '1px dashed #cbd5e1',
+                      background: '#ffffff'
                     }}>
                       <p style={{ margin: '0 0 1rem', fontSize: '0.92rem' }}>
                         Belum ada logo sponsor yang ditambahkan. Klik tombol di bawah untuk menambahkan logo sponsor Grand Final menggunakan link Google Drive.
@@ -3069,7 +3069,7 @@ export default function AdminPage() {
               <div className="cms-section-shell">
                 <div className="settings-card-header">
                   <div>
-                    <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--white)' }}>Galeri Foto & Video Dokumentasi</h3>
+                    <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a' }}>Galeri Foto & Video Dokumentasi</h3>
                     <p>Atur dokumentasi momen dan kegiatan Duta Kampus. Mendukung tautan foto maupun video.</p>
                   </div>
                   <button type="button" className="btn btn-sm btn-outline-gold" onClick={addGallery}>+ Tambah Media (Foto / Video)</button>
@@ -3081,7 +3081,7 @@ export default function AdminPage() {
                     return (
                       <div key={item.id || idx} className="cms-item-card">
                         <div className="cms-item-card-header">
-                          <h4 style={{ fontWeight: 800, color: 'var(--white)', margin: 0 }}>Media #{idx + 1}</h4>
+                          <h4 style={{ fontWeight: 800, color: '#0f172a', margin: 0 }}>Media #{idx + 1}</h4>
                           <button type="button" className="btn btn-sm btn-danger cms-icon-btn" onClick={() => removeGallery(idx)}>Hapus</button>
                         </div>
                         <div className="form-group" style={{ marginBottom: '0.75rem' }}>
@@ -3095,11 +3095,11 @@ export default function AdminPage() {
                         </div>
 
                         <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '0.75rem', alignItems: 'center' }}>
-                          <label style={{ fontSize: '0.78rem', color: '#e2e8f0', margin: 0 }}>Tipe:</label>
+                          <label style={{ fontSize: '0.78rem', color: '#334155', margin: 0 }}>Tipe:</label>
                           <select 
                             value={item.mediaType || 'auto'} 
                             onChange={e => updateGallery(idx, 'mediaType', e.target.value)}
-                            style={{ padding: '0.25rem 0.5rem', fontSize: '0.78rem', borderRadius: '9999px', border: '1px solid var(--border)', background: 'var(--surface)' }}
+                            style={{ padding: '0.25rem 0.5rem', fontSize: '0.78rem', borderRadius: '9999px', border: '1px solid #cbd5e1', background: '#ffffff', color: '#0f172a' }}
                           >
                             <option value="auto">Deteksi Otomatis</option>
                             <option value="photo">Foto</option>
@@ -3167,7 +3167,7 @@ export default function AdminPage() {
                       </div>
                     );
                   })}
-                  {cmsData.gallery.length === 0 && <div style={{ gridColumn: '1 / -1', textAlign: 'center', color: '#cbd5e1' }}>Galeri kosong.</div>}
+                  {cmsData.gallery.length === 0 && <div style={{ gridColumn: '1 / -1', textAlign: 'center', color: '#64748b' }}>Galeri kosong.</div>}
                 </div>
                 {cmsData.gallery?.length > 0 && renderCmsBottomActions('+ Tambah Media (Foto / Video)', addGallery)}
               </div>
@@ -3178,7 +3178,7 @@ export default function AdminPage() {
               <div className="cms-section-shell">
                 <div className="settings-card-header">
                   <div>
-                    <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--white)' }}>Media Showcase & Konten Program (Tentang)</h3>
+                    <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a' }}>Media Showcase & Konten Program (Tentang)</h3>
                     <p>Atur media visual utama (foto atau video), lencana tahun, deskripsi, dan poin kegiatan yang tampil di seksi Program Duta Kampus.</p>
                   </div>
                 </div>
@@ -3309,7 +3309,7 @@ export default function AdminPage() {
                         </div>
                       );
                     })()}
-                    <p style={{ fontSize: '0.825rem', color: '#cbd5e1', marginTop: '0.75rem', lineHeight: 1.5 }}>
+                    <p style={{ fontSize: '0.825rem', color: '#64748b', marginTop: '0.75rem', lineHeight: 1.5 }}>
                       Media ini tampil di halaman Beranda publik (seksi "Program Duta Kampus") dan di halaman Tentang (`/about`).
                     </p>
                   </div>
@@ -3323,7 +3323,7 @@ export default function AdminPage() {
               <div className="cms-section-shell">
                 <div className="settings-card-header">
                   <div>
-                    <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--white)' }}>Pengumuman & Agenda Seleksi</h3>
+                    <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a' }}>Pengumuman & Agenda Seleksi</h3>
                     <p>Tambah, edit, atau hapus pengumuman. Setiap pengumuman dapat ditampilkan ke publik, khusus peserta, atau keduanya.</p>
                   </div>
                   <button type="button" className="btn btn-sm btn-outline-gold" onClick={addAnnouncement}>+ Tambah Pengumuman Baru</button>
@@ -3334,15 +3334,15 @@ export default function AdminPage() {
                     <div key={ann.id || idx} className="cms-item-card">
                       <div className="cms-item-card-header">
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-                          <h4 style={{ fontWeight: 800, color: 'var(--white)', fontSize: '1.05rem', margin: 0 }}>Pengumuman #{idx + 1}</h4>
+                          <h4 style={{ fontWeight: 800, color: '#0f172a', fontSize: '1.05rem', margin: 0 }}>Pengumuman #{idx + 1}</h4>
                           <span style={{
                             padding: '3px 10px',
                             borderRadius: '6px',
                             fontSize: '0.72rem',
                             fontWeight: 700,
-                            background: (ann.target === 'peserta' || ann.target === 'lolos') ? 'rgba(34, 197, 94, 0.2)' : ann.target === 'all' ? 'rgba(0, 145, 255, 0.2)' : 'rgba(56, 189, 248, 0.2)',
-                            color: (ann.target === 'peserta' || ann.target === 'lolos') ? '#4ade80' : '#38bdf8',
-                            border: (ann.target === 'peserta' || ann.target === 'lolos') ? '1px solid rgba(34, 197, 94, 0.35)' : '1px solid rgba(0, 145, 255, 0.35)'
+                            background: (ann.target === 'peserta' || ann.target === 'lolos') ? '#dcfce7' : '#eff6ff',
+                            color: (ann.target === 'peserta' || ann.target === 'lolos') ? '#15803d' : '#0284c7',
+                            border: (ann.target === 'peserta' || ann.target === 'lolos') ? '1px solid #86efac' : '1px solid #bfdbfe'
                           }}>
                             {(ann.target === 'peserta' || ann.target === 'lolos') 
                               ? 'Peserta' 
@@ -3351,7 +3351,7 @@ export default function AdminPage() {
                               : 'Publik'}
                           </span>
                           {!ann.active && (
-                            <span style={{ padding: '3px 8px', borderRadius: '6px', fontSize: '0.72rem', fontWeight: 700, background: 'rgba(239, 68, 68, 0.15)', color: '#f87171', border: '1px solid rgba(239, 68, 68, 0.3)' }}>
+                            <span style={{ padding: '3px 8px', borderRadius: '6px', fontSize: '0.72rem', fontWeight: 700, background: '#fee2e2', color: '#dc2626', border: '1px solid #fca5a5' }}>
                               Nonaktif
                             </span>
                           )}
@@ -3409,7 +3409,7 @@ export default function AdminPage() {
                             onChange={e => updateAnnouncement(idx, 'greeting', e.target.value)} 
                             placeholder="Contoh: Halo, {nama}! (Gunakan {nama} untuk menyebut nama peserta)" 
                           />
-                          <small style={{ color: '#cbd5e1', fontSize: '0.78rem', marginTop: '4px', display: 'block' }}>
+                          <small style={{ color: '#64748b', fontSize: '0.78rem', marginTop: '4px', display: 'block' }}>
                             Gunakan kode <code>{'{nama}'}</code> di salam atau isi agar otomatis menampilkan nama lengkap masing-masing peserta.
                           </small>
                         </div>
@@ -3422,12 +3422,12 @@ export default function AdminPage() {
                           value={ann.content || ''} 
                           onChange={e => updateAnnouncement(idx, 'content', e.target.value)} 
                           placeholder="Tuliskan isi informasi, pengumuman nama pemenang, persyaratan kehadiran, atau pengantar..."
-                          style={{ width: '100%', borderRadius: '12px', padding: '0.75rem', border: '1px solid var(--border)', fontFamily: 'inherit', fontSize: '0.9rem', lineHeight: 1.5 }}
+                          style={{ width: '100%', borderRadius: '12px', padding: '0.75rem', border: '1px solid #cbd5e1', fontFamily: 'inherit', fontSize: '0.9rem', lineHeight: 1.5 }}
                         />
                       </div>
 
-                      <div style={{ marginTop: '1.25rem', paddingTop: '1.15rem', borderTop: '1px solid var(--border-soft)' }}>
-                        <div style={{ fontWeight: 700, color: 'var(--white)', marginBottom: '0.75rem', fontSize: '0.92rem' }}>Detail Pelaksanaan / Agenda Resmi (Opsional)</div>
+                      <div style={{ marginTop: '1.25rem', paddingTop: '1.15rem', borderTop: '1px solid #e2e8f0' }}>
+                        <div style={{ fontWeight: 700, color: '#0f172a', marginBottom: '0.75rem', fontSize: '0.92rem' }}>Detail Pelaksanaan / Agenda Resmi (Opsional)</div>
                         <div className="form-responsive-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '1rem' }}>
                           <div className="form-group" style={{ marginBottom: 0 }}>
                             <label style={{ fontSize: '0.85rem' }}>Hari & Tanggal</label>
@@ -3494,7 +3494,7 @@ export default function AdminPage() {
                   ))}
 
                   {(!cmsData.announcements || cmsData.announcements.length === 0) && (
-                    <p style={{ color: '#cbd5e1', textAlign: 'center', padding: '2rem 0' }}>Tidak ada pengumuman. Silakan klik tombol "+ Tambah Pengumuman Baru".</p>
+                    <p style={{ color: '#64748b', textAlign: 'center', padding: '2rem 0' }}>Tidak ada pengumuman. Silakan klik tombol "+ Tambah Pengumuman Baru".</p>
                   )}
 
                   {(cmsData.announcements && cmsData.announcements.length > 0) && renderCmsBottomActions('+ Tambah Pengumuman Baru', addAnnouncement)}
@@ -3507,7 +3507,7 @@ export default function AdminPage() {
               <div className="cms-section-shell">
                 <div className="settings-card-header">
                   <div>
-                    <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--white)' }}>Kontak & Media Sosial</h3>
+                    <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a' }}>Kontak & Media Sosial</h3>
                     <p>Atur kontak (WhatsApp, Instagram, TikTok, Email) yang tampil di footer dan dashboard peserta.</p>
                   </div>
                 </div>
@@ -3522,7 +3522,7 @@ export default function AdminPage() {
                       onChange={e => updateContacts('whatsapp', e.target.value)} 
                       placeholder="0851-2292-7628" 
                     />
-                    <small style={{ color: '#cbd5e1', fontSize: '0.78rem' }}>Tautan chat: {cmsData.contacts?.whatsappUrl || 'https://wa.me/6285122927628'}</small>
+                    <small style={{ color: '#64748b', fontSize: '0.78rem' }}>Tautan chat: {cmsData.contacts?.whatsappUrl || 'https://wa.me/6285122927628'}</small>
                   </div>
 
                   <div className="form-group">
@@ -3533,7 +3533,7 @@ export default function AdminPage() {
                       onChange={e => updateContacts('instagram', e.target.value)} 
                       placeholder="@duta_uinssc" 
                     />
-                    <small style={{ color: '#cbd5e1', fontSize: '0.78rem' }}>Tautan profil: {cmsData.contacts?.instagramUrl || 'https://www.instagram.com/duta_uinssc'}</small>
+                    <small style={{ color: '#64748b', fontSize: '0.78rem' }}>Tautan profil: {cmsData.contacts?.instagramUrl || 'https://www.instagram.com/duta_uinssc'}</small>
                   </div>
 
                   <div className="form-group">
@@ -3544,7 +3544,7 @@ export default function AdminPage() {
                       onChange={e => updateContacts('tiktok', e.target.value)} 
                       placeholder="@duta.uin.ssc" 
                     />
-                    <small style={{ color: '#cbd5e1', fontSize: '0.78rem' }}>Tautan profil: {cmsData.contacts?.tiktokUrl || 'https://www.tiktok.com/@duta.uin.ssc'}</small>
+                    <small style={{ color: '#64748b', fontSize: '0.78rem' }}>Tautan profil: {cmsData.contacts?.tiktokUrl || 'https://www.tiktok.com/@duta.uin.ssc'}</small>
                   </div>
 
                   <div className="form-group">
@@ -3691,13 +3691,13 @@ export default function AdminPage() {
                 </div>
 
                 {isFirebaseConfigured && (
-                  <div style={{ marginTop: '1.25rem', paddingTop: '1.25rem', borderTop: '1px solid var(--border-soft)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
+                  <div style={{ marginTop: '1.25rem', paddingTop: '1.25rem', borderTop: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
                     <div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.85rem', color: '#4ade80', fontWeight: 700 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.85rem', color: '#15803d', fontWeight: 700 }}>
                         <span style={{ display: 'inline-block', width: '8px', height: '8px', borderRadius: '50%', background: '#16a34a' }}></span>
                         <span>Penyelarasan Otomatis: Aktif & Terpantau Real-time</span>
                       </div>
-                      <span style={{ fontSize: '0.78rem', color: '#cbd5e1', display: 'block', marginTop: '2px' }}>
+                      <span style={{ fontSize: '0.78rem', color: '#64748b', display: 'block', marginTop: '2px' }}>
                         Penyelarasan data otomatis. Terakhir diperbarui: <strong>{lastSyncDisplay}</strong>
                       </span>
                     </div>
@@ -3721,12 +3721,12 @@ export default function AdminPage() {
                 )}
 
                 {!isFirebaseConfigured && (
-                  <div style={{ background: 'var(--bg-alt)', padding: '1.25rem', borderRadius: '10px', marginTop: '1rem', border: '1px solid var(--border-soft)' }}>
-                    <strong style={{ fontSize: '0.9rem', color: 'var(--white)', display: 'block', marginBottom: '0.5rem' }}>
+                  <div style={{ background: '#f8fafc', padding: '1.25rem', borderRadius: '10px', marginTop: '1rem', border: '1px solid #e2e8f0' }}>
+                    <strong style={{ fontSize: '0.9rem', color: '#0f172a', display: 'block', marginBottom: '0.5rem' }}>
                       Panduan 4 Langkah Menghubungkan Firebase:
                     </strong>
-                    <ol style={{ margin: 0, paddingLeft: '1.25rem', fontSize: '0.85rem', color: '#e2e8f0', lineHeight: 1.6 }}>
-                      <li>Buka <strong>Firebase Console</strong> (<a href="https://console.firebase.google.com/" target="_blank" rel="noreferrer" style={{ color: 'var(--gold)' }}>console.firebase.google.com</a>) dan buat/pilih project.</li>
+                    <ol style={{ margin: 0, paddingLeft: '1.25rem', fontSize: '0.85rem', color: '#334155', lineHeight: 1.6 }}>
+                      <li>Buka <strong>Firebase Console</strong> (<a href="https://console.firebase.google.com/" target="_blank" rel="noreferrer" style={{ color: '#0284c7', fontWeight: 600 }}>console.firebase.google.com</a>) dan buat/pilih project.</li>
                       <li>Aktifkan <strong>Cloud Firestore</strong> (mode Test atau Production) di menu <i>Build &gt; Firestore Database</i>.</li>
                       <li>Di <strong>Project Settings</strong> &gt; <strong>General</strong> &gt; <strong>Your Apps</strong>, buat web app (ikon <code>&lt;/&gt;</code>) dan salin kredensial <code>firebaseConfig</code>.</li>
                       <li>Buka file <code>.env</code> di root folder proyek ini, tempel nilai konfigurasi (API Key, Project ID, dll), lalu jalankan ulang <code>npm run dev</code>.</li>
@@ -3771,7 +3771,7 @@ export default function AdminPage() {
                       onChange={(e) => setDriveConfig(prev => ({ ...prev, scriptUrl: e.target.value }))}
                       style={{ width: '100%' }}
                     />
-                    <small style={{ color: 'var(--white)' }}>URL Web App hasil deployment dari Google Apps Script.</small>
+                    <small style={{ color: '#64748b' }}>URL Web App hasil deployment dari Google Apps Script.</small>
                   </div>
 
                   <div className="form-group">
@@ -3783,7 +3783,7 @@ export default function AdminPage() {
                       onChange={(e) => setDriveConfig(prev => ({ ...prev, folderId: e.target.value }))}
                       style={{ width: '100%' }}
                     />
-                    <small style={{ color: 'var(--white)' }}>Folder Google Drive yang menampung subfolder berkas tiap pelamar.</small>
+                    <small style={{ color: '#64748b' }}>Folder Google Drive yang menampung subfolder berkas tiap pelamar.</small>
                   </div>
 
                   <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', flexWrap: 'wrap' }}>
@@ -3818,7 +3818,7 @@ export default function AdminPage() {
                     </button>
 
                     {driveSaveStatus && (
-                      <span style={{ fontSize: '0.85rem', color: '#4ade80', fontWeight: 700 }}>
+                      <span style={{ fontSize: '0.85rem', color: '#15803d', fontWeight: 700 }}>
                         {driveSaveStatus}
                       </span>
                     )}
@@ -3830,10 +3830,10 @@ export default function AdminPage() {
                       marginTop: '1rem',
                       padding: '1rem',
                       borderRadius: '12px',
-                      background: driveTestResult.success ? 'rgba(34, 197, 94, 0.12)' : (driveTestResult.needsPermission ? 'rgba(245, 158, 11, 0.12)' : 'rgba(239, 68, 68, 0.12)'),
+                      background: driveTestResult.success ? '#f0fdf4' : (driveTestResult.needsPermission ? '#fffbeb' : '#fef2f2'),
                       border: `1px solid ${driveTestResult.success ? '#bbf7d0' : (driveTestResult.needsPermission ? '#fde68a' : '#fecaca')}`,
                       borderLeft: `4px solid ${driveTestResult.success ? '#16a34a' : (driveTestResult.needsPermission ? '#d97706' : '#dc2626')}`,
-                      color: driveTestResult.success ? '#4ade80' : (driveTestResult.needsPermission ? '#fbbf24' : '#f87171'),
+                      color: driveTestResult.success ? '#15803d' : (driveTestResult.needsPermission ? '#b45309' : '#dc2626'),
                       fontSize: '0.875rem'
                     }}>
                       <div style={{ fontWeight: 700, marginBottom: '0.35rem' }}>
@@ -3843,7 +3843,7 @@ export default function AdminPage() {
                         {driveTestResult.success ? (
                           <>
                             Folder Target: <strong>{driveTestResult.folderName}</strong> (ID: <code>{driveTestResult.folderId}</code>).<br />
-                            <a href={driveTestResult.folderUrl} target="_blank" rel="noreferrer" style={{ color: '#4ade80', textDecoration: 'underline', fontWeight: 600 }}>
+                            <a href={driveTestResult.folderUrl} target="_blank" rel="noreferrer" style={{ color: '#15803d', textDecoration: 'underline', fontWeight: 600 }}>
                               Buka Folder Google Drive ↗
                             </a>
                           </>
@@ -3890,10 +3890,10 @@ export default function AdminPage() {
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
                   <span>Kembali ke Daftar</span>
                 </button>
-                <div style={{ fontSize: '0.825rem', color: '#cbd5e1' }}>
+                <div style={{ fontSize: '0.825rem', color: '#64748b' }}>
                   <span>Admin Panel</span> <span style={{ margin: '0 4px' }}>/</span> 
-                  <span style={{ color: '#e2e8f0', fontWeight: 600 }}>Direktori Berkas</span> <span style={{ margin: '0 4px' }}>/</span> 
-                  <strong style={{ color: 'var(--white)' }}>{mergedSelectedItem.namaLengkap}</strong>
+                  <span style={{ color: '#334155', fontWeight: 600 }}>Direktori Berkas</span> <span style={{ margin: '0 4px' }}>/</span> 
+                  <strong style={{ color: '#0f172a' }}>{mergedSelectedItem.namaLengkap}</strong>
                 </div>
               </div>
 
@@ -3936,12 +3936,12 @@ export default function AdminPage() {
 
             {/* Expansive Header Banner Card (Full Width) */}
             <div style={{
-              background: '#050505',
-              border: '1.5px solid var(--border)',
+              background: '#ffffff',
+              border: '1px solid #e2e8f0',
               borderRadius: '16px',
               padding: '1.75rem 2rem',
               marginBottom: '1.75rem',
-              boxShadow: '0 4px 16px rgba(0,0,0,0.03)',
+              boxShadow: '0 2px 10px rgba(15, 23, 42, 0.04)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
@@ -3951,16 +3951,16 @@ export default function AdminPage() {
               <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', minWidth: '0', maxWidth: '100%' }}>
                 <div style={{
                   width: 76, height: 76, borderRadius: '50%',
-                  background: 'linear-gradient(135deg, #001f3f 0%, #0091ff 100%)',
+                  background: 'linear-gradient(135deg, #0091ff 0%, #0284c7 100%)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   fontSize: '1.85rem', fontWeight: 800, color: '#ffffff',
-                  boxShadow: '0 6px 18px rgba(0, 18, 42, 0.25)', flexShrink: 0
+                  boxShadow: '0 4px 14px rgba(0, 145, 255, 0.25)', flexShrink: 0
                 }}>
                   {mergedSelectedItem.namaLengkap?.charAt(0) || 'U'}
                 </div>
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-                    <h2 style={{ margin: 0, fontSize: '1.5rem', fontWeight: 800, color: 'var(--white)' }}>
+                    <h2 style={{ margin: 0, fontSize: '1.5rem', fontWeight: 800, color: '#0f172a' }}>
                       {mergedSelectedItem.namaLengkap}
                     </h2>
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.78rem', fontWeight: 700, padding: '4px 12px', borderRadius: '9999px', background: selectedDossier.bg, color: selectedDossier.color, border: `1px solid ${selectedDossier.border}` }}>
@@ -3968,19 +3968,19 @@ export default function AdminPage() {
                       {selectedDossier.statusLabel}
                     </span>
                   </div>
-                  <div style={{ fontSize: '0.9rem', color: '#e2e8f0', marginTop: '4px' }}>
+                  <div style={{ fontSize: '0.9rem', color: '#334155', marginTop: '4px' }}>
                     NIM: <strong>{mergedSelectedItem.nim || '—'}</strong> · {mergedSelectedItem.prodi || mergedSelectedItem.jurusan || 'Program Studi'} · {mergedSelectedItem.fakultas || '—'}
                   </div>
-                  <div style={{ fontSize: '0.8rem', color: '#cbd5e1', marginTop: '3px' }}>
+                  <div style={{ fontSize: '0.8rem', color: '#64748b', marginTop: '3px' }}>
                     Terdaftar: {formatDateTime(mergedSelectedItem.createdAt)} · Semester: <strong>{mergedSelectedItem.semester || '—'}</strong>
                   </div>
                 </div>
               </div>
 
               {/* Completeness Indicator Widget */}
-              <div style={{ background: '#000000', border: '1px solid var(--border)', borderRadius: '12px', padding: '1.125rem 1.5rem', minWidth: '0', maxWidth: '100%' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-                  <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--white)' }}>Kelengkapan Berkas</span>
+              <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '1.125rem 1.5rem', minWidth: '0', maxWidth: '100%' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem', gap: '0.75rem' }}>
+                  <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0f172a' }}>Kelengkapan Berkas</span>
                   <span style={{ fontSize: '0.95rem', fontWeight: 800, color: selectedDossier.color }}>
                     {selectedDossier.filledCount} / {selectedDossier.totalCount} ({selectedDossier.percent}%)
                   </span>
@@ -3988,7 +3988,7 @@ export default function AdminPage() {
                 <div style={{ width: '100%', height: '8px', background: '#e2e8f0', borderRadius: '9999px', overflow: 'hidden' }}>
                   <div style={{ height: '100%', width: `${selectedDossier.percent}%`, background: selectedDossier.color, borderRadius: '9999px', transition: 'width 0.4s ease' }} />
                 </div>
-                <div style={{ fontSize: '0.72rem', color: '#cbd5e1', marginTop: '0.5rem' }}>
+                <div style={{ fontSize: '0.72rem', color: '#64748b', marginTop: '0.5rem' }}>
                   {selectedDossier.isComplete ? 'Seluruh berkas persyaratan telah lengkap.' : `Kurang ${selectedDossier.missingFields.length} berkas wajib.`}
                 </div>
               </div>
@@ -3999,51 +3999,51 @@ export default function AdminPage() {
               {/* LEFT COLUMN: Data Mahasiswa, Kontak, Prestasi */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                 {/* Card: Identitas Akademik */}
-                <div style={{ background: '#050505', border: '1px solid var(--border)', borderRadius: '14px', padding: '1.25rem 1.5rem', boxShadow: 'var(--shadow-sm)' }}>
-                  <h4 style={{ margin: '0 0 1rem', fontSize: '0.95rem', fontWeight: 800, color: 'var(--white)', display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid var(--border)', paddingBottom: '0.625rem' }}>
+                <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '14px', padding: '1.25rem 1.5rem', boxShadow: '0 1px 3px rgba(15, 23, 42, 0.04)' }}>
+                  <h4 style={{ margin: '0 0 1rem', fontSize: '0.95rem', fontWeight: 800, color: '#0f172a', display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid #e2e8f0', paddingBottom: '0.625rem' }}>
                     Data Akademik Mahasiswa
                   </h4>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.85rem' }}>
                     {[['NIM', mergedSelectedItem.nim], ['Fakultas', mergedSelectedItem.fakultas], ['Program Studi', mergedSelectedItem.prodi || mergedSelectedItem.jurusan]].map(([lbl, val]) => (
                       <div key={lbl}>
-                        <div style={{ fontSize: '0.72rem', color: '#cbd5e1', fontWeight: 700, textTransform: 'uppercase' }}>{lbl}</div>
-                        <div style={{ fontWeight: 700, color: 'var(--white)' }}>{val || '—'}</div>
+                        <div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>{lbl}</div>
+                        <div style={{ fontWeight: 700, color: '#0f172a' }}>{val || '—'}</div>
                       </div>
                     ))}
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
                       <div>
-                        <div style={{ fontSize: '0.72rem', color: '#cbd5e1', fontWeight: 700, textTransform: 'uppercase' }}>Semester</div>
-                        <div style={{ fontWeight: 700, color: 'var(--white)' }}>Semester {mergedSelectedItem.semester || '—'}</div>
+                        <div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>Semester</div>
+                        <div style={{ fontWeight: 700, color: '#0f172a' }}>Semester {mergedSelectedItem.semester || '—'}</div>
                       </div>
                       <div>
-                        <div style={{ fontSize: '0.72rem', color: '#cbd5e1', fontWeight: 700, textTransform: 'uppercase' }}>IPK</div>
-                        <div style={{ fontWeight: 800, color: 'var(--gold)', fontSize: '1rem' }}>{mergedSelectedItem.ipk || '—'}</div>
+                        <div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>IPK</div>
+                        <div style={{ fontWeight: 800, color: '#0284c7', fontSize: '1rem' }}>{mergedSelectedItem.ipk || '—'}</div>
                       </div>
                     </div>
                   </div>
                 </div>
 
                 {/* Card: Kontak & Domisili */}
-                <div style={{ background: '#050505', border: '1px solid var(--border)', borderRadius: '14px', padding: '1.25rem 1.5rem', boxShadow: 'var(--shadow-sm)' }}>
-                  <h4 style={{ margin: '0 0 1rem', fontSize: '0.95rem', fontWeight: 800, color: 'var(--white)', borderBottom: '1px solid var(--border)', paddingBottom: '0.625rem' }}>
+                <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '14px', padding: '1.25rem 1.5rem', boxShadow: '0 1px 3px rgba(15, 23, 42, 0.04)' }}>
+                  <h4 style={{ margin: '0 0 1rem', fontSize: '0.95rem', fontWeight: 800, color: '#0f172a', borderBottom: '1px solid #e2e8f0', paddingBottom: '0.625rem' }}>
                     Kontak & Domisili
                   </h4>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', fontSize: '0.85rem' }}>
                     <div>
-                      <div style={{ fontSize: '0.72rem', color: '#cbd5e1', fontWeight: 700, textTransform: 'uppercase' }}>Email</div>
-                      <div style={{ fontWeight: 600, color: 'var(--white)', wordBreak: 'break-all' }}>{mergedSelectedItem.email}</div>
+                      <div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>Email</div>
+                      <div style={{ fontWeight: 600, color: '#0f172a', wordBreak: 'break-all' }}>{mergedSelectedItem.email}</div>
                     </div>
                     <div>
-                      <div style={{ fontSize: '0.72rem', color: '#cbd5e1', fontWeight: 700, textTransform: 'uppercase' }}>Kata Sandi Akun Peserta</div>
+                      <div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>Kata Sandi Akun Peserta</div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '4px', flexWrap: 'wrap' }}>
-                        <code style={{ fontSize: '0.85rem', background: '#0d0814', padding: '3px 8px', borderRadius: '4px', color: 'var(--white)', fontWeight: 600 }}>
+                        <code style={{ fontSize: '0.85rem', background: '#f1f5f9', padding: '3px 8px', borderRadius: '4px', color: '#0f172a', fontWeight: 600 }}>
                           {revealedPasswords[mergedSelectedItem.email] ? (matchingRegUser?.password || mergedSelectedItem.password || '—') : '••••••••'}
                         </code>
                         <button
                           type="button"
                           onClick={() => toggleRevealPassword(mergedSelectedItem.email)}
                           className="btn btn-sm"
-                          style={{ padding: '3px 8px', fontSize: '0.72rem', border: '1px solid rgba(0, 145, 255, 0.35)', background: 'rgba(0, 145, 255, 0.1)', color: 'var(--white)' }}
+                          style={{ padding: '3px 8px', fontSize: '0.72rem', border: '1px solid #cbd5e1', background: '#f8fafc', color: '#334155', fontWeight: 600 }}
                         >
                           {revealedPasswords[mergedSelectedItem.email] ? 'Sembunyikan' : 'Lihat'}
                         </button>
@@ -4058,49 +4058,49 @@ export default function AdminPage() {
                       </div>
                     </div>
                     <div>
-                      <div style={{ fontSize: '0.72rem', color: '#cbd5e1', fontWeight: 700, textTransform: 'uppercase' }}>Nomor WhatsApp</div>
-                      <div style={{ fontWeight: 600, color: 'var(--white)' }}>
+                      <div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>Nomor WhatsApp</div>
+                      <div style={{ fontWeight: 600, color: '#0f172a' }}>
                         {mergedSelectedItem.noHp ? (
-                          <a href={`https://wa.me/${mergedSelectedItem.noHp.replace(/^0/, '62').replace(/[^0-9]/g, '')}`} target="_blank" rel="noreferrer" style={{ color: '#4ade80', fontWeight: 700 }}>
+                          <a href={`https://wa.me/${mergedSelectedItem.noHp.replace(/^0/, '62').replace(/[^0-9]/g, '')}`} target="_blank" rel="noreferrer" style={{ color: '#15803d', fontWeight: 700 }}>
                             {mergedSelectedItem.noHp} (Hubungi WA)
                           </a>
                         ) : '—'}
                       </div>
                     </div>
                     <div>
-                      <div style={{ fontSize: '0.72rem', color: '#cbd5e1', fontWeight: 700, textTransform: 'uppercase' }}>TTL</div>
-                      <div style={{ fontWeight: 600, color: 'var(--white)' }}>
+                      <div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>TTL</div>
+                      <div style={{ fontWeight: 600, color: '#0f172a' }}>
                         {mergedSelectedItem.ttl || (mergedSelectedItem.tempatLahir ? `${mergedSelectedItem.tempatLahir}, ${mergedSelectedItem.tanggalLahir}` : '—')}
                       </div>
                     </div>
                     <div>
-                      <div style={{ fontSize: '0.72rem', color: '#cbd5e1', fontWeight: 700, textTransform: 'uppercase' }}>Alamat</div>
-                      <div style={{ fontWeight: 500, color: '#e2e8f0' }}>{mergedSelectedItem.alamat || '—'}</div>
+                      <div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>Alamat</div>
+                      <div style={{ fontWeight: 500, color: '#334155' }}>{mergedSelectedItem.alamat || '—'}</div>
                     </div>
                   </div>
                 </div>
 
                 {/* Card: Portofolio & Esai */}
                 {(mergedSelectedItem.prestasi || mergedSelectedItem.organisasi || mergedSelectedItem.motivasi) && (
-                  <div style={{ background: '#050505', border: '1px solid var(--border)', borderRadius: '14px', padding: '1.25rem 1.5rem', boxShadow: 'var(--shadow-sm)' }}>
-                    <h4 style={{ margin: '0 0 1rem', fontSize: '0.95rem', fontWeight: 800, color: 'var(--white)', borderBottom: '1px solid var(--border)', paddingBottom: '0.625rem' }}>
+                  <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '14px', padding: '1.25rem 1.5rem', boxShadow: '0 1px 3px rgba(15, 23, 42, 0.04)' }}>
+                    <h4 style={{ margin: '0 0 1rem', fontSize: '0.95rem', fontWeight: 800, color: '#0f172a', borderBottom: '1px solid #e2e8f0', paddingBottom: '0.625rem' }}>
                       Prestasi & Esai Motivasi
                     </h4>
-                    {mergedSelectedItem.prestasi && <div style={{ marginBottom: '0.875rem' }}><div style={{ fontSize: '0.72rem', color: '#cbd5e1', fontWeight: 700, textTransform: 'uppercase' }}>Prestasi</div><div style={{ fontSize: '0.825rem', color: 'var(--white)', marginTop: '2px' }}>{mergedSelectedItem.prestasi}</div></div>}
-                    {mergedSelectedItem.organisasi && <div style={{ marginBottom: '0.875rem' }}><div style={{ fontSize: '0.72rem', color: '#cbd5e1', fontWeight: 700, textTransform: 'uppercase' }}>Organisasi</div><div style={{ fontSize: '0.825rem', color: 'var(--white)', marginTop: '2px' }}>{mergedSelectedItem.organisasi}</div></div>}
-                    {mergedSelectedItem.motivasi && <div><div style={{ fontSize: '0.72rem', color: '#cbd5e1', fontWeight: 700, textTransform: 'uppercase' }}>Esai Motivasi</div><div style={{ fontSize: '0.825rem', color: 'var(--white)', marginTop: '4px', lineHeight: 1.65, fontStyle: 'italic', borderLeft: '3px solid var(--gold)', paddingLeft: '0.75rem' }}>{mergedSelectedItem.motivasi}</div></div>}
+                    {mergedSelectedItem.prestasi && <div style={{ marginBottom: '0.875rem' }}><div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>Prestasi</div><div style={{ fontSize: '0.825rem', color: '#0f172a', marginTop: '2px' }}>{mergedSelectedItem.prestasi}</div></div>}
+                    {mergedSelectedItem.organisasi && <div style={{ marginBottom: '0.875rem' }}><div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>Organisasi</div><div style={{ fontSize: '0.825rem', color: '#0f172a', marginTop: '2px' }}>{mergedSelectedItem.organisasi}</div></div>}
+                    {mergedSelectedItem.motivasi && <div><div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>Esai Motivasi</div><div style={{ fontSize: '0.825rem', color: '#334155', marginTop: '4px', lineHeight: 1.65, fontStyle: 'italic', borderLeft: '3px solid #0091ff', paddingLeft: '0.75rem' }}>{mergedSelectedItem.motivasi}</div></div>}
                   </div>
                 )}
               </div>
 
               {/* RIGHT COLUMN: DIREKTORI 10 DOKUMEN PERSYARATAN */}
-              <div style={{ background: '#050505', border: '1px solid var(--border)', borderRadius: '16px', padding: '1.75rem', boxShadow: 'var(--shadow-sm)' }}>
+              <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '16px', padding: '1.75rem', boxShadow: '0 2px 10px rgba(15, 23, 42, 0.04)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '0.75rem' }}>
                   <div>
-                    <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 800, color: 'var(--white)' }}>Direktori Berkas Dokumen Persyaratan</h3>
-                    <p style={{ margin: '4px 0 0', fontSize: '0.8rem', color: '#cbd5e1' }}>Periksa kelengkapan berkas administrasi calon Duta Kampus UIN SSC 2026.</p>
+                    <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 800, color: '#0f172a' }}>Direktori Berkas Dokumen Persyaratan</h3>
+                    <p style={{ margin: '4px 0 0', fontSize: '0.8rem', color: '#64748b' }}>Periksa kelengkapan berkas administrasi calon Duta Kampus UIN SSC 2026.</p>
                   </div>
-                  <div style={{ fontSize: '0.825rem', fontWeight: 700, color: 'var(--white)', background: '#000000', padding: '6px 14px', borderRadius: '12px', border: '1px solid var(--border)' }}>
+                  <div style={{ fontSize: '0.825rem', fontWeight: 700, color: '#0f172a', background: '#f8fafc', padding: '6px 14px', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
                     Terunggah: <strong style={{ color: selectedDossier.color }}>{selectedDossier.filledCount} dari {selectedDossier.totalCount}</strong>
                   </div>
                 </div>
@@ -4111,7 +4111,7 @@ export default function AdminPage() {
                     <div
                       key={doc.key}
                       style={{
-                        background: doc.filled ? '#f0fdf4' : '#fcfcfd',
+                        background: doc.filled ? '#f0fdf4' : '#f8fafc',
                         border: `1.5px solid ${doc.filled ? '#86efac' : '#e2e8f0'}`,
                         borderRadius: '12px',
                         padding: '1rem 1.25rem',
@@ -4130,17 +4130,17 @@ export default function AdminPage() {
                             ) : idx + 1}
                           </span>
                           <div>
-                            <div style={{ fontWeight: 800, color: 'var(--white)', fontSize: '0.9rem' }}>{idx + 1}. {doc.label}</div>
-                            <div style={{ fontSize: '0.75rem', color: 'var(--white)', marginTop: '2px' }}>{doc.sublabel}</div>
+                            <div style={{ fontWeight: 800, color: '#0f172a', fontSize: '0.9rem' }}>{idx + 1}. {doc.label}</div>
+                            <div style={{ fontSize: '0.75rem', color: '#475569', marginTop: '2px' }}>{doc.sublabel}</div>
                           </div>
                         </div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexShrink: 0 }}>
-                          <span style={{ fontSize: '0.7rem', fontWeight: 700, padding: '2px 8px', borderRadius: '4px', background: doc.required ? 'rgba(239, 68, 68, 0.15)' : 'rgba(0, 145, 255, 0.12)', color: doc.required ? '#f87171' : '#38bdf8', border: doc.required ? '1px solid rgba(239, 68, 68, 0.3)' : '1px solid rgba(0, 145, 255, 0.25)' }}>
+                          <span style={{ fontSize: '0.7rem', fontWeight: 700, padding: '2px 8px', borderRadius: '4px', background: doc.required ? '#fee2e2' : '#eff6ff', color: doc.required ? '#dc2626' : '#0284c7', border: doc.required ? '1px solid #fecaca' : '1px solid #bfdbfe' }}>
                             {doc.required ? 'Wajib' : doc.conditionalNote || 'Opsional'}
                           </span>
                         </div>
                       </div>
-                      <div style={{ marginTop: '0.75rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.625rem', paddingTop: '0.625rem', borderTop: '1px solid rgba(0,0,0,0.06)' }}>
+                      <div style={{ marginTop: '0.75rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.625rem', paddingTop: '0.625rem', borderTop: '1px solid #e2e8f0' }}>
                         <div style={{ fontSize: '0.8rem', color: doc.filled ? '#166534' : '#94a3b8', fontWeight: doc.filled ? 600 : 400, maxWidth: '60%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                           {doc.filled ? `Terlampir: ${doc.value}` : 'Belum dilampirkan oleh peserta'}
                         </div>
@@ -4186,9 +4186,9 @@ export default function AdminPage() {
                                   gap: '5px',
                                   padding: '4px 8px',
                                   borderRadius: '9999px',
-                                  background: 'rgba(239, 68, 68, 0.15)',
-                                  border: '1px solid rgba(239, 68, 68, 0.35)',
-                                  color: '#f87171',
+                                  background: '#fee2e2',
+                                  border: '1px solid #fca5a5',
+                                  color: '#dc2626',
                                   fontSize: '0.72rem',
                                   fontWeight: 700,
                                   animation: 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite'
@@ -4254,7 +4254,7 @@ export default function AdminPage() {
                 </div>
 
                 {/* BOTTOM DECISION CONSOLE */}
-                <div style={{ marginTop: '2rem', background: '#000000', border: '1.5px solid var(--border)', borderRadius: '14px', padding: '1.5rem' }}>
+                <div style={{ marginTop: '2rem', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '14px', padding: '1.5rem' }}>
                   {/* KEPUTUSAN STATUS FINALIS */}
                   <div style={{
                     display: 'flex',
@@ -4263,9 +4263,9 @@ export default function AdminPage() {
                     flexWrap: 'wrap',
                     gap: '1rem',
                     padding: '1rem 1.25rem',
-                    background: '#050505',
+                    background: '#ffffff',
                     borderRadius: '10px',
-                    border: '1.5px solid var(--border)',
+                    border: '1px solid #e2e8f0',
                     marginBottom: '1.5rem'
                   }}>
                     <div>
@@ -4276,11 +4276,11 @@ export default function AdminPage() {
                           borderRadius: '50%',
                           background: mergedSelectedItem.finalistStatus === 'finalis' ? '#16a34a' : mergedSelectedItem.finalistStatus === 'tidak_lolos' ? '#dc2626' : '#94a3b8'
                         }} />
-                        <h5 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800, color: 'var(--white)' }}>
+                        <h5 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800, color: '#0f172a' }}>
                           Keputusan Menuju Babak Final
                         </h5>
                       </div>
-                      <p style={{ margin: '4px 0 0', fontSize: '0.8rem', color: 'var(--white)' }}>
+                      <p style={{ margin: '4px 0 0', fontSize: '0.8rem', color: '#475569' }}>
                         {mergedSelectedItem.finalistStatus === 'finalis' 
                           ? 'Peserta dinyatakan LOLOS sebagai Finalis Duta Kampus 2026.' 
                           : mergedSelectedItem.finalistStatus === 'tidak_lolos'
@@ -4296,9 +4296,9 @@ export default function AdminPage() {
                         style={{
                           padding: '6px 14px',
                           borderRadius: '12px',
-                          border: mergedSelectedItem.finalistStatus === 'finalis' ? '1.5px solid #16a34a' : '1px solid rgba(0, 145, 255, 0.3)',
-                          background: mergedSelectedItem.finalistStatus === 'finalis' ? '#16a34a' : 'rgba(0, 18, 42, 0.8)',
-                          color: mergedSelectedItem.finalistStatus === 'finalis' ? '#fff' : '#4ade80',
+                          border: mergedSelectedItem.finalistStatus === 'finalis' ? '1.5px solid #16a34a' : '1px solid #86efac',
+                          background: mergedSelectedItem.finalistStatus === 'finalis' ? '#16a34a' : '#f0fdf4',
+                          color: mergedSelectedItem.finalistStatus === 'finalis' ? '#ffffff' : '#15803d',
                           fontWeight: 700,
                           fontSize: '0.8rem',
                           cursor: 'pointer'
@@ -4313,9 +4313,9 @@ export default function AdminPage() {
                         style={{
                           padding: '6px 14px',
                           borderRadius: '12px',
-                          border: mergedSelectedItem.finalistStatus === 'tidak_lolos' ? '1.5px solid #dc2626' : '1px solid rgba(0, 145, 255, 0.3)',
-                          background: mergedSelectedItem.finalistStatus === 'tidak_lolos' ? '#dc2626' : 'rgba(0, 18, 42, 0.8)',
-                          color: mergedSelectedItem.finalistStatus === 'tidak_lolos' ? '#fff' : '#f87171',
+                          border: mergedSelectedItem.finalistStatus === 'tidak_lolos' ? '1.5px solid #dc2626' : '1px solid #fca5a5',
+                          background: mergedSelectedItem.finalistStatus === 'tidak_lolos' ? '#dc2626' : '#fef2f2',
+                          color: mergedSelectedItem.finalistStatus === 'tidak_lolos' ? '#ffffff' : '#dc2626',
                           fontWeight: 700,
                           fontSize: '0.8rem',
                           cursor: 'pointer'
@@ -4330,9 +4330,9 @@ export default function AdminPage() {
                         style={{
                           padding: '6px 10px',
                           borderRadius: '12px',
-                          border: '1px solid var(--border)',
-                          background: '#000000',
-                          color: 'var(--white)',
+                          border: '1px solid #cbd5e1',
+                          background: '#ffffff',
+                          color: '#475569',
                           fontWeight: 600,
                           fontSize: '0.8rem',
                           cursor: 'pointer'
@@ -4343,15 +4343,15 @@ export default function AdminPage() {
                     </div>
                   </div>
 
-                  <h4 style={{ margin: '0 0 0.5rem', fontSize: '1rem', fontWeight: 800, color: 'var(--white)' }}>
+                  <h4 style={{ margin: '0 0 0.5rem', fontSize: '1rem', fontWeight: 800, color: '#0f172a' }}>
                     Keputusan Kelayakan Berkas
                   </h4>
-                  <p style={{ margin: '0 0 1rem', fontSize: '0.825rem', color: 'var(--white)' }}>
+                  <p style={{ margin: '0 0 1rem', fontSize: '0.825rem', color: '#475569' }}>
                     Tentukan kelayakan dokumen administrasi calon duta ini. Status akan langsung tampil di dashboard peserta secara real-time.
                   </p>
 
                   <div style={{ marginBottom: '1.25rem' }}>
-                    <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: 'var(--white)', marginBottom: '0.4rem' }}>
+                    <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, color: '#334155', marginBottom: '0.4rem' }}>
                       Pesan untuk Peserta (opsional):
                     </label>
                     <textarea
@@ -4359,7 +4359,7 @@ export default function AdminPage() {
                       value={customMsg}
                       onChange={e => setCustomMsg(e.target.value)}
                       placeholder="Biarkan kosong untuk pesan default..."
-                      style={{ width: '100%', padding: '0.75rem', borderRadius: '12px', border: '1px solid var(--border)', fontSize: '0.85rem', boxSizing: 'border-box', fontFamily: 'inherit' }}
+                      style={{ width: '100%', padding: '0.75rem', borderRadius: '12px', border: '1px solid #cbd5e1', fontSize: '0.85rem', boxSizing: 'border-box', fontFamily: 'inherit' }}
                     />
                   </div>
 
@@ -4367,7 +4367,7 @@ export default function AdminPage() {
                     <button
                       type="button"
                       className="btn"
-                      style={{ background: '#16a34a', color: '#fff', padding: '0.75rem 1.6rem', fontWeight: 700, borderRadius: '12px', border: 'none', cursor: 'pointer' }}
+                      style={{ background: '#16a34a', color: '#ffffff', padding: '0.75rem 1.6rem', fontWeight: 700, borderRadius: '12px', border: 'none', cursor: 'pointer' }}
                       onClick={() => { handleSetDossierStatus(mergedSelectedItem.id, 'lolos', customMsg); }}
                     >
                       Tetapkan Berkas Diterima
@@ -4385,7 +4385,7 @@ export default function AdminPage() {
                     <button
                       type="button"
                       className="btn"
-                      style={{ border: '1px solid rgba(0, 145, 255, 0.35)', background: 'rgba(0, 18, 42, 0.7)', color: 'var(--white)', padding: '0.75rem 1.4rem', fontWeight: 600, borderRadius: '12px', cursor: 'pointer' }}
+                      style={{ border: '1px solid #cbd5e1', background: '#ffffff', color: '#334155', padding: '0.75rem 1.4rem', fontWeight: 600, borderRadius: '12px', cursor: 'pointer' }}
                       onClick={() => { handleSetDossierStatus(mergedSelectedItem.id, 'review', customMsg); }}
                     >
                       Atur Dalam Peninjauan
@@ -4687,14 +4687,14 @@ export default function AdminPage() {
             </div>
 
             <form onSubmit={handleSaveUserPassword} style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginTop: '0.5rem' }}>
-              <div style={{ background: '#000000', border: '1px solid var(--border)', borderRadius: '12px', padding: '0.75rem 1rem' }}>
-                <div style={{ fontSize: '0.875rem', fontWeight: 700, color: 'var(--white)' }}>{editingPasswordUser.namaLengkap || editingPasswordUser.name}</div>
-                <div style={{ fontSize: '0.78rem', color: '#e2e8f0', marginTop: '2px' }}>{editingPasswordUser.email}</div>
-                <div style={{ fontSize: '0.75rem', color: '#cbd5e1', marginTop: '2px' }}>NIM: {editingPasswordUser.nim || '—'}</div>
+              <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '0.75rem 1rem' }}>
+                <div style={{ fontSize: '0.875rem', fontWeight: 700, color: '#0f172a' }}>{editingPasswordUser.namaLengkap || editingPasswordUser.name}</div>
+                <div style={{ fontSize: '0.78rem', color: '#475569', marginTop: '2px' }}>{editingPasswordUser.email}</div>
+                <div style={{ fontSize: '0.75rem', color: '#64748b', marginTop: '2px' }}>NIM: {editingPasswordUser.nim || '—'}</div>
               </div>
 
               <div className="form-group">
-                <label style={{ fontSize: '0.825rem', fontWeight: 700, color: 'var(--white)', marginBottom: '4px', display: 'block' }}>
+                <label style={{ fontSize: '0.825rem', fontWeight: 700, color: '#0f172a', marginBottom: '4px', display: 'block' }}>
                   Kata Sandi Baru
                 </label>
                 <input
@@ -4703,9 +4703,9 @@ export default function AdminPage() {
                   placeholder="Masukkan kata sandi baru..."
                   value={newPasswordVal}
                   onChange={e => setNewPasswordVal(e.target.value)}
-                  style={{ width: '100%', padding: '0.6rem 0.85rem', borderRadius: '9999px', border: '1px solid var(--border)', fontSize: '0.9rem', boxSizing: 'border-box' }}
+                  style={{ width: '100%', padding: '0.6rem 0.85rem', borderRadius: '9999px', border: '1px solid #cbd5e1', fontSize: '0.9rem', boxSizing: 'border-box' }}
                 />
-                <small style={{ color: '#cbd5e1', fontSize: '0.72rem', marginTop: '4px', display: 'block' }}>
+                <small style={{ color: '#64748b', fontSize: '0.72rem', marginTop: '4px', display: 'block' }}>
                   Kata sandi ini langsung tersimpan dan dapat dipakai peserta masuk ke dashboard profil.
                 </small>
               </div>
@@ -4793,23 +4793,22 @@ export default function AdminPage() {
           padding: '1.5rem'
         }}>
           <div style={{
-            background: '#050505',
+            background: '#ffffff',
             borderRadius: '16px',
             maxWidth: '460px',
             width: '100%',
             padding: '2rem',
-            boxShadow: '0 20px 40px rgba(0,0,0,0.2)',
-            border: '1px solid var(--border)',
+            boxShadow: '0 20px 40px rgba(15, 23, 42, 0.16)',
+            border: '1px solid #e2e8f0',
             textAlign: 'center'
           }}>
             <div style={{
               width: '56px',
               height: '56px',
               borderRadius: '50%',
-              background: confirmModal.isDestructive ? 'rgba(239, 68, 68, 0.15)' : 'rgba(245, 158, 11, 0.15)',
-              color: confirmModal.isDestructive ? '#f87171' : '#fbbf24',
-              border: confirmModal.isDestructive ? '1px solid rgba(239, 68, 68, 0.35)' : '1px solid rgba(245, 158, 11, 0.35)',
-              backdropFilter: 'blur(8px)',
+              background: confirmModal.isDestructive ? '#fee2e2' : '#fef3c7',
+              color: confirmModal.isDestructive ? '#dc2626' : '#b45309',
+              border: confirmModal.isDestructive ? '1px solid #fca5a5' : '1px solid #fcd34d',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -4822,10 +4821,10 @@ export default function AdminPage() {
               )}
             </div>
             
-            <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--white)', marginBottom: '0.5rem' }}>
+            <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a', marginBottom: '0.5rem' }}>
               {confirmModal.title}
             </h3>
-            <p style={{ fontSize: '0.9rem', color: 'var(--white)', lineHeight: 1.6, marginBottom: '1.75rem' }}>
+            <p style={{ fontSize: '0.9rem', color: '#475569', lineHeight: 1.6, marginBottom: '1.75rem' }}>
               {confirmModal.message}
             </p>
 
@@ -4836,9 +4835,9 @@ export default function AdminPage() {
                 style={{
                   padding: '0.75rem 1.25rem',
                   borderRadius: '12px',
-                  border: '1.5px solid var(--border)',
-                  background: '#050505',
-                  color: 'var(--muted)',
+                  border: '1.5px solid #cbd5e1',
+                  background: '#ffffff',
+                  color: '#475569',
                   fontWeight: 600,
                   fontSize: '0.875rem',
                   cursor: 'pointer'
@@ -4857,12 +4856,12 @@ export default function AdminPage() {
                   padding: '0.75rem 1.5rem',
                   borderRadius: '12px',
                   border: 'none',
-                  background: confirmModal.isDestructive ? '#dc2626' : 'var(--navy)',
+                  background: confirmModal.isDestructive ? '#dc2626' : '#0091ff',
                   color: '#ffffff',
                   fontWeight: 700,
                   fontSize: '0.875rem',
                   cursor: 'pointer',
-                  boxShadow: '0 2px 8px rgba(0,0,0,0.1)'
+                  boxShadow: '0 2px 8px rgba(15, 23, 42, 0.12)'
                 }}
               >
                 {confirmModal.confirmText || 'Konfirmasi'}
@@ -4908,41 +4907,41 @@ export default function AdminPage() {
         >
           <div
             style={{
-              background: '#050505',
+              background: '#ffffff',
               borderRadius: '16px',
               width: '100%',
               maxWidth: '840px',
               maxHeight: '90vh',
               display: 'flex',
               flexDirection: 'column',
-              boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
+              boxShadow: '0 25px 50px -12px rgba(15, 23, 42, 0.25)',
               overflow: 'hidden',
-              border: '1px solid var(--border)'
+              border: '1px solid #e2e8f0'
             }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div style={{ padding: '1.25rem 1.5rem', borderBottom: '1px solid var(--border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'var(--bg-alt)' }}>
+            <div style={{ padding: '1.25rem 1.5rem', borderBottom: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#f8fafc' }}>
               <div>
-                <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800, color: 'var(--white)' }}>
+                <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800, color: '#0f172a' }}>
                   Kode Google Apps Script (Backend Google Drive)
                 </h3>
-                <p style={{ margin: '4px 0 0', fontSize: '0.8rem', color: 'var(--white)' }}>
+                <p style={{ margin: '4px 0 0', fontSize: '0.8rem', color: '#475569' }}>
                   Deploy kode ini di Google Apps Script akun Google Anda agar berkas pendaftar otomatis masuk ke Google Drive.
                 </p>
               </div>
               <button
                 onClick={() => setShowScriptModal(false)}
-                style={{ background: '#0d0814', border: 'none', borderRadius: '50%', width: '32px', height: '32px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--white)', fontWeight: 700 }}
+                style={{ background: '#e2e8f0', border: 'none', borderRadius: '50%', width: '32px', height: '32px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#334155', fontWeight: 700 }}
               >
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
               </button>
             </div>
 
-            <div style={{ flex: 1, overflowY: 'auto', padding: '1.5rem', fontSize: '0.875rem' }}>
-              <div style={{ background: 'rgba(22,163,74,0.08)', border: '1px solid rgba(74,222,128,0.4)', padding: '1rem', borderRadius: '12px', marginBottom: '1.25rem', color: '#4ade80' }}>
+            <div style={{ flex: 1, overflowY: 'auto', padding: '1.5rem', fontSize: '0.875rem', background: '#ffffff' }}>
+              <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', padding: '1rem', borderRadius: '12px', marginBottom: '1.25rem', color: '#15803d' }}>
                 <strong>Langkah Mudah 3 Menit:</strong>
                 <ol style={{ margin: '0.5rem 0 0', paddingLeft: '1.25rem', lineHeight: 1.6 }}>
-                  <li>Buka <a href="https://script.google.com/" target="_blank" rel="noreferrer" style={{ color: '#4ade80', fontWeight: 700 }}>script.google.com</a> &gt; Klik <strong>"New project"</strong>.</li>
+                  <li>Buka <a href="https://script.google.com/" target="_blank" rel="noreferrer" style={{ color: '#15803d', fontWeight: 700, textDecoration: 'underline' }}>script.google.com</a> &gt; Klik <strong>"New project"</strong>.</li>
                   <li>Hapus semua teks, lalu tempel kode di bawah ini.</li>
                   <li>Klik <strong>Deploy &gt; New deployment</strong> &gt; Pilih type <strong>Web app</strong>.</li>
                   <li>Set: <i>Execute as</i>: <strong>Me</strong> dan <i>Who has access</i>: <strong>Anyone</strong>.</li>
@@ -4951,7 +4950,7 @@ export default function AdminPage() {
               </div>
 
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-                <span style={{ fontWeight: 700, color: 'var(--white)' }}>File: google-apps-script.js</span>
+                <span style={{ fontWeight: 700, color: '#0f172a' }}>File: google-apps-script.js</span>
                 <button
                   type="button"
                   className="btn btn-sm btn-gold"
@@ -5028,18 +5027,19 @@ function doPost(e) {
           position: 'fixed',
           bottom: '24px',
           right: '24px',
-          background: '#050505',
-          color: '#fff',
+          background: '#ffffff',
+          color: '#0f172a',
+          border: '1px solid #e2e8f0',
           padding: '12px 20px',
           borderRadius: '10px',
-          boxShadow: '0 8px 30px rgba(0,0,0,0.25)',
+          boxShadow: '0 8px 30px rgba(15, 23, 42, 0.14)',
           zIndex: 9999,
           display: 'flex',
           alignItems: 'center',
           gap: '10px',
           fontSize: '0.875rem',
           fontWeight: 600,
-          borderLeft: '4px solid var(--gold)'
+          borderLeft: '4px solid #0091ff'
         }}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22c55e" strokeWidth="2.5"><polyline points="20 6 9 17 4 12"/></svg>
           <span>{toast}</span>

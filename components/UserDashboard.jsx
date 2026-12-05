@@ -781,9 +781,9 @@ export default function UserDashboard({ user, onLogout }) {
           flexDirection: 'column',
           justifyContent: 'space-between',
           flexShrink: 0,
-          background: 'rgba(0, 10, 24, 0.98)',
-          borderRight: '1px solid var(--border)',
-          boxShadow: '4px 0 24px rgba(0, 0, 0, 0.35)',
+          background: '#ffffff',
+          borderRight: '1px solid #e2e8f0',
+          boxShadow: '2px 0 12px rgba(15, 23, 42, 0.04)',
           zIndex: 40
         }}
       >
@@ -792,18 +792,18 @@ export default function UserDashboard({ user, onLogout }) {
           <div
             style={{
               padding: '1.25rem 1.25rem',
-              borderBottom: '1px solid var(--border)',
+              borderBottom: '1px solid #e2e8f0',
               display: 'flex',
               alignItems: 'center',
               gap: '0.85rem',
-              background: 'transparent'
+              background: '#ffffff'
             }}
           >
             <div style={{
               padding: '2px',
               borderRadius: '50%',
-              background: 'linear-gradient(135deg, var(--gold), var(--blue-sky))',
-              boxShadow: '0 2px 8px rgba(0, 145, 255, 0.3)',
+              background: 'linear-gradient(135deg, #0091ff, #38bdf8)',
+              boxShadow: '0 2px 8px rgba(0, 145, 255, 0.2)',
               flexShrink: 0
             }}>
               <Image
@@ -815,10 +815,10 @@ export default function UserDashboard({ user, onLogout }) {
               />
             </div>
             <div style={{ overflow: 'hidden' }}>
-              <div style={{ fontSize: '0.95rem', fontWeight: 700, letterSpacing: '-0.2px', color: '#ffffff', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              <div style={{ fontSize: '0.95rem', fontWeight: 800, letterSpacing: '-0.2px', color: '#0f172a', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                 Portal Peserta
               </div>
-              <div style={{ fontSize: '0.72rem', color: 'var(--gold)', fontWeight: 600, letterSpacing: '0.5px', textTransform: 'uppercase' }}>
+              <div style={{ fontSize: '0.72rem', color: '#0284c7', fontWeight: 700, letterSpacing: '0.5px', textTransform: 'uppercase' }}>
                 Duta Kampus 2026
               </div>
             </div>
@@ -826,7 +826,7 @@ export default function UserDashboard({ user, onLogout }) {
 
           {/* Navigation Section */}
           <div style={{ padding: '0.85rem 0.75rem 0.25rem' }}>
-            <div style={{ fontSize: '0.68rem', fontWeight: 700, color: 'rgba(255, 255, 255, 0.45)', textTransform: 'uppercase', letterSpacing: '0.8px', padding: '0 0.5rem 0.4rem' }}>
+            <div style={{ fontSize: '0.68rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.8px', padding: '0 0.5rem 0.4rem' }}>
               Menu Utama
             </div>
           </div>
@@ -842,17 +842,17 @@ export default function UserDashboard({ user, onLogout }) {
                 width: '100%',
                 padding: '0.7rem 0.85rem',
                 borderRadius: '12px',
-                border: activeTab === 'beranda' ? '1px solid rgba(0, 145, 255, 0.35)' : '1px solid transparent',
-                background: activeTab === 'beranda' ? 'linear-gradient(90deg, rgba(0, 145, 255, 0.2) 0%, rgba(0, 145, 255, 0.08) 100%)' : 'transparent',
-                color: activeTab === 'beranda' ? '#ffffff' : 'var(--muted)',
-                fontWeight: activeTab === 'beranda' ? 600 : 500,
+                border: activeTab === 'beranda' ? '1px solid #bfdbfe' : '1px solid transparent',
+                background: activeTab === 'beranda' ? '#eff6ff' : 'transparent',
+                color: activeTab === 'beranda' ? '#0284c7' : '#475569',
+                fontWeight: activeTab === 'beranda' ? 700 : 600,
                 fontSize: '0.85rem',
                 cursor: 'pointer',
                 textAlign: 'left',
                 transition: 'all 0.15s ease'
               }}
             >
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ color: activeTab === 'beranda' ? 'var(--gold)' : 'currentColor', flexShrink: 0 }}><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ color: activeTab === 'beranda' ? '#0284c7' : '#64748b', flexShrink: 0 }}><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
               <span>Beranda</span>
             </button>
 
@@ -866,27 +866,27 @@ export default function UserDashboard({ user, onLogout }) {
                 width: '100%',
                 padding: '0.7rem 0.85rem',
                 borderRadius: '12px',
-                border: activeTab === 'pendaftaran' ? '1px solid rgba(0, 145, 255, 0.35)' : '1px solid transparent',
-                background: activeTab === 'pendaftaran' ? 'linear-gradient(90deg, rgba(0, 145, 255, 0.2) 0%, rgba(0, 145, 255, 0.08) 100%)' : 'transparent',
-                color: activeTab === 'pendaftaran' ? '#ffffff' : 'var(--muted)',
-                fontWeight: activeTab === 'pendaftaran' ? 600 : 500,
+                border: activeTab === 'pendaftaran' ? '1px solid #bfdbfe' : '1px solid transparent',
+                background: activeTab === 'pendaftaran' ? '#eff6ff' : 'transparent',
+                color: activeTab === 'pendaftaran' ? '#0284c7' : '#475569',
+                fontWeight: activeTab === 'pendaftaran' ? 700 : 600,
                 fontSize: '0.85rem',
                 cursor: 'pointer',
                 textAlign: 'left',
                 transition: 'all 0.15s ease'
               }}
             >
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ color: activeTab === 'pendaftaran' ? 'var(--gold)' : 'currentColor', flexShrink: 0 }}>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ color: activeTab === 'pendaftaran' ? '#0284c7' : '#64748b', flexShrink: 0 }}>
                 <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
                 <circle cx="12" cy="7" r="4"/>
               </svg>
               <span style={{ flex: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Profil & Berkas</span>
               {dossierStatus.isComplete ? (
-                <span style={{ marginLeft: 'auto', background: 'rgba(34, 197, 94, 0.18)', color: '#4ade80', fontSize: '0.62rem', padding: '2px 7px', borderRadius: '4px', fontWeight: 700, border: '1px solid rgba(34, 197, 94, 0.35)' }}>
+                <span style={{ marginLeft: 'auto', background: '#dcfce7', color: '#15803d', fontSize: '0.65rem', padding: '2px 7px', borderRadius: '4px', fontWeight: 700, border: '1px solid #86efac' }}>
                   Lengkap
                 </span>
               ) : (
-                <span style={{ marginLeft: 'auto', background: 'rgba(217, 119, 6, 0.22)', color: '#fbbf24', fontSize: '0.62rem', padding: '2px 7px', borderRadius: '4px', fontWeight: 700, border: '1px solid rgba(217, 119, 6, 0.35)' }}>
+                <span style={{ marginLeft: 'auto', background: '#fef3c7', color: '#b45309', fontSize: '0.65rem', padding: '2px 7px', borderRadius: '4px', fontWeight: 700, border: '1px solid #fcd34d' }}>
                   {dossierStatus.completedDocs}/{dossierStatus.totalDocs}
                 </span>
               )}
@@ -902,31 +902,31 @@ export default function UserDashboard({ user, onLogout }) {
                 width: '100%',
                 padding: '0.7rem 0.85rem',
                 borderRadius: '12px',
-                border: activeTab === 'riwayat' ? '1px solid rgba(0, 145, 255, 0.35)' : '1px solid transparent',
-                background: activeTab === 'riwayat' ? 'linear-gradient(90deg, rgba(0, 145, 255, 0.2) 0%, rgba(0, 145, 255, 0.08) 100%)' : 'transparent',
-                color: activeTab === 'riwayat' ? '#ffffff' : 'var(--muted)',
-                fontWeight: activeTab === 'riwayat' ? 600 : 500,
+                border: activeTab === 'riwayat' ? '1px solid #bfdbfe' : '1px solid transparent',
+                background: activeTab === 'riwayat' ? '#eff6ff' : 'transparent',
+                color: activeTab === 'riwayat' ? '#0284c7' : '#475569',
+                fontWeight: activeTab === 'riwayat' ? 700 : 600,
                 fontSize: '0.85rem',
                 cursor: 'pointer',
                 textAlign: 'left',
                 transition: 'all 0.15s ease'
               }}
             >
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ color: activeTab === 'riwayat' ? 'var(--gold)' : 'currentColor', flexShrink: 0 }}><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ color: activeTab === 'riwayat' ? '#0284c7' : '#64748b', flexShrink: 0 }}><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
               <span style={{ flex: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Riwayat Seleksi</span>
               {isFinalist ? (
-                <span style={{ marginLeft: 'auto', background: 'rgba(0, 145, 255, 0.25)', color: '#38bdf8', border: '1px solid rgba(0, 145, 255, 0.45)', fontSize: '0.62rem', padding: '2px 7px', borderRadius: '4px', fontWeight: 800 }}>
+                <span style={{ marginLeft: 'auto', background: '#0091ff', color: '#ffffff', fontSize: '0.65rem', padding: '2px 8px', borderRadius: '4px', fontWeight: 700 }}>
                   Finalis
                 </span>
               ) : selectionStage === 'lolos' ? (
-                <span style={{ marginLeft: 'auto', background: 'rgba(34, 197, 94, 0.2)', color: '#4ade80', fontSize: '0.62rem', padding: '2px 7px', borderRadius: '4px', fontWeight: 700, border: '1px solid rgba(34, 197, 94, 0.35)' }}>
+                <span style={{ marginLeft: 'auto', background: '#dcfce7', color: '#15803d', fontSize: '0.65rem', padding: '2px 7px', borderRadius: '4px', fontWeight: 700, border: '1px solid #86efac' }}>
                   Lolos
                 </span>
               ) : null}
             </button>
 
             <div style={{ marginTop: '0.75rem', marginBottom: '0.25rem' }}>
-              <div style={{ fontSize: '0.68rem', fontWeight: 700, color: 'rgba(255, 255, 255, 0.45)', textTransform: 'uppercase', letterSpacing: '0.8px', padding: '0 0.5rem 0.4rem' }}>
+              <div style={{ fontSize: '0.68rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.8px', padding: '0 0.5rem 0.4rem' }}>
                 Keamanan
               </div>
             </div>
@@ -941,48 +941,48 @@ export default function UserDashboard({ user, onLogout }) {
                 width: '100%',
                 padding: '0.7rem 0.85rem',
                 borderRadius: '12px',
-                border: activeTab === 'pengaturan' ? '1px solid rgba(0, 145, 255, 0.35)' : '1px solid transparent',
-                background: activeTab === 'pengaturan' ? 'linear-gradient(90deg, rgba(0, 145, 255, 0.2) 0%, rgba(0, 145, 255, 0.08) 100%)' : 'transparent',
-                color: activeTab === 'pengaturan' ? '#ffffff' : 'var(--muted)',
-                fontWeight: activeTab === 'pengaturan' ? 600 : 500,
+                border: activeTab === 'pengaturan' ? '1px solid #bfdbfe' : '1px solid transparent',
+                background: activeTab === 'pengaturan' ? '#eff6ff' : 'transparent',
+                color: activeTab === 'pengaturan' ? '#0284c7' : '#475569',
+                fontWeight: activeTab === 'pengaturan' ? 700 : 600,
                 fontSize: '0.85rem',
                 cursor: 'pointer',
                 textAlign: 'left',
                 transition: 'all 0.15s ease'
               }}
             >
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ color: activeTab === 'pengaturan' ? 'var(--gold)' : 'currentColor', flexShrink: 0 }}><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ color: activeTab === 'pengaturan' ? '#0284c7' : '#64748b', flexShrink: 0 }}><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
               <span>Email & Sandi</span>
             </button>
           </nav>
         </div>
 
         {/* User Card & Logout (Sidebar Footer) */}
-        <div style={{ padding: '0.875rem 0.75rem', borderTop: '1px solid var(--border)', background: 'transparent' }}>
+        <div style={{ padding: '0.875rem 0.75rem', borderTop: '1px solid #e2e8f0', background: '#f8fafc' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.75rem' }}>
             <div
               style={{
                 width: 36,
                 height: 36,
                 borderRadius: '12px',
-                background: 'linear-gradient(135deg, var(--gold), var(--blue-dark))',
+                background: 'linear-gradient(135deg, #0091ff, #0284c7)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 color: '#ffffff',
                 fontWeight: 700,
                 fontSize: '0.85rem',
-                boxShadow: '0 2px 6px rgba(0, 0, 0, 0.2)',
+                boxShadow: '0 2px 6px rgba(0, 145, 255, 0.25)',
                 flexShrink: 0
               }}
             >
               {(formData.namaLengkap || user.namaLengkap || user.fullName || user.name || user.email || 'P').charAt(0).toUpperCase()}
             </div>
             <div style={{ overflow: 'hidden', flex: 1 }}>
-              <div style={{ fontSize: '0.825rem', fontWeight: 600, color: '#ffffff', textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap' }}>
+              <div style={{ fontSize: '0.825rem', fontWeight: 700, color: '#0f172a', textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap' }}>
                 {formData.namaLengkap || user.namaLengkap || user.fullName || user.name || user.email || 'Peserta'}
               </div>
-              <div style={{ fontSize: '0.7rem', color: 'var(--white)', textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap' }}>
+              <div style={{ fontSize: '0.7rem', color: '#64748b', textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap' }}>
                 {user.email}
               </div>
             </div>
@@ -994,12 +994,12 @@ export default function UserDashboard({ user, onLogout }) {
             style={{
               width: '100%',
               padding: '0.55rem',
-              borderRadius: '6px',
-              border: '1px solid rgba(239, 68, 68, 0.3)',
-              background: 'rgba(239, 68, 68, 0.1)',
-              color: '#fca5a5',
+              borderRadius: '8px',
+              border: '1px solid #fecaca',
+              background: '#fef2f2',
+              color: '#dc2626',
               fontSize: '0.8rem',
-              fontWeight: 600,
+              fontWeight: 700,
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -1015,13 +1015,13 @@ export default function UserDashboard({ user, onLogout }) {
       </aside>
 
       {/* MAIN CONTENT AREA */}
-      <div className="user-dashboard-main" style={{ background: 'radial-gradient(circle at 80% 10%, rgba(0, 145, 255, 0.06) 0%, rgba(0, 0, 0, 0.95) 60%, #000000 100%)', minHeight: '100vh' }}>
+      <div className="user-dashboard-main" style={{ background: '#f4f7fb', minHeight: '100vh' }}>
         {/* DESKTOP TOPBAR */}
         <header
           className="user-dashboard-desktop-header"
           style={{
-            background: '#000000',
-            borderBottom: '1px solid var(--border)',
+            background: '#ffffff',
+            borderBottom: '1px solid #e2e8f0',
             padding: '1rem 2.5rem',
             display: 'flex',
             alignItems: 'center',
@@ -1032,7 +1032,7 @@ export default function UserDashboard({ user, onLogout }) {
           }}
         >
           <div>
-            <h2 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--white)', margin: 0 }}>
+            <h2 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0f172a', margin: 0 }}>
               {activeTab === 'beranda' && 'Beranda'}
               {activeTab === 'pendaftaran' && 'Profil & Berkas'}
               {activeTab === 'riwayat' && 'Riwayat & Linimasa'}
@@ -1048,11 +1048,11 @@ export default function UserDashboard({ user, onLogout }) {
                 alignItems: 'center',
                 gap: '8px',
                 padding: '6px 14px',
-                borderRadius: '6px',
+                borderRadius: '8px',
                 background: dossierStatus.bg,
                 border: `1px solid ${dossierStatus.border}`,
                 fontSize: '0.8rem',
-                fontWeight: 600,
+                fontWeight: 700,
                 color: dossierStatus.color
               }}
             >
@@ -1065,21 +1065,22 @@ export default function UserDashboard({ user, onLogout }) {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '6px',
-                padding: '4px 10px',
-                borderRadius: '6px',
-                background: '#000000',
+                padding: '6px 12px',
+                borderRadius: '8px',
+                background: '#f0fdf4',
+                border: '1px solid #bbf7d0',
                 fontSize: '0.78rem',
-                fontWeight: 600,
-                color: 'var(--muted)'
+                fontWeight: 700,
+                color: '#15803d'
               }}
             >
-              <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#22c55e' }} />
+              <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#16a34a' }} />
               Akun Aktif
             </div>
           </div>
         </header>
 
-        {/* MOBILE TOPBAR (Matched 1:1 with Public View Header) */}
+        {/* MOBILE TOPBAR */}
         <div className="user-dashboard-mobile-header">
           <Link
             href="/"
@@ -1089,12 +1090,12 @@ export default function UserDashboard({ user, onLogout }) {
             <Image
               src="/assets/logo-circle.png"
               alt="Logo"
-              width={24}
-              height={24}
-              style={{ borderRadius: '50%', filter: 'brightness(0) invert(1)', flexShrink: 0 }}
+              width={26}
+              height={26}
+              style={{ borderRadius: '50%', flexShrink: 0 }}
             />
-            <span style={{ fontSize: '0.98rem', fontWeight: 800, color: '#ffffff', letterSpacing: '-0.2px', whiteSpace: 'nowrap' }}>
-              PADUKA <span style={{ opacity: 0.45, fontWeight: 400 }}>|</span> dutauinssc
+            <span style={{ fontSize: '0.98rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.2px', whiteSpace: 'nowrap' }}>
+              PADUKA <span style={{ color: '#cbd5e1', fontWeight: 400 }}>|</span> <span style={{ color: '#475569', fontWeight: 700 }}>dutauinssc</span>
             </span>
           </Link>
 
@@ -1102,15 +1103,15 @@ export default function UserDashboard({ user, onLogout }) {
             type="button"
             onClick={onLogout}
             style={{
-              background: 'rgba(239, 68, 68, 0.15)',
-              border: '1px solid rgba(239, 68, 68, 0.3)',
-              color: '#fca5a5',
+              background: '#fef2f2',
+              border: '1px solid #fecaca',
+              color: '#dc2626',
               height: '30px',
               minHeight: '30px',
               padding: '0 0.7rem',
               borderRadius: '8px',
               fontSize: '0.72rem',
-              fontWeight: 600,
+              fontWeight: 700,
               cursor: 'pointer',
               whiteSpace: 'nowrap',
               flexShrink: 0
@@ -1121,8 +1122,8 @@ export default function UserDashboard({ user, onLogout }) {
         </div>
 
         {/* MOBILE SECTION TITLE */}
-        <div className="mobile-only" style={{ padding: '0.85rem 1rem 0', color: '#ffffff' }}>
-          <h2 style={{ fontSize: '1.1rem', fontWeight: 800, margin: 0, color: '#ffffff' }}>
+        <div className="mobile-only" style={{ padding: '0.85rem 1rem 0', color: '#0f172a' }}>
+          <h2 style={{ fontSize: '1.1rem', fontWeight: 800, margin: 0, color: '#0f172a' }}>
             {activeTab === 'beranda' && 'Beranda Peserta'}
             {activeTab === 'pendaftaran' && 'Profil & Berkas'}
             {activeTab === 'riwayat' && 'Riwayat & Linimasa'}
@@ -1144,12 +1145,13 @@ export default function UserDashboard({ user, onLogout }) {
                 top: '1.25rem',
                 right: '1.25rem',
                 zIndex: 9999,
-                background: '#050505',
-                color: '#ffffff',
+                background: '#ffffff',
+                color: '#0f172a',
+                border: '1px solid #e2e8f0',
                 padding: '0.9rem 1.35rem',
                 borderRadius: '12px',
-                boxShadow: '0 10px 30px rgba(0, 0, 0, 0.3)',
-                borderLeft: `4px solid ${isErr ? '#ef4444' : 'var(--gold)'}`,
+                boxShadow: '0 10px 30px rgba(15, 23, 42, 0.12)',
+                borderLeft: `4px solid ${isErr ? '#dc2626' : '#0091ff'}`,
                 fontSize: '0.86rem',
                 display: 'flex',
                 alignItems: 'center',
@@ -1182,7 +1184,7 @@ export default function UserDashboard({ user, onLogout }) {
                   justifyContent: 'space-between',
                   flexWrap: 'wrap',
                   gap: '0.75rem',
-                  background: 'rgba(22,163,74,0.08)',
+                  background: '#f0fdf4',
                   border: '1.5px solid #86efac',
                   borderRadius: '10px',
                   padding: '0.85rem 1.25rem'
@@ -1193,15 +1195,15 @@ export default function UserDashboard({ user, onLogout }) {
                       height: 10,
                       borderRadius: '50%',
                       background: '#16a34a',
-                      boxShadow: '0 0 0 3px rgba(34, 197, 94, 0.25)',
+                      boxShadow: '0 0 0 3px rgba(34, 197, 94, 0.2)',
                       flexShrink: 0
                     }} />
-                    <span style={{ fontWeight: 700, color: '#4ade80', fontSize: '0.9rem' }}>
+                    <span style={{ fontWeight: 700, color: '#15803d', fontSize: '0.9rem' }}>
                       Status Kelengkapan: Berkas Diterima
                     </span>
                   </div>
                   <span style={{
-                    background: '#166534',
+                    background: '#15803d',
                     color: '#ffffff',
                     fontSize: '0.75rem',
                     fontWeight: 700,
@@ -1216,35 +1218,36 @@ export default function UserDashboard({ user, onLogout }) {
               {/* STATUS TERPILIH SEBAGAI FINALIS (JIKA STATUS FINALIS ON) */}
               {isFinalist && (
                 <div style={{
-                  background: 'linear-gradient(135deg, rgba(0, 24, 56, 0.85) 0%, rgba(2, 9, 22, 0.95) 100%)',
-                  border: '1.5px solid rgba(0, 145, 255, 0.35)',
-                  borderRadius: '12px',
+                  background: '#ffffff',
+                  border: '1.5px solid #bfdbfe',
+                  borderLeft: '4px solid #0091ff',
+                  borderRadius: '14px',
                   padding: '1.5rem 1.75rem',
-                  color: '#ffffff',
-                  boxShadow: '0 8px 24px rgba(0, 145, 255, 0.12)'
+                  color: '#0f172a',
+                  boxShadow: '0 4px 16px rgba(0, 145, 255, 0.08)'
                 }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.75rem' }}>
                     <span style={{
-                      background: 'rgba(0, 145, 255, 0.2)',
-                      color: '#38bdf8',
-                      border: '1px solid rgba(0, 145, 255, 0.4)',
+                      background: '#eff6ff',
+                      color: '#0284c7',
+                      border: '1px solid #bfdbfe',
                       fontSize: '0.75rem',
                       fontWeight: 800,
-                      padding: '3px 10px',
-                      borderRadius: '4px',
-                      letterSpacing: '0.5px'
+                      padding: '4px 10px',
+                      borderRadius: '6px',
+                      letterSpacing: '0.4px'
                     }}>
                       FINALIS DUTA KAMPUS 2026
                     </span>
-                    <span style={{ fontSize: '0.78rem', color: '#cbd5e1' }}>
+                    <span style={{ fontSize: '0.78rem', color: '#64748b', fontWeight: 600 }}>
                       UIN Siber Syekh Nurjati Cirebon
                     </span>
                   </div>
-                  <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#ffffff', margin: '0 0 0.5rem 0' }}>
+                  <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0f172a', margin: '0 0 0.5rem 0' }}>
                     Selamat, {participantName}! Anda Dinyatakan Terpilih Sebagai Finalis
                   </h3>
-                  <p style={{ fontSize: '0.9rem', color: '#e2e8f0', lineHeight: 1.6, margin: '0 0 1rem 0' }}>
-                    Berdasarkan hasil penilaian rangkaian tahapan seleksi Pemilihan Duta Kampus UIN Siber Syekh Nurjati Cirebon 2026, Anda dinyatakan resmi terpilih sebagai Finalis. Persiapkan diri Anda untuk tahapan pembekalan dan Grand Final. Informasi teknis serta jadwal kegiatan akan disampaikan melalui pengumuman berkala pada portal ini.
+                  <p style={{ fontSize: '0.9rem', color: '#475569', lineHeight: 1.6, margin: '0 0 1rem 0' }}>
+                    Berdasarkan hasil penilaian rangkaian tahapan seleksi Pemilihan Duta Kampus UIN Siber Syekh Nurjati Cirebon 2026, Anda dinyatakan resmi lolos menuju babak Grand Final. Mohon perhatikan undangan jadwal Karantina dan Grand Final di bawah ini.
                   </p>
                   <div className="user-action-stack-mobile" style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center' }}>
                     <a
@@ -1252,7 +1255,7 @@ export default function UserDashboard({ user, onLogout }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn btn-sm btn-gold"
-                      style={{ textDecoration: 'none', padding: '0.45rem 1rem', fontSize: '0.82rem', fontWeight: 700, borderRadius: '4px' }}
+                      style={{ textDecoration: 'none', padding: '0.5rem 1.1rem', fontSize: '0.82rem', fontWeight: 700, borderRadius: '8px' }}
                     >
                       Hubungi Panitia
                     </a>
@@ -1260,9 +1263,101 @@ export default function UserDashboard({ user, onLogout }) {
                       type="button"
                       onClick={() => setActiveTab('pendaftaran')}
                       className="btn btn-sm btn-outline-gold"
-                      style={{ padding: '0.45rem 1rem', fontSize: '0.82rem', fontWeight: 700, borderRadius: '4px', color: '#ffffff', borderColor: 'rgba(0, 145, 255, 0.35)' }}
+                      style={{ padding: '0.5rem 1.1rem', fontSize: '0.82rem', fontWeight: 700, borderRadius: '8px' }}
                     >
                       Kelola Foto Profil Finalis
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* UNDANGAN RESMI FINALIS: KARANTINA & GRAND FINAL DUTA KAMPUS 2026 */}
+              {isFinalist && (
+                <div className="user-invitation-card">
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.85rem', paddingBottom: '0.75rem', borderBottom: '1px solid #e2e8f0' }}>
+                    <span style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                      background: '#0091ff',
+                      color: '#ffffff',
+                      fontSize: '0.72rem',
+                      fontWeight: 800,
+                      padding: '4px 10px',
+                      borderRadius: '6px',
+                      letterSpacing: '0.5px',
+                      textTransform: 'uppercase'
+                    }}>
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                      UNDANGAN RESMI FINALIS
+                    </span>
+                    <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#0284c7' }}>
+                      Pemilihan Duta Kampus 2026
+                    </span>
+                  </div>
+
+                  <h3 style={{ fontSize: '1.22rem', fontWeight: 800, color: '#0f172a', margin: '0 0 0.5rem 0', lineHeight: 1.35 }}>
+                    Undangan Karantina &amp; Grand Final Duta Kampus UIN SSC 2026
+                  </h3>
+                  <p style={{ fontSize: '0.9rem', color: '#334155', lineHeight: 1.65, margin: '0 0 1.25rem 0' }}>
+                    Kepada Yth. Finalis Grand Final <strong>{participantName || greetingName}</strong>, dengan ini kami mengundang dan mengingatkan kembali agar Saudara/i hadir mengikuti rangkaian kegiatan wajib finalis berikut:
+                  </p>
+
+                  <div className="user-invitation-grid">
+                    <div className="user-invitation-schedule-item">
+                      <div style={{ fontSize: '0.7rem', fontWeight: 800, color: '#b45309', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.35rem' }}>
+                        Agenda 1 · Wajib Hadir
+                      </div>
+                      <h4 style={{ fontSize: '1rem', fontWeight: 800, color: '#0f172a', margin: '0 0 0.45rem 0' }}>
+                        Karantina Finalis Duta Kampus
+                      </h4>
+                      <div style={{ fontSize: '0.86rem', color: '#1e293b', lineHeight: 1.55 }}>
+                        <div><strong>Tanggal:</strong> Minggu, 6 Desember 2026</div>
+                        <div><strong>Lokasi:</strong> Guest House Syekh Nurjati Cirebon</div>
+                      </div>
+                      <div style={{ fontSize: '0.78rem', color: '#64748b', marginTop: '0.45rem', lineHeight: 1.45 }}>
+                        Mohon menyiapkan perlengkapan pribadi karantina serta hadir tepat waktu sesuai arahan panitia.
+                      </div>
+                    </div>
+
+                    <div className="user-invitation-schedule-item">
+                      <div style={{ fontSize: '0.7rem', fontWeight: 800, color: '#0284c7', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.35rem' }}>
+                        Agenda 2 · Malam Puncak Penobatan
+                      </div>
+                      <h4 style={{ fontSize: '1rem', fontWeight: 800, color: '#0f172a', margin: '0 0 0.45rem 0' }}>
+                        Grand Final Duta Kampus 2026
+                      </h4>
+                      <div style={{ fontSize: '0.86rem', color: '#1e293b', lineHeight: 1.55 }}>
+                        <div><strong>Tanggal:</strong> Senin, 7 Desember 2026</div>
+                        <div><strong>Pukul:</strong> 08.00 WIB s.d. selesai</div>
+                        <div><strong>Lokasi:</strong> Gedung Aula Pascasarjana Lantai 3</div>
+                      </div>
+                      <div style={{ fontSize: '0.78rem', color: '#64748b', marginTop: '0.45rem', lineHeight: 1.45 }}>
+                        Diharapkan hadir sebelum pukul 08.00 WIB untuk persiapan registrasi finalis dan acara puncak.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="user-action-stack-mobile" style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center' }}>
+                    <a
+                      href={`${cmsData?.contacts?.whatsappUrl || 'https://wa.me/6285122927628'}?text=${encodeURIComponent(`Assalamu'alaikum Panitia Duta Kampus UIN SSC 2026. Saya ${participantName || 'Finalis'} mengonfirmasi kehadiran pada Karantina (6 Desember 2026 di Guest House Syekh Nurjati Cirebon) dan Grand Final (7 Desember 2026 pukul 08.00 WIB di Gedung Aula Pascasarjana Lantai 3).`)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-sm btn-gold"
+                      style={{ textDecoration: 'none', padding: '0.55rem 1.2rem', fontSize: '0.84rem', fontWeight: 700, borderRadius: '8px' }}
+                    >
+                      Konfirmasi Kehadiran via WhatsApp
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveTab('riwayat');
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }}
+                      className="btn btn-sm btn-outline-gold"
+                      style={{ padding: '0.55rem 1.1rem', fontSize: '0.84rem', fontWeight: 700, borderRadius: '8px' }}
+                    >
+                      Lihat Linimasa &amp; Jadwal
                     </button>
                   </div>
                 </div>
@@ -1271,39 +1366,39 @@ export default function UserDashboard({ user, onLogout }) {
               {/* KARTU KHUSUS FINALIS: FOTO PROFIL UNTUK TAMPILAN PUBLIK */}
               {isFinalist && (
                 <div style={{
-                  background: '#050505',
-                  border: '1.5px solid var(--border)',
+                  background: '#ffffff',
+                  border: '1px solid #e2e8f0',
                   borderRadius: '16px',
                   padding: '1.5rem',
-                  boxShadow: '0 4px 18px rgba(0, 145, 255, 0.2)'
+                  boxShadow: '0 2px 10px rgba(15, 23, 42, 0.05)'
                 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1rem', borderBottom: '1px solid var(--border)', paddingBottom: '0.75rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1rem', borderBottom: '1px solid #e2e8f0', paddingBottom: '0.75rem' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <span style={{ width: 10, height: 10, borderRadius: '50%', background: 'var(--gold)' }} />
-                      <h4 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: 'var(--white)' }}>
+                      <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#0091ff' }} />
+                      <h4 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: '#0f172a' }}>
                         Foto Profil Resmi Finalis (Tampilan Publik)
                       </h4>
                     </div>
-                    <span style={{ fontSize: '0.75rem', color: 'var(--muted)' }}>
+                    <span style={{ fontSize: '0.75rem', color: '#64748b', fontWeight: 600 }}>
                       Mendukung Google Drive Link / Upload Foto
                     </span>
                   </div>
 
-                  <p style={{ fontSize: '0.85rem', color: 'var(--muted)', lineHeight: 1.6, marginBottom: '1.25rem' }}>
+                  <p style={{ fontSize: '0.85rem', color: '#475569', lineHeight: 1.6, marginBottom: '1.25rem' }}>
                     Foto ini akan menjadi representasi resmi Anda pada halaman <strong>Profil Duta & Finalis Kampus</strong> yang dapat diakses oleh publik. Anda dapat memasukkan link foto dari Google Drive pribadi Anda, atau mengunggah file foto langsung.
                   </p>
 
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.25rem', alignItems: 'start' }}>
                     {/* Preview Foto */}
-                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', background: '#000000', padding: '1.25rem', borderRadius: '12px', border: '1px dashed var(--border)' }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', background: '#f8fafc', padding: '1.25rem', borderRadius: '12px', border: '1px dashed #cbd5e1' }}>
                       <div style={{
                         width: '140px',
                         height: '175px',
                         borderRadius: '10px',
                         overflow: 'hidden',
                         position: 'relative',
-                        background: '#050505',
-                        boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
+                        background: '#e2e8f0',
+                        boxShadow: '0 4px 12px rgba(15, 23, 42, 0.08)',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center'
@@ -1317,16 +1412,16 @@ export default function UserDashboard({ user, onLogout }) {
                             fallbackSrc="/assets/logo-circle.png"
                           />
                         ) : (
-                          <div style={{ textAlign: 'center', color: 'var(--white)', padding: '1rem' }}>
+                          <div style={{ textAlign: 'center', color: '#64748b', padding: '1rem' }}>
                             <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" style={{ margin: '0 auto 6px' }}><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                             <div style={{ fontSize: '0.72rem' }}>Belum ada foto profil</div>
                           </div>
                         )}
                       </div>
-                      <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--white)', marginTop: '0.75rem' }}>
+                      <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0f172a', marginTop: '0.75rem' }}>
                         {participantName || 'Finalis Duta Kampus'}
                       </span>
-                      <span style={{ fontSize: '0.68rem', color: 'var(--white)' }}>
+                      <span style={{ fontSize: '0.72rem', color: '#64748b' }}>
                         {formData.fakultas || formData.jurusan || 'UIN Siber Cirebon'}
                       </span>
                     </div>
@@ -1334,7 +1429,7 @@ export default function UserDashboard({ user, onLogout }) {
                     {/* Input Link Drive & Upload */}
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
                       <div>
-                        <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--white)', marginBottom: '0.35rem' }}>
+                        <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#0f172a', marginBottom: '0.35rem' }}>
                           Tautan Foto Google Drive (Rekomendasi)
                         </label>
                         <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
@@ -1352,7 +1447,7 @@ export default function UserDashboard({ user, onLogout }) {
                               height: '38px',
                               padding: '0 0.85rem',
                               fontSize: '0.825rem',
-                              border: '1.5px solid var(--border)', background: '#000000', color: 'var(--white)',
+                              border: '1.5px solid #cbd5e1', background: '#ffffff', color: '#0f172a',
                               borderRadius: '10px',
                               outline: 'none'
                             }}
@@ -1373,13 +1468,13 @@ export default function UserDashboard({ user, onLogout }) {
                             Simpan Link
                           </button>
                         </div>
-                        <small style={{ fontSize: '0.72rem', color: 'var(--white)', display: 'block', marginTop: '4px' }}>
+                        <small style={{ fontSize: '0.72rem', color: '#64748b', display: 'block', marginTop: '4px' }}>
                           *Pastikan akses sharing link Google Drive diatur ke <em>"Anyone with the link / Siapa saja yang memiliki link"</em>.
                         </small>
                       </div>
 
                       <div style={{ borderTop: '1px dashed #e2e8f0', paddingTop: '0.75rem' }}>
-                        <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--white)', marginBottom: '0.35rem' }}>
+                        <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#0f172a', marginBottom: '0.35rem' }}>
                           Atau Unggah Langsung File Foto (JPG / PNG):
                         </label>
                         <input
@@ -1410,7 +1505,7 @@ export default function UserDashboard({ user, onLogout }) {
                           }}
                           style={{
                             fontSize: '0.8rem',
-                            color: 'var(--muted)',
+                            color: '#475569',
                             width: '100%'
                           }}
                         />
@@ -1491,69 +1586,69 @@ export default function UserDashboard({ user, onLogout }) {
                       key={ann.id || aIdx}
                       style={{
                         marginTop: '0.5rem',
-                        background: '#050505',
-                        borderRadius: '10px',
+                        background: '#ffffff',
+                        borderRadius: '12px',
                         border: '1.5px solid #86efac',
                         padding: '1.5rem',
-                        boxShadow: '0 4px 20px rgba(22, 101, 52, 0.08)'
+                        boxShadow: '0 2px 10px rgba(22, 163, 74, 0.06)'
                       }}
                     >
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.5rem' }}>
-                        <h4 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--white)', margin: 0 }}>
+                        <h4 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0f172a', margin: 0 }}>
                           {renderedTitle}
                         </h4>
-                        <span style={{ fontSize: '0.72rem', background: 'rgba(22,163,74,0.15)', color: '#4ade80', padding: '2px 8px', borderRadius: '4px', fontWeight: 700 }}>
+                        <span style={{ fontSize: '0.72rem', background: '#dcfce7', color: '#15803d', border: '1px solid #86efac', padding: '2px 8px', borderRadius: '4px', fontWeight: 700 }}>
                           Pengumuman Peserta
                         </span>
                       </div>
 
-                      <div style={{ fontSize: '0.92rem', fontWeight: 700, color: '#4ade80', marginBottom: '0.5rem' }}>
+                      <div style={{ fontSize: '0.92rem', fontWeight: 700, color: '#15803d', marginBottom: '0.5rem' }}>
                         {renderedGreeting}
                       </div>
 
-                      <p style={{ fontSize: '0.9rem', color: '#e2e8f0', lineHeight: 1.6, margin: '0 0 1.25rem 0', whiteSpace: 'pre-line' }}>
+                      <p style={{ fontSize: '0.9rem', color: '#334155', lineHeight: 1.6, margin: '0 0 1.25rem 0', whiteSpace: 'pre-line' }}>
                         {renderedContent}
                       </p>
 
                       {(ann.date || ann.time || ann.location || ann.dressCode) && (
-                        <div style={{ background: 'rgba(22,163,74,0.08)', borderRadius: '12px', padding: '1.25rem', border: '1px solid #bbf7d0', marginBottom: '1.25rem' }}>
-                          <div style={{ fontWeight: 800, color: '#4ade80', fontSize: '0.9rem', marginBottom: '0.75rem' }}>
+                        <div style={{ background: '#f0fdf4', borderRadius: '12px', padding: '1.25rem', border: '1px solid #bbf7d0', marginBottom: '1.25rem' }}>
+                          <div style={{ fontWeight: 800, color: '#15803d', fontSize: '0.9rem', marginBottom: '0.75rem' }}>
                             Informasi Pelaksanaan yang Perlu Diperhatikan:
                           </div>
                           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.75rem' }}>
                             {ann.date && (
-                              <div style={{ background: '#050505', padding: '0.75rem', borderRadius: '12px', border: '1px solid rgba(0, 145, 255, 0.3)' }}>
-                                <div style={{ fontSize: '0.7rem', textTransform: 'uppercase', color: '#4ade80', fontWeight: 700 }}>Hari & Tanggal</div>
-                                <div style={{ fontSize: '0.92rem', fontWeight: 800, color: 'var(--white)', marginTop: '2px' }}>{ann.date}</div>
+                              <div style={{ background: '#ffffff', padding: '0.75rem', borderRadius: '10px', border: '1px solid #bbf7d0' }}>
+                                <div style={{ fontSize: '0.7rem', textTransform: 'uppercase', color: '#15803d', fontWeight: 700 }}>Hari & Tanggal</div>
+                                <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#0f172a', marginTop: '2px' }}>{ann.date}</div>
                               </div>
                             )}
                             {ann.time && (
-                              <div style={{ background: '#050505', padding: '0.75rem', borderRadius: '12px', border: '1px solid rgba(0, 145, 255, 0.3)' }}>
-                                <div style={{ fontSize: '0.7rem', textTransform: 'uppercase', color: '#4ade80', fontWeight: 700 }}>Waktu</div>
-                                <div style={{ fontSize: '0.92rem', fontWeight: 800, color: 'var(--white)', marginTop: '2px' }}>{ann.time}</div>
+                              <div style={{ background: '#ffffff', padding: '0.75rem', borderRadius: '10px', border: '1px solid #bbf7d0' }}>
+                                <div style={{ fontSize: '0.7rem', textTransform: 'uppercase', color: '#15803d', fontWeight: 700 }}>Waktu</div>
+                                <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#0f172a', marginTop: '2px' }}>{ann.time}</div>
                               </div>
                             )}
                             {ann.location && (
-                              <div style={{ background: '#050505', padding: '0.75rem', borderRadius: '12px', border: '1px solid rgba(0, 145, 255, 0.3)' }}>
-                                <div style={{ fontSize: '0.7rem', textTransform: 'uppercase', color: '#4ade80', fontWeight: 700 }}>Tempat / Lokasi</div>
-                                <div style={{ fontSize: '0.92rem', fontWeight: 800, color: 'var(--white)', marginTop: '2px' }}>{ann.location}</div>
+                              <div style={{ background: '#ffffff', padding: '0.75rem', borderRadius: '10px', border: '1px solid #bbf7d0' }}>
+                                <div style={{ fontSize: '0.7rem', textTransform: 'uppercase', color: '#15803d', fontWeight: 700 }}>Tempat / Lokasi</div>
+                                <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#0f172a', marginTop: '2px' }}>{ann.location}</div>
                               </div>
                             )}
                             {ann.dressCode && (
-                              <div style={{ background: '#050505', padding: '0.75rem', borderRadius: '12px', border: '1px solid rgba(0, 145, 255, 0.3)' }}>
-                                <div style={{ fontSize: '0.7rem', textTransform: 'uppercase', color: '#4ade80', fontWeight: 700 }}>Dress Code</div>
-                                <div style={{ fontSize: '0.92rem', fontWeight: 800, color: 'var(--white)', marginTop: '2px' }}>{ann.dressCode}</div>
+                              <div style={{ background: '#ffffff', padding: '0.75rem', borderRadius: '10px', border: '1px solid #bbf7d0' }}>
+                                <div style={{ fontSize: '0.7rem', textTransform: 'uppercase', color: '#15803d', fontWeight: 700 }}>Dress Code</div>
+                                <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#0f172a', marginTop: '2px' }}>{ann.dressCode}</div>
                               </div>
                             )}
                           </div>
-                          <div style={{ marginTop: '0.85rem', fontSize: '0.825rem', color: '#4ade80', fontWeight: 600 }}>
+                          <div style={{ marginTop: '0.85rem', fontSize: '0.825rem', color: '#15803d', fontWeight: 600 }}>
                             Wajib hadir tepat waktu.
                           </div>
                         </div>
                       )}
 
-                      <div style={{ background: '#000000', borderRadius: '12px', padding: '1rem', border: '1px solid var(--border)' }}>
-                        <div style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--white)', marginBottom: '0.5rem' }}>
+                      <div style={{ background: '#f8fafc', borderRadius: '12px', padding: '1rem', border: '1px solid #e2e8f0' }}>
+                        <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#0f172a', marginBottom: '0.5rem' }}>
                           Hubungi panitia:
                         </div>
                         <div>
@@ -1562,7 +1657,7 @@ export default function UserDashboard({ user, onLogout }) {
                             target="_blank" 
                             rel="noopener noreferrer" 
                             className="btn btn-sm btn-accent"
-                            style={{ textDecoration: 'none', padding: '0.45rem 1rem', fontSize: '0.825rem', fontWeight: 700, borderRadius: '4px', display: 'inline-block' }}
+                            style={{ textDecoration: 'none', padding: '0.45rem 1rem', fontSize: '0.825rem', fontWeight: 700, borderRadius: '6px', display: 'inline-block' }}
                           >
                             WhatsApp: {ann.contactWa || contacts.whatsapp}
                           </a>
@@ -1617,35 +1712,35 @@ export default function UserDashboard({ user, onLogout }) {
               {/* === PENGINGAT BATAS WAKTU & KELENGKAPAN BERKAS (OFFICIAL WARNING STYLE ATAU KARTU PENUTUPAN) === */}
               {isRegistrationClosed ? (
                 <div className="user-warning-card user-closed-card" style={{
-                  background: '#050505',
-                  border: '1.5px solid var(--border)',
-                  borderLeft: '4px solid var(--gold)',
+                  background: '#ffffff',
+                  border: '1px solid #e2e8f0',
+                  borderLeft: '4px solid #f59e0b',
                   borderRadius: '16px',
                   padding: '1.5rem',
-                  boxShadow: 'var(--shadow-sm)'
+                  boxShadow: '0 2px 10px rgba(15, 23, 42, 0.05)'
                 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '0.85rem', borderBottom: '1px solid var(--border)', paddingBottom: '0.75rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '0.85rem', borderBottom: '1px solid #e2e8f0', paddingBottom: '0.75rem' }}>
                     <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#dc2626' }}>
                       Pendaftaran Ditutup
                     </div>
-                    <div style={{ fontSize: '0.8rem', color: 'var(--white)' }}>
+                    <div style={{ fontSize: '0.8rem', color: '#64748b', fontWeight: 600 }}>
                       25 Oktober 2026 · 23:59 WIB
                     </div>
                   </div>
 
                   <div style={{ marginBottom: '1.25rem' }}>
-                    <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--white)', margin: '0 0 0.4rem', lineHeight: 1.35 }}>
+                    <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0f172a', margin: '0 0 0.4rem', lineHeight: 1.35 }}>
                       Terima Kasih, {greetingName}
                     </h3>
-                    <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--muted)', lineHeight: 1.6, maxWidth: '880px' }}>
+                    <p style={{ margin: 0, fontSize: '0.88rem', color: '#475569', lineHeight: 1.6, maxWidth: '880px' }}>
                       Pendaftaran telah ditutup. Terima kasih {participantName ? `${participantName} ` : ''}dan seluruh {applicantCount} calon duta yang telah mendaftar. Seluruh berkas Anda sudah tersimpan dan saat ini panitia sedang memeriksa kelengkapan berkas untuk tahap berikutnya.
                     </p>
                   </div>
 
                   {/* Ringkasan Status Berkas Peserta */}
                   <div style={{
-                    background: '#000000',
-                    border: '1px solid var(--border)',
+                    background: '#f8fafc',
+                    border: '1px solid #e2e8f0',
                     borderRadius: '12px',
                     padding: '1rem 1.25rem',
                     marginBottom: '1.25rem',
@@ -1656,15 +1751,15 @@ export default function UserDashboard({ user, onLogout }) {
                     gap: '0.75rem'
                   }}>
                     <div>
-                      <div style={{ fontSize: '0.8rem', color: 'var(--white)', marginBottom: '2px' }}>
+                      <div style={{ fontSize: '0.8rem', color: '#475569', marginBottom: '2px' }}>
                         Status Berkas Anda Saat Penutupan:
                       </div>
-                      <div style={{ fontSize: '0.95rem', fontWeight: 700, color: dossierStatus.isComplete ? '#16a34a' : '#b45309' }}>
+                      <div style={{ fontSize: '0.95rem', fontWeight: 700, color: dossierStatus.isComplete ? '#15803d' : '#b45309' }}>
                         {dossierStatus.filledCount} dari {dossierStatus.totalCount} berkas terunggah ({dossierStatus.percent}%) · {isSubmitted ? 'Telah Diterima Panitia' : 'Tersimpan di Sistem'}
                       </div>
                     </div>
 
-                    <div style={{ fontSize: '0.825rem', color: 'var(--white)' }}>
+                    <div style={{ fontSize: '0.825rem', color: '#475569' }}>
                       {dossierStatus.isComplete 
                         ? 'Dokumen persyaratan Anda telah lengkap untuk dinilai dalam seleksi administrasi.' 
                         : 'Catatan: Berkas yang telah terunggah akan dinilai kelayakannya oleh dewan juri.'}
@@ -1863,8 +1958,8 @@ export default function UserDashboard({ user, onLogout }) {
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                     <span
                       style={{
-                        background: 'rgba(22,163,74,0.15)',
-                        color: '#4ade80',
+                        background: '#dcfce7',
+                        color: '#15803d',
                         border: '1px solid #86efac',
                         fontSize: '0.75rem',
                         fontWeight: 700,
@@ -1890,20 +1985,20 @@ export default function UserDashboard({ user, onLogout }) {
                     </span>
                   </div>
 
-                  <div style={{ fontSize: '0.8rem', color: 'var(--white)' }}>
+                  <div style={{ fontSize: '0.8rem', color: '#475569' }}>
                     Terkumpul: <strong>{dossierStatus.filledCount} dari {dossierStatus.totalCount} komponen</strong>
                   </div>
                 </div>
 
-                <h3 style={{ fontSize: '1.45rem', fontWeight: 800, color: 'var(--white)', margin: '0 0 0.5rem' }}>
+                <h3 style={{ fontSize: '1.45rem', fontWeight: 800, color: '#0f172a', margin: '0 0 0.5rem' }}>
                   Lengkapi dokumen sebelum mendaftar.
                 </h3>
-                <p style={{ fontSize: '0.925rem', color: 'var(--muted)', lineHeight: 1.6, margin: '0 0 1.5rem', maxWidth: '850px' }}>
+                <p style={{ fontSize: '0.925rem', color: '#475569', lineHeight: 1.6, margin: '0 0 1.5rem', maxWidth: '850px' }}>
                   Profil dan dokumen wajib dilengkapi untuk melanjutkan pendaftaran duta kampus. Isi data diri anda agar kami dapat menilai sesuai ketentuan dan persyaratan duta. Jika sudah lengkap, silakan lanjutkan ke tahap pendaftaran.
                 </p>
 
                 {/* Progress track */}
-                <div style={{ background: '#000000', borderRadius: '6px', height: '8px', overflow: 'hidden', marginBottom: '1.5rem', maxWidth: '600px' }}>
+                <div style={{ background: '#e2e8f0', borderRadius: '6px', height: '8px', overflow: 'hidden', marginBottom: '1.5rem', maxWidth: '600px' }}>
                   <div
                     style={{
                       height: '100%',
@@ -1939,20 +2034,20 @@ export default function UserDashboard({ user, onLogout }) {
               <div className="user-dashboard-card">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1.25rem' }}>
                   <div style={{ flex: 1, minWidth: '0' }}>
-                    <div style={{ fontSize: '0.78rem', color: 'var(--gold)', fontWeight: 700, letterSpacing: '0.5px', textTransform: 'uppercase', marginBottom: '0.35rem' }}>
+                    <div style={{ fontSize: '0.78rem', color: '#0284c7', fontWeight: 700, letterSpacing: '0.5px', textTransform: 'uppercase', marginBottom: '0.35rem' }}>
                       Program Resmi Universitas
                     </div>
-                    <h3 style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--white)', margin: '0 0 0.5rem' }}>
+                    <h3 style={{ fontSize: '1.35rem', fontWeight: 700, color: '#0f172a', margin: '0 0 0.5rem' }}>
                       Program Duta Kampus UIN Siber Syekh Nurjati Cirebon 2026
                     </h3>
-                    <p style={{ fontSize: '0.9rem', color: 'var(--muted)', lineHeight: 1.6, margin: 0, maxWidth: '850px' }}>
+                    <p style={{ fontSize: '0.9rem', color: '#475569', lineHeight: 1.6, margin: 0, maxWidth: '850px' }}>
                       Program pencarian representasi mahasiswa unggul UIN Siber Syekh Nurjati Cirebon angkatan 2026 yang memiliki integritas keilmuan, kepemimpinan, kepribadian santun, dan wawasan keislaman siber.
                     </p>
                   </div>
 
                   <div style={{ textAlign: 'right' }}>
-                    <div style={{ fontSize: '0.825rem', color: 'var(--white)', marginBottom: '0.65rem' }}>
-                      Status Pengiriman: <strong style={{ color: isSubmitted ? '#166534' : '#b45309' }}>{isSubmitted ? 'Telah Dikirimkan' : 'Belum Dikirim'}</strong>
+                    <div style={{ fontSize: '0.825rem', color: '#334155', marginBottom: '0.65rem' }}>
+                      Status Pengiriman: <strong style={{ color: isSubmitted ? '#15803d' : '#b45309' }}>{isSubmitted ? 'Telah Dikirimkan' : 'Belum Dikirim'}</strong>
                     </div>
                     <button
                       type="button"
@@ -1977,10 +2072,10 @@ export default function UserDashboard({ user, onLogout }) {
           {activeTab === 'pendaftaran' && (
             <div style={{ width: '100%', boxSizing: 'border-box' }}>
               <div style={{ marginBottom: '1.75rem' }}>
-                <h3 style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--white)', margin: '0' }}>
+                <h3 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#0f172a', margin: '0' }}>
                   Profil & Berkas Pendaftaran
                 </h3>
-                <p style={{ fontSize: '0.85rem', color: 'var(--white)', margin: '0.35rem 0 0' }}>
+                <p style={{ fontSize: '0.85rem', color: '#475569', margin: '0.35rem 0 0' }}>
                   Lengkapi data profil identitas, data akademik, dan 10 berkas persyaratan calon duta kampus.
                 </p>
               </div>
@@ -1989,7 +2084,7 @@ export default function UserDashboard({ user, onLogout }) {
               <div
                 className="registration-status-bar"
                 style={{
-                  background: isFinalist ? 'rgba(34, 197, 94, 0.12)' : isRegistrationClosed ? 'rgba(245, 158, 11, 0.12)' : dossierStatus.bg,
+                  background: isFinalist ? '#f0fdf4' : isRegistrationClosed ? '#fffbeb' : dossierStatus.bg,
                   border: `1.5px solid ${isFinalist ? '#86efac' : isRegistrationClosed ? '#fde68a' : dossierStatus.border}`,
                   padding: '1.25rem 1.5rem',
                   borderRadius: '12px',
@@ -2002,10 +2097,10 @@ export default function UserDashboard({ user, onLogout }) {
                 }}
               >
                 <div>
-                  <div style={{ fontWeight: 700, color: isFinalist ? '#166534' : isRegistrationClosed ? '#92400e' : dossierStatus.color, fontSize: '0.95rem' }}>
+                  <div style={{ fontWeight: 700, color: isFinalist ? '#15803d' : isRegistrationClosed ? '#92400e' : dossierStatus.color, fontSize: '0.95rem' }}>
                     Status Formulir: {isFinalist ? 'Akses Terbuka — Finalis Duta Kampus 2026' : isRegistrationClosed ? 'Pendaftaran Resmi Ditutup' : `${dossierStatus.statusLabel} (${dossierStatus.percent}%)`}
                   </div>
-                  <div style={{ fontSize: '0.825rem', color: isFinalist ? '#15803d' : isRegistrationClosed ? '#78350f' : dossierStatus.color, marginTop: '2px' }}>
+                  <div style={{ fontSize: '0.825rem', color: isFinalist ? '#166534' : isRegistrationClosed ? '#78350f' : dossierStatus.color, marginTop: '2px' }}>
                     {isFinalist
                       ? `Selamat atas pencapaian Anda sebagai Finalis. Akses pengunggahan dan perbaikan berkas dibuka penuh agar Anda dapat melengkapi atau memperbarui berkas dan profil Anda.`
                       : isRegistrationClosed 
@@ -2018,12 +2113,12 @@ export default function UserDashboard({ user, onLogout }) {
 
                 <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
                   {isFinalist && (
-                    <span style={{ fontSize: '0.75rem', fontWeight: 700, background: 'rgba(0, 145, 255, 0.25)', color: '#38bdf8', border: '1px solid rgba(0, 145, 255, 0.45)', padding: '3px 8px', borderRadius: '4px' }}>
+                    <span style={{ fontSize: '0.75rem', fontWeight: 700, background: '#0091ff', color: '#ffffff', padding: '4px 10px', borderRadius: '6px' }}>
                       Finalis Resmi
                     </span>
                   )}
                   {isSubmitted && (
-                    <div style={{ fontSize: '0.825rem', fontWeight: 700, color: '#4ade80' }}>
+                    <div style={{ fontSize: '0.825rem', fontWeight: 700, color: '#15803d' }}>
                       Berkas Telah Diterima Panitia
                     </div>
                   )}
@@ -2033,21 +2128,21 @@ export default function UserDashboard({ user, onLogout }) {
               {/* UCAPAN TERIMA KASIH DARI PANITIA SELEKSI (HANYA JIKA BUKAN FINALIS) */}
               {isRegistrationClosed && !isFinalist && (
                 <div style={{
-                  background: '#050505',
-                  border: '1.5px solid var(--border)',
-                  borderLeft: '4px solid var(--gold)',
+                  background: '#ffffff',
+                  border: '1px solid #e2e8f0',
+                  borderLeft: '4px solid #f59e0b',
                   borderRadius: '12px',
                   padding: '1.25rem 1.5rem',
                   marginBottom: '1.5rem',
-                  boxShadow: '0 1px 3px rgba(0,0,0,0.03)'
+                  boxShadow: '0 1px 3px rgba(15, 23, 42, 0.04)'
                 }}>
-                  <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#92400e', textTransform: 'uppercase', marginBottom: '0.35rem' }}>
+                  <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#b45309', textTransform: 'uppercase', marginBottom: '0.35rem' }}>
                     Pendaftaran Ditutup
                   </div>
-                  <h4 style={{ margin: '0 0 0.35rem', color: 'var(--white)', fontSize: '1.05rem', fontWeight: 700 }}>
+                  <h4 style={{ margin: '0 0 0.35rem', color: '#0f172a', fontSize: '1.05rem', fontWeight: 700 }}>
                     Terima Kasih, {greetingName}
                   </h4>
-                  <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--muted)', lineHeight: 1.6 }}>
+                  <p style={{ margin: 0, fontSize: '0.88rem', color: '#475569', lineHeight: 1.6 }}>
                     Terima kasih {participantName ? `${participantName} ` : ''}telah melengkapi berkas pendaftaran bersama {applicantCount} calon duta lainnya. Karena pendaftaran sudah ditutup, seluruh berkas telah dikunci untuk proses seleksi. Anda tetap dapat melihat kembali berkas yang telah Anda unggah di bawah ini.
                   </p>
                 </div>
@@ -2057,9 +2152,9 @@ export default function UserDashboard({ user, onLogout }) {
               {formAlert.show && (
                 <div
                   style={{
-                    background: formAlert.type === 'danger' ? 'rgba(239, 68, 68, 0.15)' : formAlert.type === 'success' ? 'rgba(34, 197, 94, 0.15)' : 'rgba(0, 145, 255, 0.15)',
-                    border: `1.5px solid ${formAlert.type === 'danger' ? '#f87171' : formAlert.type === 'success' ? '#86efac' : '#93c5fd'}`,
-                    color: formAlert.type === 'danger' ? '#f87171' : formAlert.type === 'success' ? '#4ade80' : '#38bdf8',
+                    background: formAlert.type === 'danger' ? '#fef2f2' : formAlert.type === 'success' ? '#f0fdf4' : '#eff6ff',
+                    border: `1.5px solid ${formAlert.type === 'danger' ? '#fca5a5' : formAlert.type === 'success' ? '#86efac' : '#bfdbfe'}`,
+                    color: formAlert.type === 'danger' ? '#b91c1c' : formAlert.type === 'success' ? '#15803d' : '#0369a1',
                     padding: '1rem 1.25rem',
                     borderRadius: '10px',
                     marginBottom: '1.5rem',
@@ -2067,7 +2162,7 @@ export default function UserDashboard({ user, onLogout }) {
                     alignItems: 'center',
                     gap: '10px',
                     fontSize: '0.9rem',
-                    fontWeight: 500
+                    fontWeight: 600
                   }}
                 >
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
@@ -2093,11 +2188,11 @@ export default function UserDashboard({ user, onLogout }) {
                 onSubmit={handleSubmitApplication}
                 className="user-registration-form"
                 style={{
-                  background: '#050505',
-                  border: '1px solid var(--border)',
+                  background: '#ffffff',
+                  border: '1px solid #e2e8f0',
                   borderRadius: '16px',
                   padding: '2.5rem',
-                  boxShadow: 'var(--shadow-sm)',
+                  boxShadow: '0 2px 10px rgba(15, 23, 42, 0.04)',
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '2.25rem',
@@ -2107,18 +2202,18 @@ export default function UserDashboard({ user, onLogout }) {
               >
                 {/* SECTION 1: DATA PRIBADI & MAHASISWA */}
                 <div className="user-form-section" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-                  <div style={{ borderBottom: '1px solid var(--border)', paddingBottom: '0.75rem' }}>
-                    <h4 style={{ margin: '0 0 0.25rem', color: 'var(--white)', fontSize: '1.1rem', fontWeight: 700 }}>
+                  <div style={{ borderBottom: '1px solid #e2e8f0', paddingBottom: '0.75rem' }}>
+                    <h4 style={{ margin: '0 0 0.25rem', color: '#0f172a', fontSize: '1.1rem', fontWeight: 700 }}>
                       1. Identitas Pribadi & Kemahasiswaan
                     </h4>
-                    <p style={{ margin: 0, fontSize: '0.825rem', color: 'var(--white)' }}>
+                    <p style={{ margin: 0, fontSize: '0.825rem', color: '#64748b' }}>
                       Data pokok yang telah diverifikasi saat pengajuan akun.
                     </p>
                   </div>
 
                   <div className="form-responsive-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
                     <div>
-                      <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: 'var(--white)', marginBottom: '0.5rem' }}>
+                      <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: '#334155', marginBottom: '0.5rem' }}>
                         Nama Lengkap Sesuai KTM <span style={{ color: '#dc2626' }}>*</span>
                       </label>
                       <input
@@ -2128,12 +2223,12 @@ export default function UserDashboard({ user, onLogout }) {
                         onChange={handleInputChange}
                         required
                         placeholder="Nama lengkap"
-                        style={{ width: '100%', padding: '0.875rem 1rem', borderRadius: '12px', border: '1.5px solid var(--border)', background: '#000000', color: 'var(--white)', fontSize: '0.925rem', boxSizing: 'border-box' }}
+                        style={{ width: '100%', padding: '0.875rem 1rem', borderRadius: '12px', border: '1.5px solid #cbd5e1', background: '#ffffff', color: '#0f172a', fontSize: '0.925rem', boxSizing: 'border-box' }}
                       />
                     </div>
 
                     <div>
-                      <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: 'var(--white)', marginBottom: '0.5rem' }}>
+                      <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: '#334155', marginBottom: '0.5rem' }}>
                         Nomor Induk Mahasiswa (NIM) <span style={{ color: '#dc2626' }}>*</span>
                       </label>
                       <input
@@ -2143,12 +2238,12 @@ export default function UserDashboard({ user, onLogout }) {
                         onChange={handleInputChange}
                         required
                         placeholder="NIM"
-                        style={{ width: '100%', padding: '0.875rem 1rem', borderRadius: '12px', border: '1.5px solid var(--border)', background: '#000000', color: 'var(--white)', fontSize: '0.925rem', boxSizing: 'border-box' }}
+                        style={{ width: '100%', padding: '0.875rem 1rem', borderRadius: '12px', border: '1.5px solid #cbd5e1', background: '#ffffff', color: '#0f172a', fontSize: '0.925rem', boxSizing: 'border-box' }}
                       />
                     </div>
 
                     <div>
-                      <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: 'var(--white)', marginBottom: '0.5rem' }}>
+                      <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: '#334155', marginBottom: '0.5rem' }}>
                         Fakultas <span style={{ color: '#dc2626' }}>*</span>
                       </label>
                       <input
@@ -2158,12 +2253,12 @@ export default function UserDashboard({ user, onLogout }) {
                         onChange={handleInputChange}
                         required
                         placeholder="Fakultas"
-                        style={{ width: '100%', padding: '0.875rem 1rem', borderRadius: '12px', border: '1.5px solid var(--border)', background: '#000000', color: 'var(--white)', fontSize: '0.925rem', boxSizing: 'border-box' }}
+                        style={{ width: '100%', padding: '0.875rem 1rem', borderRadius: '12px', border: '1.5px solid #cbd5e1', background: '#ffffff', color: '#0f172a', fontSize: '0.925rem', boxSizing: 'border-box' }}
                       />
                     </div>
 
                     <div>
-                      <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: 'var(--white)', marginBottom: '0.5rem' }}>
+                      <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: '#334155', marginBottom: '0.5rem' }}>
                         Program Studi / Jurusan <span style={{ color: '#dc2626' }}>*</span>
                       </label>
                       <input
@@ -2173,7 +2268,7 @@ export default function UserDashboard({ user, onLogout }) {
                         onChange={handleInputChange}
                         required
                         placeholder="Program studi"
-                        style={{ width: '100%', padding: '0.875rem 1rem', borderRadius: '12px', border: '1.5px solid var(--border)', background: '#000000', color: 'var(--white)', fontSize: '0.925rem', boxSizing: 'border-box' }}
+                        style={{ width: '100%', padding: '0.875rem 1rem', borderRadius: '12px', border: '1.5px solid #cbd5e1', background: '#ffffff', color: '#0f172a', fontSize: '0.925rem', boxSizing: 'border-box' }}
                       />
                     </div>
                   </div>
@@ -2181,25 +2276,25 @@ export default function UserDashboard({ user, onLogout }) {
 
                 {/* SECTION 2: DATA AKADEMIK & KONTAK */}
                 <div className="user-form-section" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-                  <div style={{ borderBottom: '1px solid var(--border)', paddingBottom: '0.75rem' }}>
-                    <h4 style={{ margin: '0 0 0.25rem', color: 'var(--white)', fontSize: '1.1rem', fontWeight: 700 }}>
+                  <div style={{ borderBottom: '1px solid #e2e8f0', paddingBottom: '0.75rem' }}>
+                    <h4 style={{ margin: '0 0 0.25rem', color: '#0f172a', fontSize: '1.1rem', fontWeight: 700 }}>
                       2. Data Akademik & Kontak Aktif
                     </h4>
-                    <p style={{ margin: 0, fontSize: '0.825rem', color: 'var(--white)' }}>
+                    <p style={{ margin: 0, fontSize: '0.825rem', color: '#64748b' }}>
                       Informasi semester, nilai IPK kumulatif, serta kontak WhatsApp aktif.
                     </p>
                   </div>
 
                   <div className="form-responsive-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
                     <div>
-                      <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: 'var(--white)', marginBottom: '0.5rem' }}>
+                      <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: '#334155', marginBottom: '0.5rem' }}>
                         Semester Berjalan <span style={{ color: '#dc2626' }}>*</span>
                       </label>
                       <select
                         name="semester"
                         value={formData.semester}
                         onChange={handleInputChange}
-                        style={{ width: '100%', padding: '0.875rem 1rem', borderRadius: '12px', border: '1.5px solid var(--border)', background: '#000000', color: 'var(--white)', fontSize: '0.925rem', boxSizing: 'border-box', background: '#050505' }}
+                        style={{ width: '100%', padding: '0.875rem 1rem', borderRadius: '12px', border: '1.5px solid #cbd5e1', background: '#ffffff', color: '#0f172a', fontSize: '0.925rem', boxSizing: 'border-box' }}
                       >
                         <option value="1">Semester 1</option>
                         <option value="2">Semester 2</option>
@@ -2211,7 +2306,7 @@ export default function UserDashboard({ user, onLogout }) {
                     </div>
 
                     <div>
-                      <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: 'var(--white)', marginBottom: '0.5rem' }}>
+                      <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: '#334155', marginBottom: '0.5rem' }}>
                         Indeks Prestasi Kumulatif (IPK) <span style={{ color: '#dc2626' }}>*</span>
                       </label>
                       <input
@@ -2221,12 +2316,12 @@ export default function UserDashboard({ user, onLogout }) {
                         value={formData.ipk}
                         onChange={handleInputChange}
                         required
-                        style={{ width: '100%', padding: '0.875rem 1rem', borderRadius: '12px', border: '1.5px solid var(--border)', background: '#000000', color: 'var(--white)', fontSize: '0.925rem', boxSizing: 'border-box' }}
+                        style={{ width: '100%', padding: '0.875rem 1rem', borderRadius: '12px', border: '1.5px solid #cbd5e1', background: '#ffffff', color: '#0f172a', fontSize: '0.925rem', boxSizing: 'border-box' }}
                       />
                     </div>
 
                     <div>
-                      <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: 'var(--white)', marginBottom: '0.5rem' }}>
+                      <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: '#334155', marginBottom: '0.5rem' }}>
                         Nomor WhatsApp Aktif <span style={{ color: '#dc2626' }}>*</span>
                       </label>
                       <input
@@ -2236,12 +2331,12 @@ export default function UserDashboard({ user, onLogout }) {
                         value={formData.noHp}
                         onChange={handleInputChange}
                         required
-                        style={{ width: '100%', padding: '0.875rem 1rem', borderRadius: '12px', border: '1.5px solid var(--border)', background: '#000000', color: 'var(--white)', fontSize: '0.925rem', boxSizing: 'border-box' }}
+                        style={{ width: '100%', padding: '0.875rem 1rem', borderRadius: '12px', border: '1.5px solid #cbd5e1', background: '#ffffff', color: '#0f172a', fontSize: '0.925rem', boxSizing: 'border-box' }}
                       />
                     </div>
 
                     <div>
-                      <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: 'var(--white)', marginBottom: '0.5rem' }}>
+                      <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 700, color: '#334155', marginBottom: '0.5rem' }}>
                         Alamat Domisili <span style={{ color: '#dc2626' }}>*</span>
                       </label>
                       <input
@@ -2251,7 +2346,7 @@ export default function UserDashboard({ user, onLogout }) {
                         value={formData.alamat}
                         onChange={handleInputChange}
                         required
-                        style={{ width: '100%', padding: '0.875rem 1rem', borderRadius: '12px', border: '1.5px solid var(--border)', background: '#000000', color: 'var(--white)', fontSize: '0.925rem', boxSizing: 'border-box' }}
+                        style={{ width: '100%', padding: '0.875rem 1rem', borderRadius: '12px', border: '1.5px solid #cbd5e1', background: '#ffffff', color: '#0f172a', fontSize: '0.925rem', boxSizing: 'border-box' }}
                       />
                     </div>
                   </div>
@@ -2259,16 +2354,16 @@ export default function UserDashboard({ user, onLogout }) {
 
                 {/* DOKUMEN PERSYARATAN */}
                 <div className="user-form-section user-form-section-dossier" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-                  <div className="dossier-section-header" style={{ borderBottom: '1px solid var(--border)', paddingBottom: '0.75rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
+                  <div className="dossier-section-header" style={{ borderBottom: '1px solid #e2e8f0', paddingBottom: '0.75rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
                     <div>
-                      <h4 style={{ margin: '0 0 0.25rem', color: 'var(--white)', fontSize: '1.1rem', fontWeight: 700 }}>
+                      <h4 style={{ margin: '0 0 0.25rem', color: '#0f172a', fontSize: '1.1rem', fontWeight: 700 }}>
                         3. Berkas Dokumen Persyaratan
                       </h4>
-                      <p style={{ margin: 0, fontSize: '0.825rem', color: 'var(--white)' }}>
+                      <p style={{ margin: 0, fontSize: '0.825rem', color: '#64748b' }}>
                         Lampirkan dokumen resmi persyaratan seleksi Pemilihan Duta Kampus 2026.
                       </p>
                     </div>
-                    <span className="dossier-count-badge" style={{ fontSize: '0.8rem', fontWeight: 700, padding: '4px 12px', borderRadius: '6px', background: dossierStatus.isComplete ? 'rgba(34, 197, 94, 0.15)' : 'rgba(245, 158, 11, 0.15)', color: dossierStatus.isComplete ? '#4ade80' : '#fbbf24', border: dossierStatus.isComplete ? '1px solid rgba(34, 197, 94, 0.35)' : '1px solid rgba(245, 158, 11, 0.35)' }}>
+                    <span className="dossier-count-badge" style={{ fontSize: '0.8rem', fontWeight: 700, padding: '4px 12px', borderRadius: '6px', background: dossierStatus.isComplete ? '#dcfce7' : '#fef3c7', color: dossierStatus.isComplete ? '#15803d' : '#b45309', border: dossierStatus.isComplete ? '1px solid #86efac' : '1px solid #fcd34d' }}>
                       Terunggah: {dossierStatus.filledCount} / {DOSSIER_DOCUMENTS.length} Berkas
                     </span>
                   </div>
@@ -2286,8 +2381,8 @@ export default function UserDashboard({ user, onLogout }) {
                           key={doc.key}
                           className={`dossier-item-card ${isUploaded ? 'dossier-item-uploaded' : 'dossier-item-empty'}`}
                           style={{
-                            background: isUploaded ? 'rgba(34, 197, 94, 0.08)' : 'rgba(0, 18, 42, 0.6)',
-                            border: `1.5px solid ${isUploaded ? '#86efac' : isMandatory ? '#cbd5e1' : '#e2e8f0'}`,
+                            background: isUploaded ? '#f0fdf4' : '#f8fafc',
+                            border: `1.5px solid ${isUploaded ? '#86efac' : '#e2e8f0'}`,
                             borderRadius: '12px',
                             padding: '1.25rem',
                             display: 'flex',
@@ -2305,27 +2400,27 @@ export default function UserDashboard({ user, onLogout }) {
                                   fontWeight: 700,
                                   padding: '2px 8px',
                                   borderRadius: '4px',
-                                  background: isMandatory ? 'rgba(239, 68, 68, 0.15)' : 'rgba(0, 145, 255, 0.12)',
-                                  color: isMandatory ? '#f87171' : '#38bdf8',
-                                  border: isMandatory ? '1px solid rgba(239, 68, 68, 0.35)' : '1px solid rgba(0, 145, 255, 0.25)'
+                                  background: isMandatory ? '#fee2e2' : '#eff6ff',
+                                  color: isMandatory ? '#dc2626' : '#0284c7',
+                                  border: isMandatory ? '1px solid #fecaca' : '1px solid #bfdbfe'
                                 }}
                               >
                                 {isMandatory ? 'Wajib' : doc.conditionalNote || 'Tidak Wajib'}
                               </span>
-                              <span className="dossier-format-label" style={{ fontSize: '0.72rem', color: 'var(--white)' }}>
+                              <span className="dossier-format-label" style={{ fontSize: '0.72rem', color: '#64748b' }}>
                                 {doc.formatLabel}
                               </span>
                             </div>
 
-                            <div className="dossier-card-title" style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--white)', marginBottom: '0.25rem' }}>
+                            <div className="dossier-card-title" style={{ fontSize: '0.9rem', fontWeight: 700, color: '#0f172a', marginBottom: '0.25rem' }}>
                               {idx + 1}. {doc.label}
                             </div>
-                            <div className="dossier-card-sublabel" style={{ fontSize: '0.78rem', color: 'var(--white)', lineHeight: 1.4 }}>
+                            <div className="dossier-card-sublabel" style={{ fontSize: '0.78rem', color: '#475569', lineHeight: 1.4 }}>
                               {doc.sublabel}
                             </div>
                           </div>
 
-                          <div className="dossier-card-bottom" style={{ borderTop: '1px solid rgba(0,0,0,0.06)', paddingTop: '0.75rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
+                          <div className="dossier-card-bottom" style={{ borderTop: '1px solid #e2e8f0', paddingTop: '0.75rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem' }}>
                             {loadingDocKey === `deleting-${doc.key}` ? (
                               <div className="dossier-status-badge dossier-status-deleting" style={{
                                 display: 'inline-flex',
@@ -2333,9 +2428,9 @@ export default function UserDashboard({ user, onLogout }) {
                                 gap: '6px',
                                 padding: '4px 10px',
                                 borderRadius: '6px',
-                                background: 'rgba(239, 68, 68, 0.15)',
-                                border: '1px solid rgba(239, 68, 68, 0.35)',
-                                color: '#f87171',
+                                background: '#fee2e2',
+                                border: '1px solid #fecaca',
+                                color: '#dc2626',
                                 fontSize: '0.75rem',
                                 fontWeight: 700,
                                 animation: 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite'
@@ -2350,9 +2445,9 @@ export default function UserDashboard({ user, onLogout }) {
                                 gap: '6px',
                                 padding: '4px 10px',
                                 borderRadius: '6px',
-                                background: 'rgba(245, 158, 11, 0.15)',
-                                border: '1px solid rgba(245, 158, 11, 0.35)',
-                                color: '#fbbf24',
+                                background: '#fef3c7',
+                                border: '1px solid #fde68a',
+                                color: '#b45309',
                                 fontSize: '0.75rem',
                                 fontWeight: 700,
                                 animation: 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite'
@@ -2374,9 +2469,9 @@ export default function UserDashboard({ user, onLogout }) {
                                     applicantName: formData.namaLengkap
                                   })}
                                   style={{
-                                    background: 'rgba(22,163,74,0.15)',
+                                    background: '#dcfce7',
                                     border: '1px solid #86efac',
-                                    color: '#4ade80',
+                                    color: '#15803d',
                                     cursor: 'pointer',
                                     fontSize: '0.75rem',
                                     fontWeight: 700,
@@ -2397,8 +2492,8 @@ export default function UserDashboard({ user, onLogout }) {
                                     onClick={() => handleRemoveFile(doc.key)}
                                     disabled={loadingDocKey !== null}
                                     style={{
-                                      background: 'rgba(220, 38, 38, 0.08)',
-                                      border: '1px solid rgba(220, 38, 38, 0.25)',
+                                      background: '#fef2f2',
+                                      border: '1px solid #fecaca',
                                       color: '#dc2626',
                                       cursor: loadingDocKey !== null ? 'not-allowed' : 'pointer',
                                       fontSize: '0.75rem',
@@ -2418,7 +2513,7 @@ export default function UserDashboard({ user, onLogout }) {
                                 )}
                               </div>
                             ) : (
-                              <span className="dossier-status-empty" style={{ fontSize: '0.75rem', color: isMandatory ? '#b91c1c' : '#64748b', fontWeight: 500 }}>
+                              <span className="dossier-status-empty" style={{ fontSize: '0.75rem', color: isMandatory ? '#dc2626' : '#64748b', fontWeight: 600 }}>
                                 {isFormLocked ? 'Tidak Diunggah' : isMandatory ? 'Belum Diunggah' : 'Belum Dilampirkan'}
                               </span>
                             )}
@@ -2432,11 +2527,11 @@ export default function UserDashboard({ user, onLogout }) {
                                   gap: '5px',
                                   padding: '5px 10px',
                                   borderRadius: '6px',
-                                  border: '1px solid var(--border)',
-                                  background: isFormLocked ? '#0d1522' : 'linear-gradient(180deg, rgba(10, 26, 48, 0.7) 0%, rgba(2, 8, 18, 0.95) 100%)',
+                                  border: '1px solid #bfdbfe',
+                                  background: isFormLocked ? '#f1f5f9' : '#eff6ff',
                                   fontSize: '0.75rem',
-                                  fontWeight: 600,
-                                  color: isFormLocked ? '#94a3b8' : 'var(--navy)',
+                                  fontWeight: 700,
+                                  color: isFormLocked ? '#94a3b8' : '#0284c7',
                                   cursor: (loadingDocKey !== null || isFormLocked) ? 'not-allowed' : 'pointer',
                                   opacity: (loadingDocKey !== null || isFormLocked) ? 0.6 : 1,
                                   pointerEvents: isFormLocked ? 'none' : 'auto',
@@ -2469,10 +2564,10 @@ export default function UserDashboard({ user, onLogout }) {
                                 style={{
                                   padding: '5px 8px',
                                   borderRadius: '6px',
-                                  border: '1px solid var(--border)',
-                                  background: isFormLocked ? '#0d1522' : 'linear-gradient(180deg, rgba(10, 26, 48, 0.7) 0%, rgba(2, 8, 18, 0.95) 100%)',
+                                  border: '1px solid #cbd5e1',
+                                  background: isFormLocked ? '#f1f5f9' : '#ffffff',
                                   fontSize: '0.72rem',
-                                  color: isFormLocked ? '#94a3b8' : 'var(--navy)',
+                                  color: isFormLocked ? '#94a3b8' : '#334155',
                                   cursor: (loadingDocKey !== null || isFormLocked) ? 'not-allowed' : 'pointer',
                                   opacity: (loadingDocKey !== null || isFormLocked) ? 0.6 : 1,
                                   fontWeight: 600
@@ -2490,7 +2585,7 @@ export default function UserDashboard({ user, onLogout }) {
                 </div>
 
                 {/* FORM ACTIONS */}
-                <div className="user-form-actions" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', paddingTop: '1rem', borderTop: '1px solid var(--border)' }}>
+                <div className="user-form-actions" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', paddingTop: '1rem', borderTop: '1px solid #e2e8f0' }}>
                   <button
                     type="button"
                     onClick={handleSaveDraft}
@@ -2499,11 +2594,11 @@ export default function UserDashboard({ user, onLogout }) {
                     style={{
                       padding: '0.875rem 1.5rem',
                       borderRadius: '12px',
-                      border: '1.5px solid var(--border)', background: '#000000', color: 'var(--white)',
-                      background: (isSavingDraft || isFormLocked) ? '#0d1522' : '#050505',
+                      border: '1.5px solid #cbd5e1',
+                      background: (isSavingDraft || isFormLocked) ? '#f1f5f9' : '#ffffff',
                       fontSize: '0.925rem',
                       fontWeight: 600,
-                      color: (isSavingDraft || isFormLocked) ? '#94a3b8' : '#475569',
+                      color: (isSavingDraft || isFormLocked) ? '#94a3b8' : '#334155',
                       cursor: (isSavingDraft || isSubmitting || isFormLocked) ? 'not-allowed' : 'pointer',
                       flex: '1 1 auto',
                       display: 'inline-flex',
@@ -2550,10 +2645,10 @@ export default function UserDashboard({ user, onLogout }) {
           {activeTab === 'riwayat' && (
             <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: '1.75rem', boxSizing: 'border-box' }}>
               <div>
-                <h3 style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--white)', margin: '0 0 0.35rem' }}>
+                <h3 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#0f172a', margin: '0 0 0.35rem' }}>
                   Riwayat & Linimasa Seleksi Duta Kampus
                 </h3>
-                <p style={{ fontSize: '0.9rem', color: 'var(--white)', margin: 0 }}>
+                <p style={{ fontSize: '0.9rem', color: '#475569', margin: 0 }}>
                   Pantau perkembangan tahapan seleksi Anda secara transparan.
                 </p>
               </div>
@@ -2572,24 +2667,24 @@ export default function UserDashboard({ user, onLogout }) {
                     ? undefined 
                     : selectionStage === 'tidak_lolos' 
                     ? undefined 
-                    : isSubmitted ? 'rgba(245, 158, 11, 0.12)' : 'rgba(0, 18, 42, 0.75)',
+                    : isSubmitted ? '#fffbeb' : '#ffffff',
                   border: selectionStage === 'lolos' || selectionStage === 'tidak_lolos'
                     ? undefined
                     : `1.5px solid ${isSubmitted ? '#fde68a' : '#e2e8f0'}`,
                   borderRadius: '16px',
-                  boxShadow: 'var(--shadow-sm)'
+                  boxShadow: '0 2px 10px rgba(15, 23, 42, 0.04)'
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-                  <div style={{ fontWeight: 800, color: 'var(--white)', fontSize: '1.1rem' }}>
+                  <div style={{ fontWeight: 800, color: '#0f172a', fontSize: '1.1rem' }}>
                     Status Seleksi Administrasi Berkas
                   </div>
                   
                   <span
                     style={{
-                      background: isFinalist ? 'rgba(0, 145, 255, 0.25)' : isNotFinalist ? 'rgba(239, 68, 68, 0.2)' : selectionStage === 'lolos' ? 'rgba(34, 197, 94, 0.2)' : selectionStage === 'tidak_lolos' ? 'rgba(239, 68, 68, 0.2)' : isSubmitted ? 'rgba(245, 158, 11, 0.2)' : 'rgba(100, 116, 139, 0.2)',
-                      color: isFinalist ? '#38bdf8' : isNotFinalist ? '#fca5a5' : selectionStage === 'lolos' ? '#4ade80' : selectionStage === 'tidak_lolos' ? '#fca5a5' : isSubmitted ? '#fbbf24' : '#cbd5e1',
-                      border: isFinalist ? '1px solid rgba(0, 145, 255, 0.45)' : isNotFinalist ? '1px solid rgba(239, 68, 68, 0.4)' : selectionStage === 'lolos' ? '1px solid rgba(34, 197, 94, 0.4)' : selectionStage === 'tidak_lolos' ? '1px solid rgba(239, 68, 68, 0.4)' : isSubmitted ? '1px solid rgba(245, 158, 11, 0.4)' : '1px solid rgba(100, 116, 139, 0.4)',
+                      background: isFinalist ? '#0091ff' : isNotFinalist ? '#fee2e2' : selectionStage === 'lolos' ? '#dcfce7' : selectionStage === 'tidak_lolos' ? '#fee2e2' : isSubmitted ? '#fef3c7' : '#f1f5f9',
+                      color: isFinalist ? '#ffffff' : isNotFinalist ? '#dc2626' : selectionStage === 'lolos' ? '#15803d' : selectionStage === 'tidak_lolos' ? '#dc2626' : isSubmitted ? '#b45309' : '#475569',
+                      border: isFinalist ? '1px solid #0091ff' : isNotFinalist ? '1px solid #fca5a5' : selectionStage === 'lolos' ? '1px solid #86efac' : selectionStage === 'tidak_lolos' ? '1px solid #fca5a5' : isSubmitted ? '1px solid #fcd34d' : '1px solid #cbd5e1',
                       fontSize: '0.8rem',
                       fontWeight: 800,
                       padding: '4px 12px',
@@ -2608,8 +2703,8 @@ export default function UserDashboard({ user, onLogout }) {
                   </span>
                 </div>
 
-                <p style={{ fontSize: '0.925rem', color: 'var(--white)', lineHeight: 1.6, margin: '0 0 1rem' }}>
-                  {isFinalist && 'Selamat, Anda dinyatakan resmi terpilih sebagai Finalis Pemilihan Duta Kampus UIN Siber Syekh Nurjati Cirebon 2026. Persiapkan diri Anda untuk tahapan berikutnya.'}
+                <p style={{ fontSize: '0.925rem', color: '#334155', lineHeight: 1.6, margin: '0 0 1rem' }}>
+                  {isFinalist && 'Selamat, Anda dinyatakan resmi terpilih sebagai Finalis Pemilihan Duta Kampus UIN Siber Syekh Nurjati Cirebon 2026. Persiapkan diri Anda untuk Karantina (6 Desember 2026 di Guest House Syekh Nurjati Cirebon) dan Grand Final (7 Desember 2026 pukul 08.00 WIB di Gedung Aula Pascasarjana Lantai 3).'}
                   {isNotFinalist && 'Terima kasih atas partisipasi Anda dalam seleksi Duta Kampus 2026. Berdasarkan hasil penilaian dewan juri, Anda belum berhasil melangkah ke babak Grand Final.'}
                   {!isFinalist && !isNotFinalist && selectionStage === 'lolos' && 'Berkas persyaratan administrasi Anda telah diverifikasi dan dinyatakan diterima oleh panitia seleksi.'}
                   {selectionStage === 'tidak_lolos' && (selectionMessage || DEFAULT_MESSAGES.tidak_lolos)}
@@ -2620,7 +2715,7 @@ export default function UserDashboard({ user, onLogout }) {
                   )}
                 </p>
 
-                <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', fontSize: '0.825rem', color: 'var(--white)', borderTop: '1px solid rgba(0,0,0,0.06)', paddingTop: '0.75rem' }}>
+                <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', fontSize: '0.825rem', color: '#475569', borderTop: '1px solid #e2e8f0', paddingTop: '0.75rem' }}>
                   <div>Waktu Akun Dibuat: <strong>{user.createdAt ? formatDateTime(user.createdAt) : '—'}</strong></div>
                   <div>Status Dokumen: <strong style={{ color: dossierStatus.color }}>{dossierStatus.statusLabel}</strong></div>
                 </div>
@@ -2630,14 +2725,14 @@ export default function UserDashboard({ user, onLogout }) {
               <div
                 className="history-timeline-card"
                 style={{
-                  background: '#050505',
-                  border: '1px solid var(--border)',
+                  background: '#ffffff',
+                  border: '1px solid #e2e8f0',
                   borderRadius: '16px',
                   padding: '2rem',
-                  boxShadow: 'var(--shadow-sm)'
+                  boxShadow: '0 2px 10px rgba(15, 23, 42, 0.04)'
                 }}
               >
-                <h4 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--white)', margin: '0 0 1.5rem' }}>
+                <h4 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0f172a', margin: '0 0 1.5rem' }}>
                   Linimasa Rangkaian Seleksi Duta Kampus 2026
                 </h4>
 
@@ -2649,7 +2744,8 @@ export default function UserDashboard({ user, onLogout }) {
                     const t3 = new Date(2026, 9, 31, 23, 59, 59).getTime(); // 31 Okt 2026
                     const t4 = new Date(2026, 10, 3, 23, 59, 59).getTime(); // 3 Nov 2026
                     const t5 = new Date(2026, 10, 7, 23, 59, 59).getTime(); // 7 Nov 2026
-                    const t6 = new Date(2026, 10, 10, 23, 59, 59).getTime(); // 10 Nov 2026
+                    const t6 = new Date(2026, 11, 6, 23, 59, 59).getTime(); // 6 Des 2026
+                    const t7 = new Date(2026, 11, 7, 23, 59, 59).getTime(); // 7 Des 2026
 
                     const timelineItems = [
                       {
@@ -2699,12 +2795,21 @@ export default function UserDashboard({ user, onLogout }) {
                       },
                       {
                         no: '6',
-                        title: 'Pengukuhan & Penobatan Resmi Duta Kampus 2026',
-                        date: '10 November 2026',
-                        desc: 'Penetapan resmi representasi mahasiswa unggul UIN Siber Syekh Nurjati Cirebon.',
+                        title: 'Karantina Finalis Duta Kampus 2026',
+                        date: '6 Desember 2026',
+                        desc: 'Pembekalan intensif dan karantina finalis di Guest House Syekh Nurjati Cirebon.',
                         isDone: nowTime > t6,
                         isCurrent: nowTime > t5 && nowTime <= t6,
-                        badge: nowTime > t6 ? 'Selesai' : (isFinalist || selectionStage === 'lolos') ? 'Agenda Utama' : 'Pengukuhan'
+                        badge: nowTime > t6 ? 'Selesai' : isFinalist ? 'Wajib Hadir' : 'Agenda Karantina'
+                      },
+                      {
+                        no: '7',
+                        title: 'Grand Final & Penobatan Duta Kampus 2026',
+                        date: '7 Desember 2026 · Pukul 08.00 WIB',
+                        desc: 'Malam puncak Grand Final di Gedung Aula Pascasarjana Lantai 3 UIN Siber Syekh Nurjati Cirebon.',
+                        isDone: nowTime > t7,
+                        isCurrent: nowTime > t6 && nowTime <= t7,
+                        badge: nowTime > t7 ? 'Selesai' : isFinalist ? 'Undangan Resmi' : 'Grand Final'
                       }
                     ];
 
@@ -2715,7 +2820,7 @@ export default function UserDashboard({ user, onLogout }) {
                           display: 'flex',
                           gap: '1.25rem',
                           alignItems: 'flex-start',
-                          borderLeft: `2.5px solid ${step.isDone ? '#16a34a' : step.isCurrent ? '#0091ff' : 'rgba(0, 145, 255, 0.25)'}`,
+                          borderLeft: `2.5px solid ${step.isDone ? '#16a34a' : step.isCurrent ? '#0091ff' : '#cbd5e1'}`,
                           paddingLeft: '1.5rem',
                           position: 'relative'
                         }}
@@ -2728,14 +2833,14 @@ export default function UserDashboard({ user, onLogout }) {
                             width: '24px',
                             height: '24px',
                             borderRadius: '50%',
-                            background: step.isDone ? '#16a34a' : step.isCurrent ? '#0091ff' : 'rgba(0, 145, 255, 0.25)',
-                            color: step.isDone || step.isCurrent ? '#ffffff' : '#64748b',
+                            background: step.isDone ? '#16a34a' : step.isCurrent ? '#0091ff' : '#e2e8f0',
+                            color: step.isDone || step.isCurrent ? '#ffffff' : '#475569',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
                             fontSize: '0.75rem',
                             fontWeight: 800,
-                            boxShadow: '0 0 0 3px #fff'
+                            boxShadow: '0 0 0 3px #ffffff'
                           }}
                         >
                           {step.isDone ? (
@@ -2747,14 +2852,14 @@ export default function UserDashboard({ user, onLogout }) {
 
                         <div style={{ flex: 1 }}>
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
-                            <span style={{ fontWeight: 700, color: step.isCurrent ? '#38bdf8' : '#ffffff', fontSize: '0.975rem' }}>
+                            <span style={{ fontWeight: 700, color: step.isCurrent ? '#0284c7' : '#0f172a', fontSize: '0.975rem' }}>
                               {step.title}
                             </span>
-                            <span style={{ fontSize: '0.8rem', color: 'var(--white)', fontWeight: 500 }}>
+                            <span style={{ fontSize: '0.8rem', color: '#64748b', fontWeight: 600 }}>
                               {step.date}
                             </span>
                           </div>
-                          <p style={{ margin: '0.35rem 0', fontSize: '0.85rem', color: 'var(--white)', lineHeight: 1.5 }}>
+                          <p style={{ margin: '0.35rem 0', fontSize: '0.85rem', color: '#475569', lineHeight: 1.5 }}>
                             {step.desc}
                           </p>
                           <span
@@ -2764,9 +2869,9 @@ export default function UserDashboard({ user, onLogout }) {
                               fontWeight: 700,
                               padding: '2px 8px',
                               borderRadius: '4px',
-                              background: step.isDone ? 'rgba(34, 197, 94, 0.15)' : step.isCurrent ? 'rgba(245, 158, 11, 0.15)' : 'rgba(0, 145, 255, 0.12)',
-                              color: step.isDone ? '#4ade80' : step.isCurrent ? '#fbbf24' : '#38bdf8',
-                              border: step.isDone ? '1px solid rgba(34, 197, 94, 0.35)' : step.isCurrent ? '1px solid rgba(245, 158, 11, 0.35)' : '1px solid rgba(0, 145, 255, 0.25)'
+                              background: step.isDone ? '#dcfce7' : step.isCurrent ? '#eff6ff' : '#f1f5f9',
+                              color: step.isDone ? '#15803d' : step.isCurrent ? '#0284c7' : '#475569',
+                              border: step.isDone ? '1px solid #86efac' : step.isCurrent ? '1px solid #bfdbfe' : '1px solid #e2e8f0'
                             }}
                           >
                             {step.badge}
@@ -2785,22 +2890,23 @@ export default function UserDashboard({ user, onLogout }) {
               
               {/* Card 1: Pengaturan Email Login */}
               <div
+                className="security-settings-card"
                 style={{
-                  background: '#050505',
+                  background: '#ffffff',
                   borderRadius: '16px',
-                  border: '1px solid var(--border)',
+                  border: '1px solid #e2e8f0',
                   padding: '2rem',
-                  boxShadow: '0 4px 16px rgba(0,0,0,0.04)'
+                  boxShadow: '0 2px 10px rgba(15, 23, 42, 0.04)'
                 }}
               >
                 <div style={{ marginBottom: '1.25rem' }}>
-                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(0, 18, 42, 0.08)', color: 'var(--white)', fontSize: '0.72rem', fontWeight: 700, padding: '3px 8px', borderRadius: '4px', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '8px' }}>
+                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#eff6ff', color: '#0284c7', border: '1px solid #bfdbfe', fontSize: '0.72rem', fontWeight: 700, padding: '3px 8px', borderRadius: '4px', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '8px' }}>
                     Akses Masuk Akun
                   </div>
-                  <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--white)', margin: '0 0 6px 0' }}>
+                  <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#0f172a', margin: '0 0 6px 0' }}>
                     Alamat Email Login
                   </h3>
-                  <p style={{ fontSize: '0.85rem', color: 'var(--white)', margin: 0, lineHeight: 1.5 }}>
+                  <p style={{ fontSize: '0.85rem', color: '#475569', margin: 0, lineHeight: 1.5 }}>
                     Email ini digunakan sebagai identitas akun dan sarana masuk ke portal pendaftar Duta Kampus 2026.
                   </p>
                 </div>
@@ -2812,10 +2918,10 @@ export default function UserDashboard({ user, onLogout }) {
                       borderRadius: '12px',
                       marginBottom: '1.25rem',
                       fontSize: '0.85rem',
-                      fontWeight: 500,
-                      background: emailMessage.type === 'success' ? 'rgba(34, 197, 94, 0.15)' : 'rgba(239, 68, 68, 0.15)',
-                      color: emailMessage.type === 'success' ? '#4ade80' : '#f87171',
-                      border: emailMessage.type === 'success' ? '1px solid rgba(34, 197, 94, 0.35)' : '1px solid rgba(239, 68, 68, 0.35)'
+                      fontWeight: 600,
+                      background: emailMessage.type === 'success' ? '#f0fdf4' : '#fef2f2',
+                      color: emailMessage.type === 'success' ? '#15803d' : '#dc2626',
+                      border: emailMessage.type === 'success' ? '1px solid #86efac' : '1px solid #fca5a5'
                     }}
                   >
                     {emailMessage.text}
@@ -2824,7 +2930,7 @@ export default function UserDashboard({ user, onLogout }) {
 
                 <form onSubmit={handleChangeEmail} style={{ display: 'flex', flexDirection: 'column', gap: '1.2rem' }}>
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: 'var(--white)', marginBottom: '6px' }}>
+                    <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#334155', marginBottom: '6px' }}>
                       Alamat Email Saat Ini
                     </label>
                     <input
@@ -2835,9 +2941,9 @@ export default function UserDashboard({ user, onLogout }) {
                         width: '100%',
                         padding: '0.75rem 0.85rem',
                         borderRadius: '12px',
-                        border: '1px solid var(--border)',
-                        background: '#000000',
-                        color: 'var(--white)',
+                        border: '1px solid #cbd5e1',
+                        background: '#f8fafc',
+                        color: '#64748b',
                         fontSize: '0.9rem',
                         boxSizing: 'border-box',
                         cursor: 'not-allowed'
@@ -2846,7 +2952,7 @@ export default function UserDashboard({ user, onLogout }) {
                   </div>
 
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: 'var(--white)', marginBottom: '6px' }}>
+                    <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#334155', marginBottom: '6px' }}>
                       Alamat Email Baru <span style={{ color: '#dc2626' }}>*</span>
                     </label>
                     <input
@@ -2859,7 +2965,9 @@ export default function UserDashboard({ user, onLogout }) {
                         width: '100%',
                         padding: '0.75rem 0.85rem',
                         borderRadius: '12px',
-                        border: '1px solid var(--border)',
+                        border: '1px solid #cbd5e1',
+                        background: '#ffffff',
+                        color: '#0f172a',
                         fontSize: '0.9rem',
                         outline: 'none',
                         boxSizing: 'border-box'
@@ -2868,7 +2976,7 @@ export default function UserDashboard({ user, onLogout }) {
                   </div>
 
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: 'var(--white)', marginBottom: '6px' }}>
+                    <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#334155', marginBottom: '6px' }}>
                       Konfirmasi Kata Sandi Akun <span style={{ color: '#dc2626' }}>*</span>
                     </label>
                     <div style={{ position: 'relative' }}>
@@ -2882,7 +2990,9 @@ export default function UserDashboard({ user, onLogout }) {
                           width: '100%',
                           padding: '0.75rem 2.8rem 0.75rem 0.85rem',
                           borderRadius: '12px',
-                          border: '1px solid var(--border)',
+                          border: '1px solid #cbd5e1',
+                          background: '#ffffff',
+                          color: '#0f172a',
                           fontSize: '0.9rem',
                           outline: 'none',
                           boxSizing: 'border-box'
@@ -2899,7 +3009,7 @@ export default function UserDashboard({ user, onLogout }) {
                           background: 'none',
                           border: 'none',
                           cursor: 'pointer',
-                          color: 'var(--white)',
+                          color: '#64748b',
                           display: 'flex',
                           alignItems: 'center'
                         }}
@@ -2912,7 +3022,7 @@ export default function UserDashboard({ user, onLogout }) {
                         )}
                       </button>
                     </div>
-                    <span style={{ display: 'block', fontSize: '0.75rem', color: 'var(--white)', marginTop: '4px' }}>
+                    <span style={{ display: 'block', fontSize: '0.75rem', color: '#64748b', marginTop: '4px' }}>
                       Kata sandi Anda diperlukan untuk memverifikasi kepemilikan akun sebelum email diubah.
                     </span>
                   </div>
@@ -2938,22 +3048,23 @@ export default function UserDashboard({ user, onLogout }) {
 
               {/* Card 2: Pengaturan Kata Sandi */}
               <div
+                className="security-settings-card"
                 style={{
-                  background: '#050505',
+                  background: '#ffffff',
                   borderRadius: '16px',
-                  border: '1px solid var(--border)',
+                  border: '1px solid #e2e8f0',
                   padding: '2rem',
-                  boxShadow: '0 4px 16px rgba(0,0,0,0.04)'
+                  boxShadow: '0 2px 10px rgba(15, 23, 42, 0.04)'
                 }}
               >
                 <div style={{ marginBottom: '1.25rem' }}>
-                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(0, 145, 255, 0.15)', color: 'var(--blue-dark)', fontSize: '0.72rem', fontWeight: 700, padding: '3px 8px', borderRadius: '4px', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '8px' }}>
+                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#eff6ff', color: '#0284c7', border: '1px solid #bfdbfe', fontSize: '0.72rem', fontWeight: 700, padding: '3px 8px', borderRadius: '4px', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '8px' }}>
                     Keamanan Sandi
                   </div>
-                  <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: 'var(--white)', margin: '0 0 6px 0' }}>
+                  <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#0f172a', margin: '0 0 6px 0' }}>
                     Pengaturan Kata Sandi
                   </h3>
-                  <p style={{ fontSize: '0.85rem', color: 'var(--white)', margin: 0, lineHeight: 1.5 }}>
+                  <p style={{ fontSize: '0.85rem', color: '#475569', margin: 0, lineHeight: 1.5 }}>
                     Atur kata sandi akun Anda agar lebih mudah diingat dan tetap aman untuk masuk ke akun peserta.
                   </p>
                 </div>
@@ -2965,10 +3076,10 @@ export default function UserDashboard({ user, onLogout }) {
                       borderRadius: '12px',
                       marginBottom: '1.25rem',
                       fontSize: '0.85rem',
-                      fontWeight: 500,
-                      background: passMessage.type === 'success' ? 'rgba(34, 197, 94, 0.15)' : 'rgba(239, 68, 68, 0.15)',
-                      color: passMessage.type === 'success' ? '#4ade80' : '#f87171',
-                      border: passMessage.type === 'success' ? '1px solid rgba(34, 197, 94, 0.35)' : '1px solid rgba(239, 68, 68, 0.35)'
+                      fontWeight: 600,
+                      background: passMessage.type === 'success' ? '#f0fdf4' : '#fef2f2',
+                      color: passMessage.type === 'success' ? '#15803d' : '#dc2626',
+                      border: passMessage.type === 'success' ? '1px solid #86efac' : '1px solid #fca5a5'
                     }}
                   >
                     {passMessage.text}
@@ -2977,7 +3088,7 @@ export default function UserDashboard({ user, onLogout }) {
 
                 <form onSubmit={handleChangePassword} style={{ display: 'flex', flexDirection: 'column', gap: '1.2rem' }}>
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: 'var(--white)', marginBottom: '6px' }}>
+                    <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#334155', marginBottom: '6px' }}>
                       Kata Sandi Baru <span style={{ color: '#dc2626' }}>*</span>
                     </label>
                     <div style={{ position: 'relative' }}>
@@ -2991,7 +3102,9 @@ export default function UserDashboard({ user, onLogout }) {
                           width: '100%',
                           padding: '0.75rem 2.8rem 0.75rem 0.85rem',
                           borderRadius: '12px',
-                          border: '1px solid var(--border)',
+                          border: '1px solid #cbd5e1',
+                          background: '#ffffff',
+                          color: '#0f172a',
                           fontSize: '0.9rem',
                           outline: 'none',
                           boxSizing: 'border-box'
@@ -3008,7 +3121,7 @@ export default function UserDashboard({ user, onLogout }) {
                           background: 'none',
                           border: 'none',
                           cursor: 'pointer',
-                          color: 'var(--white)',
+                          color: '#64748b',
                           display: 'flex',
                           alignItems: 'center'
                         }}
@@ -3024,7 +3137,7 @@ export default function UserDashboard({ user, onLogout }) {
                   </div>
 
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: 'var(--white)', marginBottom: '6px' }}>
+                    <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#334155', marginBottom: '6px' }}>
                       Konfirmasi Kata Sandi Baru <span style={{ color: '#dc2626' }}>*</span>
                     </label>
                     <input
@@ -3037,7 +3150,9 @@ export default function UserDashboard({ user, onLogout }) {
                         width: '100%',
                         padding: '0.75rem 0.85rem',
                         borderRadius: '12px',
-                        border: '1px solid var(--border)',
+                        border: '1px solid #cbd5e1',
+                        background: '#ffffff',
+                        color: '#0f172a',
                         fontSize: '0.9rem',
                         outline: 'none',
                         boxSizing: 'border-box'
