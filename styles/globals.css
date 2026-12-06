@@ -1163,21 +1163,315 @@ span, label, small, strong, li {
   padding: 1.1rem 1.2rem;
 }
 
+/* Grand Final Live Highlight Banner (Main Public Page) */
+.grand-final-live-section {
+  padding: 2.25rem 0 0.75rem;
+  position: relative;
+  z-index: 4;
+}
+
+.grand-final-live-card {
+  background: linear-gradient(135deg, rgba(6, 20, 42, 0.96) 0%, rgba(10, 30, 62, 0.94) 55%, rgba(5, 36, 48, 0.94) 100%);
+  border: 1px solid rgba(0, 145, 255, 0.38);
+  border-top: 3px solid #0091ff;
+  border-radius: 20px;
+  padding: 1.75rem 2rem;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55), 0 0 36px rgba(0, 145, 255, 0.14);
+  color: #f8fafc;
+}
+
+.grand-final-live-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.grand-final-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: #6ee7b7;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  padding: 0.38rem 0.9rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+.grand-final-live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25);
+  animation: grandFinalPulse 1.8s infinite ease-in-out;
+}
+
+@keyframes grandFinalPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.32);
+  }
+  50% {
+    transform: scale(1.18);
+    box-shadow: 0 0 0 7px rgba(16, 185, 129, 0.08);
+  }
+}
+
+.grand-final-live-edition {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #7dd3fc;
+}
+
+.grand-final-live-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 1.5rem 2rem;
+  align-items: center;
+  margin-bottom: 1.35rem;
+}
+
+.grand-final-live-title {
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 0.55rem 0;
+  line-height: 1.25;
+}
+
+.grand-final-live-desc {
+  font-size: 0.93rem;
+  color: #cbd5e1;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.grand-final-live-meta {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+.grand-final-live-meta-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  background: rgba(15, 23, 42, 0.58);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+}
+
+.grand-final-live-meta-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(0, 145, 255, 0.16);
+  color: #38bdf8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.grand-final-live-meta-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #7dd3fc;
+  margin-bottom: 0.15rem;
+}
+
+.grand-final-live-meta-value {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.3;
+}
+
+.grand-final-live-meta-sub {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  margin-top: 0.15rem;
+}
+
+.grand-final-live-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* User Dashboard Focus & Encouragement Card (Light UI) */
+.user-focus-announcement-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+  border: 1px solid #bae6fd;
+  border-left: 4px solid #0284c7;
+  border-radius: 14px;
+  padding: 1.5rem 1.75rem;
+  box-shadow: 0 4px 16px rgba(2, 132, 199, 0.08);
+  color: #0f172a;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.user-focus-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid #e0f2fe;
+}
+
+.user-focus-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #bae6fd;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 6px;
+  letter-spacing: 0.45px;
+  text-transform: uppercase;
+}
+
+.user-focus-date {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0369a1;
+}
+
+.user-focus-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 0.5rem 0;
+  line-height: 1.35;
+}
+
+.user-focus-lead {
+  font-size: 0.9rem;
+  color: #334155;
+  line-height: 1.65;
+  margin: 0 0 1.1rem 0;
+}
+
+.user-focus-tips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.85rem;
+}
+
+.user-focus-tip-item {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+}
+
+.user-focus-tip-title {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #0369a1;
+  margin-bottom: 0.3rem;
+}
+
+.user-focus-tip-desc {
+  font-size: 0.8rem;
+  color: #475569;
+  line-height: 1.5;
+}
+
 /* ==========================================================================
    MOBILE HP NATIVE APP OPTIMIZATION (CLEAN, NO CRAMPED SHAPES / BREADTH)
    ========================================================================== */
 @media (max-width: 768px) {
+  .grand-final-live-section {
+    padding: 1.25rem 0 0.5rem;
+  }
+
+  .grand-final-live-card {
+    border-radius: 14px;
+    padding: 1.15rem 1rem;
+  }
+
+  .grand-final-live-body {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .grand-final-live-meta {
+    gap: 0;
+  }
+
+  .grand-final-live-meta-item {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 0;
+    padding: 0.7rem 0;
+  }
+
+  .grand-final-live-meta-item:last-child {
+    border-bottom: none;
+  }
+
+  .grand-final-live-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .grand-final-live-actions .btn {
+    width: 100%;
+    text-align: center;
+  }
+
   /* Ensure NO shapes-within-shapes on mobile HP */
   .user-dashboard-main .user-form-section,
   .user-dashboard-main .history-timeline-card,
   .user-dashboard-main .announcement-card,
   .user-dashboard-main .security-settings-card,
-  .user-dashboard-main .user-invitation-card {
+  .user-dashboard-main .user-invitation-card,
+  .user-dashboard-main .user-focus-announcement-card {
     border-radius: 12px !important;
     padding: 1rem !important;
     background: #ffffff !important;
     border: 1px solid #e2e8f0 !important;
     box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05) !important;
+  }
+
+  .user-dashboard-main .user-focus-tips-grid {
+    grid-template-columns: 1fr !important;
+    gap: 0 !important;
+  }
+
+  .user-dashboard-main .user-focus-tip-item {
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    border-radius: 0 !important;
+    padding: 0.65rem 0 !important;
+  }
+
+  .user-dashboard-main .user-focus-tip-item:last-child {
+    border-bottom: none !important;
   }
 
   .user-dashboard-main .user-invitation-grid {

@@ -1363,6 +1363,56 @@ export default function UserDashboard({ user, onLogout }) {
                 </div>
               )}
 
+              {/* PENGUMUMAN SEMANGAT & FOKUS GRAND FINAL DUTA KAMPUS 2026 */}
+              {!isNotFinalist && (
+                <div className="user-focus-announcement-card">
+                  <div className="user-focus-header">
+                    <span className="user-focus-badge">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                      </svg>
+                      PESAN SEMANGAT &amp; FOKUS · GRAND FINAL 2026
+                    </span>
+                    <span className="user-focus-date">
+                      7 Desember 2026 · Gedung Pascasarjana Lt. 3
+                    </span>
+                  </div>
+
+                  <h3 className="user-focus-title">
+                    {isFinalist
+                      ? `Tetap Tenang, Fokus & Berikan Penampilan Terbaikmu, ${participantName || greetingName}!`
+                      : `Semangat Menyambut Puncak Grand Final Duta Kampus 2026, ${participantName || greetingName}!`}
+                  </h3>
+
+                  <p className="user-focus-lead">
+                    {isFinalist
+                      ? 'Perjalanan panjang dan dedikasi yang telah Anda bangun kini sampai di panggung utama Grand Final Pemilihan Duta Kampus UIN Siber Syekh Nurjati Cirebon 2026. Jaga ketenangan hati, luruskan niat, dan tampilkan versi terbaik dirimu dengan penuh percaya diri.'
+                      : 'Rangkaian Grand Final Pemilihan Duta Kampus UIN Siber Syekh Nurjati Cirebon 2026 berlangsung pada 7 Desember 2026 di Gedung Pascasarjana Lantai 3. Mari terus jaga semangat, fokus berkarya, dan berkontribusi positif untuk almamater tercinta.'}
+                  </p>
+
+                  <div className="user-focus-tips-grid">
+                    <div className="user-focus-tip-item">
+                      <div className="user-focus-tip-title">1. Atur Napas &amp; Tetap Fokus</div>
+                      <div className="user-focus-tip-desc">
+                        Jangan biarkan rasa gugup mengambil alih. Tarik napas perlahan, dengarkan pertanyaan juri dengan cermat, dan jawab dengan terstruktur serta tulus.
+                      </div>
+                    </div>
+                    <div className="user-focus-tip-item">
+                      <div className="user-focus-tip-title">2. Jaga Kondisi Fisik &amp; Istirahat</div>
+                      <div className="user-focus-tip-desc">
+                        Pastikan asupan air cukup, istirahat berkualitas, serta perlengkapan dan busana telah disiapkan rapi sebelum menuju Gedung Pascasarjana Lantai 3.
+                      </div>
+                    </div>
+                    <div className="user-focus-tip-item">
+                      <div className="user-focus-tip-title">3. Percaya Proses &amp; Doa Terbaik</div>
+                      <div className="user-focus-tip-desc">
+                        Anda terpilih karena potensi dan karakter unik Anda. Nikmati setiap momen panggung dengan senyuman terbaik dan iringi langkah dengan doa.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
               {/* KARTU KHUSUS FINALIS: FOTO PROFIL UNTUK TAMPILAN PUBLIK */}
               {isFinalist && (
                 <div style={{
