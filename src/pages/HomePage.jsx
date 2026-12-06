@@ -96,7 +96,7 @@ export default function HomePage() {
         <div className="container">
           <div className="grand-final-live-card">
             <div className="grand-final-live-header">
-              <div className="grand-final-live-badge">
+              <div className="grand-final-live-status">
                 <span className="grand-final-live-dot" aria-hidden="true" />
                 <span>SEDANG BERLANGSUNG · LIVE</span>
               </div>
@@ -148,10 +148,7 @@ export default function HomePage() {
 
             <div className="grand-final-live-actions">
               <Link to="/profil-duta" className="btn btn-gold">
-                Lihat Profil Finalis
-              </Link>
-              <Link to="/profil" className="btn btn-outline-gold">
-                Buka Portal Peserta
+                Profil Finalis
               </Link>
             </div>
           </div>
