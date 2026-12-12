@@ -66,6 +66,7 @@ export default function Image({
   fill,
   onError,
   fallbackSrc,
+  loading = 'lazy',
   ...rest
 }) {
   const [imgSrc, setImgSrc] = React.useState(() => formatImageUrl(src));
@@ -125,7 +126,8 @@ export default function Image({
       style={combinedStyle}
       className={className}
       onError={handleImgError}
-      loading="lazy"
+      loading={loading}
+      decoding="async"
       referrerPolicy="no-referrer"
       draggable="false"
       onContextMenu={(e) => e.preventDefault()}

@@ -193,6 +193,7 @@ export default function FinalistShowcaseSlider() {
                       src={media?.thumbnailUrl || f.img}
                       alt={f.name}
                       fill
+                      loading="eager"
                       style={{ objectFit: 'cover' }}
                       fallbackSrc="/assets/logo-circle.png"
                     />
