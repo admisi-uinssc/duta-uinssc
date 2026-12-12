@@ -3,14 +3,15 @@ const OFFICIAL_SHOWCASE_IMG = 'https://ppid.uinssc.ac.id/storage/duta-kampus/01K
 export const AMBASSADOR_CATEGORIES = [
   { id: 'all', label: 'Semua Kategori' },
   { id: 'duta_kampus', label: 'Duta Kampus' },
-  { id: 'utama', label: 'Duta Kampus Utama' },
-  { id: 'wakil_1', label: 'Wakil Duta Kampus' },
-  { id: 'digital_innovation', label: 'Duta Inovasi Digital' },
+  { id: 'utama', label: 'Duta Utama' },
+  { id: 'wakil_1', label: 'Duta Wakil 1' },
   { id: 'kip', label: 'Duta Keterbukaan Informasi Publik' },
-  { id: 'sdgs_eco', label: 'Duta SDGs Eco-Innovation' },
-  { id: 'sdgs_inklusivitas', label: 'Duta SDGs Inklusivitas' },
-  { id: 'sdgs_empowerment', label: 'Duta SDGs Social Empowerment' },
-  { id: 'intercultural_partnership', label: 'Duta Intercultural and Partnership' }
+  { id: 'digital_innovation', label: 'Duta Inovasi Digital' },
+  { id: 'sdgs_empowerment', label: 'Duta Social Empowerment' },
+  { id: 'sdgs_inklusivitas', label: 'Duta Inklusivitas' },
+  { id: 'sdgs_eco', label: 'Duta Eco-Innovation' },
+  { id: 'intercultural', label: 'Duta Intercultural' },
+  { id: 'partnership', label: 'Duta Partnership' }
 ];
 
 export const AMBASSADOR_YEARS = ['2026', '2025'];
@@ -33,12 +34,17 @@ export function getGalleryCategoryLabel(catId) {
 export function getAmbassadorCategoryLabel(catId) {
   if (!catId) return 'Duta Kampus';
   const clean = String(catId).trim().toLowerCase();
-  if (clean === 'winner' || clean === 'utama' || clean === 'duta winner (duta utama)') return 'Duta Kampus Utama';
-  if (clean === 'wakil_1' || clean === 'duta wakil 1' || clean === 'wakil 1') return 'Wakil Duta Kampus';
+  if (clean === 'winner' || clean === 'utama' || clean === 'duta winner (duta utama)' || clean === 'duta utama' || clean === 'duta kampus utama') return 'Duta Utama';
+  if (clean === 'wakil_1' || clean === 'duta wakil 1' || clean === 'wakil 1' || clean === 'wakil duta kampus') return 'Duta Wakil 1';
+  if (clean === 'kip' || clean.includes('keterbukaan informasi')) return 'Duta Keterbukaan Informasi Publik';
+  if (clean === 'digital_innovation' || clean.includes('inovasi digital')) return 'Duta Inovasi Digital';
   if (clean === 'sdgs' || clean === "sdg's") return 'Duta SDGs';
-  if (clean.includes('eco')) return 'Duta SDGs Eco-Innovation';
-  if (clean.includes('inklusiv')) return 'Duta SDGs Inklusivitas';
-  if (clean.includes('empowerment') || clean.includes('sosial')) return 'Duta SDGs Social Empowerment';
+  if (clean.includes('eco')) return 'Duta Eco-Innovation';
+  if (clean.includes('inklusiv')) return 'Duta Inklusivitas';
+  if (clean.includes('empowerment') || clean.includes('sosial') || clean.includes('social')) return 'Duta Social Empowerment';
+  if (clean === 'intercultural_partnership') return 'Duta Intercultural & Partnership';
+  if (clean === 'intercultural' || clean.includes('intercultural')) return 'Duta Intercultural';
+  if (clean === 'partnership' || clean.includes('partnership')) return 'Duta Partnership';
   const match = AMBASSADOR_CATEGORIES.find(c => c.id === catId || c.label.toLowerCase() === clean);
   return match && match.id !== 'all' ? match.label : (catId === 'all' ? 'Semua Kategori' : catId);
 }
@@ -174,6 +180,186 @@ const DEFAULT_CMS = {
     }
   ],
   ambassadors: [
+    {
+      id: 202601,
+      name: "Fariz Ahmad Faisal",
+      faculty: "FEBI",
+      major: "Ekonomi Syariah",
+      img: "",
+      year: "2026",
+      category: "utama"
+    },
+    {
+      id: 202602,
+      name: "Septiani Lu'luatul Fajriah",
+      faculty: "FITK",
+      major: "Tadris Bahasa Inggris",
+      img: "",
+      year: "2026",
+      category: "utama"
+    },
+    {
+      id: 202603,
+      name: "M. Zidan Al-Bukhari",
+      faculty: "FITK",
+      major: "Tadris Bahasa Inggris",
+      img: "",
+      year: "2026",
+      category: "wakil_1"
+    },
+    {
+      id: 202604,
+      name: "Windi Dhea Safitri",
+      faculty: "FASYA",
+      major: "Ilmu Falak",
+      img: "",
+      year: "2026",
+      category: "wakil_1"
+    },
+    {
+      id: 202605,
+      name: "Muhammad Hilman",
+      faculty: "FDKI",
+      major: "Pengembangan Masyarakat Islam",
+      img: "",
+      year: "2026",
+      category: "kip"
+    },
+    {
+      id: 202606,
+      name: "Fahira Setyaning Dyah Pangestika",
+      faculty: "FITK",
+      major: "Pendidikan Guru Madrasah Ibtidaiyah",
+      img: "",
+      year: "2026",
+      category: "kip"
+    },
+    {
+      id: 202607,
+      name: "Abdullah Nurohim",
+      faculty: "FITK",
+      major: "Pendidikan Bahasa Arab",
+      img: "",
+      year: "2026",
+      category: "kip"
+    },
+    {
+      id: 202608,
+      name: "Durrotunnafisah",
+      faculty: "FITK",
+      major: "Tadris Matematika",
+      img: "",
+      year: "2026",
+      category: "kip"
+    },
+    {
+      id: 202609,
+      name: "Arif Khoirurramadhan",
+      faculty: "FITK",
+      major: "Tadris Matematika",
+      img: "",
+      year: "2026",
+      category: "digital_innovation"
+    },
+    {
+      id: 202610,
+      name: "Salsa Pratiwi",
+      faculty: "FITK",
+      major: "Tadris Matematika",
+      img: "",
+      year: "2026",
+      category: "digital_innovation"
+    },
+    {
+      id: 202611,
+      name: "Moch. Syah Nurpazria",
+      faculty: "FITK",
+      major: "Pendidikan Agama Islam",
+      img: "",
+      year: "2026",
+      category: "sdgs_empowerment"
+    },
+    {
+      id: 202612,
+      name: "Dzi Samara Sayyida Wa’As",
+      faculty: "FDKI",
+      major: "Pengembangan Masyarakat Islam",
+      img: "",
+      year: "2026",
+      category: "sdgs_empowerment"
+    },
+    {
+      id: 202613,
+      name: "Septian Lukman Putra Risyanto",
+      faculty: "FITK",
+      major: "Tadris Matematika",
+      img: "",
+      year: "2026",
+      category: "sdgs_inklusivitas"
+    },
+    {
+      id: 202614,
+      name: "Nayla Azka",
+      faculty: "FASYA",
+      major: "Hukum Keluarga Islam",
+      img: "",
+      year: "2026",
+      category: "sdgs_inklusivitas"
+    },
+    {
+      id: 202615,
+      name: "Muhamad Fajar",
+      faculty: "FDKI",
+      major: "Komunikasi dan Penyiaran Islam",
+      img: "",
+      year: "2026",
+      category: "sdgs_eco"
+    },
+    {
+      id: 202616,
+      name: "Sakia Musdalifah",
+      faculty: "FEBI",
+      major: "Ekonomi Syariah",
+      img: "",
+      year: "2026",
+      category: "sdgs_eco"
+    },
+    {
+      id: 202617,
+      name: "Tony Samula Guiaman",
+      faculty: "FASYA",
+      major: "Hukum Ekonomi Syariah",
+      img: "",
+      year: "2026",
+      category: "intercultural"
+    },
+    {
+      id: 202618,
+      name: "Azizatul Fikriyah Al Qory",
+      faculty: "FITK",
+      major: "Tadris Bahasa Inggris",
+      img: "",
+      year: "2026",
+      category: "intercultural"
+    },
+    {
+      id: 202619,
+      name: "Achmad Hilman Zamzami",
+      faculty: "FEBI",
+      major: "Pariwisata Syariah",
+      img: "",
+      year: "2026",
+      category: "partnership"
+    },
+    {
+      id: 202620,
+      name: "Dahlia Putri Amalia",
+      faculty: "FDKI",
+      major: "Komunikasi dan Penyiaran Islam",
+      img: "",
+      year: "2026",
+      category: "partnership"
+    },
     {
       id: 1,
       name: "M. Rizki Fadhlilah",
@@ -385,9 +571,17 @@ let isRealtimeSyncSetup = false;
 function mergeWithDefaults(cms) {
   if (!cms || typeof cms !== 'object') return DEFAULT_CMS;
   const merged = { ...DEFAULT_CMS, ...cms };
+  const findDefaultAmbassador = (amb) => {
+    if (!amb) return null;
+    const cleanName = String(amb.name || '').trim().toLowerCase();
+    return DEFAULT_CMS.ambassadors.find(
+      (def) => def.id === amb.id || (cleanName && String(def.name || '').trim().toLowerCase() === cleanName)
+    ) || null;
+  };
+
   if (Array.isArray(cms.ambassadors)) {
-    merged.ambassadors = cms.ambassadors.map((amb, idx) => {
-      const defAmb = DEFAULT_CMS.ambassadors[idx];
+    const normalizedStored = cms.ambassadors.map((amb) => {
+      const defAmb = findDefaultAmbassador(amb);
       const resolvedYear = String(amb.year || (defAmb?.year) || '2025');
       let resolvedCategory = amb.category || (defAmb?.category) || 'duta_kampus';
       if (resolvedCategory === 'winner') resolvedCategory = 'utama';
@@ -396,6 +590,14 @@ function mergeWithDefaults(cms) {
       }
       return { ...amb, year: resolvedYear, category: resolvedCategory };
     });
+
+    const hasOfficial2026 = normalizedStored.some((a) => String(a?.year) === '2026');
+    if (!hasOfficial2026 && !cms.grandFinal2026Seeded) {
+      const official2026 = DEFAULT_CMS.ambassadors.filter((a) => a.year === '2026');
+      merged.ambassadors = [...official2026, ...normalizedStored];
+    } else {
+      merged.ambassadors = normalizedStored;
+    }
   } else {
     merged.ambassadors = DEFAULT_CMS.ambassadors.map(a => ({
       ...a,
@@ -522,16 +724,17 @@ export const CMS = {
    */
   save: async (data) => {
     if (!data || typeof data !== 'object') return false;
-    inMemoryCms = data;
+    const payload = { ...data, grandFinal2026Seeded: true };
+    inMemoryCms = payload;
     if (typeof window !== 'undefined') {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-        window.dispatchEvent(new CustomEvent('cms-updated', { detail: data }));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        window.dispatchEvent(new CustomEvent('cms-updated', { detail: payload }));
         window.dispatchEvent(new Event('storage'));
       } catch (e) {}
     }
     try {
-      const ok = await syncCmsToCloud(data);
+      const ok = await syncCmsToCloud(payload);
       return ok;
     } catch (e) {
       console.warn('CMS cloud save error:', e);

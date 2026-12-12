@@ -19,8 +19,9 @@ export default function TimelineSection() {
     { num: '02', date: '17 s.d. 25 Oktober 2026', title: 'Batch 2: Perpanjangan', desc: 'Masa perpanjangan pendaftaran dan perbaikan berkas peserta.' },
     { num: '03', date: '31 Oktober 2026', title: 'Technical Meeting', desc: 'Pengarahan teknis mekanisme seleksi dan tata tertib pemilihan.' },
     { num: '04', date: '3 November 2026', title: 'Seleksi Tahap 1 (Wawancara)', desc: 'Penilaian wawasan kebangsaan, keislaman, kelembagaan UIN SSC, dan motivasi.' },
-    { num: '05', date: '7 November 2026', title: 'Seleksi Tahap 2 (Unjuk Bakat)', desc: 'Penampilan minat bakat seni, budaya, public speaking, atau inovasi.' },
-    { num: '06', date: '10 November 2026', title: 'Pengukuhan Duta Kampus', desc: 'Penetapan resmi dan pengukuhan Duta Kampus UIN SSC 2026.' },
+    { num: '05', date: '7 November 2026', title: 'Seleksi Tahap 2 (Unjuk Bakat)', desc: 'Penampilan minat bakat seni, budaya, public speaking, atau inovasi. (Selesai)' },
+    { num: '06', date: '6 Desember 2026', title: 'Karantina Finalis Duta Kampus', desc: 'Pembekalan intensif dan karantina finalis di Guest House Syekh Nurjati Cirebon. (Selesai)' },
+    { num: '07', date: '7 Desember 2026', title: 'Grand Final & Penobatan Duta Kampus 2026', desc: 'Malam puncak pemilihan dan penobatan Duta Kampus UIN SSC 2026 di Gedung Pascasarjana Lantai 3. (Selesai)' },
   ];
 
   const announcements = (cmsData?.announcements || []).filter(

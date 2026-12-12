@@ -1247,7 +1247,7 @@ export default function UserDashboard({ user, onLogout }) {
                     Selamat, {participantName}! Anda Dinyatakan Terpilih Sebagai Finalis
                   </h3>
                   <p style={{ fontSize: '0.9rem', color: '#475569', lineHeight: 1.6, margin: '0 0 1rem 0' }}>
-                    Berdasarkan hasil penilaian rangkaian tahapan seleksi Pemilihan Duta Kampus UIN Siber Syekh Nurjati Cirebon 2026, Anda dinyatakan resmi lolos menuju babak Grand Final. Mohon perhatikan undangan jadwal Karantina dan Grand Final di bawah ini.
+                    Berdasarkan hasil rangkaian tahapan seleksi hingga Grand Final Pemilihan Duta Kampus UIN Siber Syekh Nurjati Cirebon 2026, Anda telah tercatat sebagai bagian resmi dari Finalis Duta Kampus 2026. Daftar lengkap Duta Kampus UIN SSC 2026 terpilih kini telah dipublikasikan.
                   </p>
                   <div className="user-action-stack-mobile" style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center' }}>
                     <a
@@ -1289,7 +1289,7 @@ export default function UserDashboard({ user, onLogout }) {
                       textTransform: 'uppercase'
                     }}>
                       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                      UNDANGAN RESMI FINALIS
+                      RINGKASAN AGENDA FINALIS · SELESAI
                     </span>
                     <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#0284c7' }}>
                       Pemilihan Duta Kampus 2026
@@ -1297,16 +1297,16 @@ export default function UserDashboard({ user, onLogout }) {
                   </div>
 
                   <h3 style={{ fontSize: '1.22rem', fontWeight: 800, color: '#0f172a', margin: '0 0 0.5rem 0', lineHeight: 1.35 }}>
-                    Undangan Karantina &amp; Grand Final Duta Kampus UIN SSC 2026
+                    Karantina &amp; Grand Final Duta Kampus UIN SSC 2026 Telah Selesai
                   </h3>
                   <p style={{ fontSize: '0.9rem', color: '#334155', lineHeight: 1.65, margin: '0 0 1.25rem 0' }}>
-                    Kepada Yth. Finalis Grand Final <strong>{participantName || greetingName}</strong>, dengan ini kami mengundang dan mengingatkan kembali agar Saudara/i hadir mengikuti rangkaian kegiatan wajib finalis berikut:
+                    Terima kasih kepada <strong>{participantName || greetingName}</strong> atas keikutsertaan dan dedikasi penuh selama rangkaian puncak Duta Kampus UIN Siber Syekh Nurjati Cirebon 2026:
                   </p>
 
                   <div className="user-invitation-grid">
                     <div className="user-invitation-schedule-item">
-                      <div style={{ fontSize: '0.7rem', fontWeight: 800, color: '#b45309', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.35rem' }}>
-                        Agenda 1 · Wajib Hadir
+                      <div style={{ fontSize: '0.7rem', fontWeight: 800, color: '#059669', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.35rem' }}>
+                        Agenda 1 · Terlaksana
                       </div>
                       <h4 style={{ fontSize: '1rem', fontWeight: 800, color: '#0f172a', margin: '0 0 0.45rem 0' }}>
                         Karantina Finalis Duta Kampus
@@ -1316,38 +1316,35 @@ export default function UserDashboard({ user, onLogout }) {
                         <div><strong>Lokasi:</strong> Guest House Syekh Nurjati Cirebon</div>
                       </div>
                       <div style={{ fontSize: '0.78rem', color: '#64748b', marginTop: '0.45rem', lineHeight: 1.45 }}>
-                        Mohon menyiapkan perlengkapan pribadi karantina serta hadir tepat waktu sesuai arahan panitia.
+                        Pembekalan materi kelembagaan, publik speaking, serta etika Duta Kampus telah selesai dilaksanakan.
                       </div>
                     </div>
 
                     <div className="user-invitation-schedule-item">
-                      <div style={{ fontSize: '0.7rem', fontWeight: 800, color: '#0284c7', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.35rem' }}>
-                        Agenda 2 · Malam Puncak Penobatan
+                      <div style={{ fontSize: '0.7rem', fontWeight: 800, color: '#059669', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.35rem' }}>
+                        Agenda 2 · Selesai &amp; Ditetapkan
                       </div>
                       <h4 style={{ fontSize: '1rem', fontWeight: 800, color: '#0f172a', margin: '0 0 0.45rem 0' }}>
-                        Grand Final Duta Kampus 2026
+                        Grand Final &amp; Penobatan Duta 2026
                       </h4>
                       <div style={{ fontSize: '0.86rem', color: '#1e293b', lineHeight: 1.55 }}>
                         <div><strong>Tanggal:</strong> Senin, 7 Desember 2026</div>
-                        <div><strong>Pukul:</strong> 08.00 WIB s.d. selesai</div>
                         <div><strong>Lokasi:</strong> Gedung Aula Pascasarjana Lantai 3</div>
                       </div>
                       <div style={{ fontSize: '0.78rem', color: '#64748b', marginTop: '0.45rem', lineHeight: 1.45 }}>
-                        Diharapkan hadir sebelum pukul 08.00 WIB untuk persiapan registrasi finalis dan acara puncak.
+                        Malam puncak Grand Final dan pengumuman resmi Duta Utama hingga Duta Kategori Tahun 2026 telah selesai dilaksanakan.
                       </div>
                     </div>
                   </div>
 
                   <div className="user-action-stack-mobile" style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center' }}>
-                    <a
-                      href={`${cmsData?.contacts?.whatsappUrl || 'https://wa.me/6285122927628'}?text=${encodeURIComponent(`Assalamu'alaikum Panitia Duta Kampus UIN SSC 2026. Saya ${participantName || 'Finalis'} mengonfirmasi kehadiran pada Karantina (6 Desember 2026 di Guest House Syekh Nurjati Cirebon) dan Grand Final (7 Desember 2026 pukul 08.00 WIB di Gedung Aula Pascasarjana Lantai 3).`)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <Link
+                      to="/profil-duta"
                       className="btn btn-sm btn-gold"
                       style={{ textDecoration: 'none', padding: '0.55rem 1.2rem', fontSize: '0.84rem', fontWeight: 700, borderRadius: '8px' }}
                     >
-                      Konfirmasi Kehadiran via WhatsApp
-                    </a>
+                      Lihat Pengumuman Duta 2026
+                    </Link>
                     <button
                       type="button"
                       onClick={() => {
@@ -1363,7 +1360,7 @@ export default function UserDashboard({ user, onLogout }) {
                 </div>
               )}
 
-              {/* PENGUMUMAN SEMANGAT & FOKUS GRAND FINAL DUTA KAMPUS 2026 */}
+              {/* PENGUMUMAN SEMANGAT & FOKUS PASCA GRAND FINAL DUTA KAMPUS 2026 */}
               {!isNotFinalist && (
                 <div className="user-focus-announcement-card">
                   <div className="user-focus-header">
@@ -1371,7 +1368,7 @@ export default function UserDashboard({ user, onLogout }) {
                       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
                         <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
                       </svg>
-                      PESAN SEMANGAT &amp; FOKUS · GRAND FINAL 2026
+                      APRESIASI &amp; FOKUS PENGABDIAN · PASCA GRAND FINAL 2026
                     </span>
                     <span className="user-focus-date">
                       7 Desember 2026 · Gedung Pascasarjana Lt. 3
@@ -1380,33 +1377,33 @@ export default function UserDashboard({ user, onLogout }) {
 
                   <h3 className="user-focus-title">
                     {isFinalist
-                      ? `Tetap Tenang, Fokus & Berikan Penampilan Terbaikmu, ${participantName || greetingName}!`
-                      : `Semangat Menyambut Puncak Grand Final Duta Kampus 2026, ${participantName || greetingName}!`}
+                      ? `Terima Kasih Atas Dedikasi Terbaikmu di Grand Final, ${participantName || greetingName}!`
+                      : `Apresiasi & Semangat Berkarya Pasca Grand Final 2026, ${participantName || greetingName}!`}
                   </h3>
 
                   <p className="user-focus-lead">
                     {isFinalist
-                      ? 'Perjalanan panjang dan dedikasi yang telah Anda bangun kini sampai di panggung utama Grand Final Pemilihan Duta Kampus UIN Siber Syekh Nurjati Cirebon 2026. Jaga ketenangan hati, luruskan niat, dan tampilkan versi terbaik dirimu dengan penuh percaya diri.'
-                      : 'Rangkaian Grand Final Pemilihan Duta Kampus UIN Siber Syekh Nurjati Cirebon 2026 berlangsung pada 7 Desember 2026 di Gedung Pascasarjana Lantai 3. Mari terus jaga semangat, fokus berkarya, dan berkontribusi positif untuk almamater tercinta.'}
+                      ? 'Grand Final Pemilihan Duta Kampus UIN Siber Syekh Nurjati Cirebon 2026 telah resmi selesai dengan sukses. Jaga terus fokus berkarya, kerendahan hati, dan sinergi bersama Paguyuban Duta Kampus dalam membawa nama baik almamater.'
+                      : 'Grand Final Pemilihan Duta Kampus UIN Siber Syekh Nurjati Cirebon 2026 telah sukses diselenggarakan. Mari terus jaga semangat, fokus berprestasi, dan berkontribusi positif bersama sivitas akademika UIN Siber Syekh Nurjati Cirebon.'}
                   </p>
 
                   <div className="user-focus-tips-grid">
                     <div className="user-focus-tip-item">
-                      <div className="user-focus-tip-title">1. Atur Napas &amp; Tetap Fokus</div>
+                      <div className="user-focus-tip-title">1. Fokus Berkontribusi &amp; Amanah</div>
                       <div className="user-focus-tip-desc">
-                        Jangan biarkan rasa gugup mengambil alih. Tarik napas perlahan, dengarkan pertanyaan juri dengan cermat, dan jawab dengan terstruktur serta tulus.
+                        Grand Final adalah awal pengabdian. Terus kembangkan peran aktif dalam sosialisasi kampus, literasi digital, dan kegiatan kemahasiswaan.
                       </div>
                     </div>
                     <div className="user-focus-tip-item">
-                      <div className="user-focus-tip-title">2. Jaga Kondisi Fisik &amp; Istirahat</div>
+                      <div className="user-focus-tip-title">2. Jaga Sinergi &amp; Kekeluargaan</div>
                       <div className="user-focus-tip-desc">
-                        Pastikan asupan air cukup, istirahat berkualitas, serta perlengkapan dan busana telah disiapkan rapi sebelum menuju Gedung Pascasarjana Lantai 3.
+                        Pertahankan kebersamaan angkatan, saling mendukung antar finalis dan Duta Kampus 2026 dalam setiap program kerja resmi.
                       </div>
                     </div>
                     <div className="user-focus-tip-item">
-                      <div className="user-focus-tip-title">3. Percaya Proses &amp; Doa Terbaik</div>
+                      <div className="user-focus-tip-title">3. Terus Bertumbuh &amp; Menginspirasi</div>
                       <div className="user-focus-tip-desc">
-                        Anda terpilih karena potensi dan karakter unik Anda. Nikmati setiap momen panggung dengan senyuman terbaik dan iringi langkah dengan doa.
+                        Jadikan pengalaman proses karantina hingga panggung Grand Final sebagai bekal melangkah ke prestasi akademik maupun non-akademik berikutnya.
                       </div>
                     </div>
                   </div>
@@ -2754,7 +2751,7 @@ export default function UserDashboard({ user, onLogout }) {
                 </div>
 
                 <p style={{ fontSize: '0.925rem', color: '#334155', lineHeight: 1.6, margin: '0 0 1rem' }}>
-                  {isFinalist && 'Selamat, Anda dinyatakan resmi terpilih sebagai Finalis Pemilihan Duta Kampus UIN Siber Syekh Nurjati Cirebon 2026. Persiapkan diri Anda untuk Karantina (6 Desember 2026 di Guest House Syekh Nurjati Cirebon) dan Grand Final (7 Desember 2026 pukul 08.00 WIB di Gedung Aula Pascasarjana Lantai 3).'}
+                  {isFinalist && 'Selamat, Anda merupakan bagian resmi dari Finalis Pemilihan Duta Kampus UIN Siber Syekh Nurjati Cirebon 2026. Rangkaian Karantina (6 Desember 2026 di Guest House Syekh Nurjati Cirebon) dan Grand Final (7 Desember 2026 di Gedung Aula Pascasarjana Lantai 3) telah selesai dilaksanakan.'}
                   {isNotFinalist && 'Terima kasih atas partisipasi Anda dalam seleksi Duta Kampus 2026. Berdasarkan hasil penilaian dewan juri, Anda belum berhasil melangkah ke babak Grand Final.'}
                   {!isFinalist && !isNotFinalist && selectionStage === 'lolos' && 'Berkas persyaratan administrasi Anda telah diverifikasi dan dinyatakan diterima oleh panitia seleksi.'}
                   {selectionStage === 'tidak_lolos' && (selectionMessage || DEFAULT_MESSAGES.tidak_lolos)}

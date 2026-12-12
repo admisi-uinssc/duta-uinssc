@@ -113,7 +113,11 @@ export default function ProfilDutaPage() {
         if (dutaCategory === 'winner') dutaCategory = 'utama';
 
         const matchYear = selectedYear === 'all' || dutaYear === selectedYear;
-        const matchCategory = selectedCategory === 'all' || dutaCategory === selectedCategory.toLowerCase();
+        const selCat = selectedCategory.toLowerCase();
+        const matchCategory =
+          selCat === 'all' ||
+          dutaCategory === selCat ||
+          (dutaCategory === 'intercultural_partnership' && (selCat === 'intercultural' || selCat === 'partnership'));
 
         return matchYear && matchCategory;
       })
@@ -130,13 +134,15 @@ export default function ProfilDutaPage() {
           'utama': 1,
           'winner': 1,
           'wakil_1': 2,
-          'digital_innovation': 3,
-          'kip': 4,
-          'sdgs_eco': 5,
+          'kip': 3,
+          'digital_innovation': 4,
+          'sdgs_empowerment': 5,
           'sdgs_inklusivitas': 6,
-          'sdgs_empowerment': 7,
-          'intercultural_partnership': 8,
-          'duta_kampus': 9
+          'sdgs_eco': 7,
+          'intercultural': 8,
+          'partnership': 9,
+          'intercultural_partnership': 10,
+          'duta_kampus': 11
         };
 
         const catA = categoryPriority[a.category] || 99;
