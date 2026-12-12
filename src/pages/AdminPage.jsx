@@ -5,7 +5,8 @@ import Image, { formatImageUrl } from '../components/Image';
 import Link from '../components/Link';
 import { DB, seedDemoData, formatDate, formatDateTime } from '../lib/db';
 import { Settings } from '../lib/settings';
-import { CMS, AMBASSADOR_CATEGORIES, AMBASSADOR_YEARS, getAmbassadorCategoryLabel, findMatchingDuta2026, enrichAmbassadorsWithProfiles } from '../lib/cms';
+import { CMS, AMBASSADOR_CATEGORIES, AMBASSADOR_YEARS, AMBASSADOR_COUNTRIES, getAmbassadorCategoryLabel, findMatchingDuta2026, enrichAmbassadorsWithProfiles } from '../lib/cms';
+import CountryBadge from '../components/CountryBadge';
 import { Auth } from '../lib/auth';
 import { FAKULTAS_DATA } from '../lib/fakultasData';
 import { evaluateDossierCompleteness, DEFAULT_MESSAGES } from '../lib/dossier';
@@ -746,7 +747,8 @@ export default function AdminPage() {
           major: 'Tadris Bahasa Inggris',
           img: '',
           year: '2026',
-          category: 'duta_kampus'
+          category: 'duta_kampus',
+          nationality: 'Indonesia'
         },
         ...(cmsData.ambassadors || [])
       ]
@@ -2724,6 +2726,30 @@ export default function AdminPage() {
                         </select>
                       </div>
 
+                      <div className="form-group" style={{ marginBottom: '0.75rem' }}>
+                        <label>Kewarganegaraan / Negara Asal</label>
+                        <select
+                          value={item.nationality || 'Indonesia'}
+                          onChange={e => updateAmbassador(idx, 'nationality', e.target.value)}
+                          style={{
+                            width: '100%',
+                            padding: '0.6rem 0.75rem',
+                            borderRadius: '12px',
+                            border: '1px solid #cbd5e1',
+                            background: '#ffffff',
+                            fontWeight: 600,
+                            color: '#0f172a'
+                          }}
+                        >
+                          {AMBASSADOR_COUNTRIES.map(c => (
+                            <option key={c} value={c}>{c}</option>
+                          ))}
+                          {item.nationality && !AMBASSADOR_COUNTRIES.includes(item.nationality) && (
+                            <option value={item.nationality}>{item.nationality}</option>
+                          )}
+                        </select>
+                      </div>
+
                       <div className="form-group">
                         <label>Tautan Foto atau Video Profil Duta</label>
                         <input type="text" value={item.img || effectivePhoto} onChange={e => updateAmbassador(idx, 'img', e.target.value)} placeholder="https://..." />
@@ -2739,7 +2765,10 @@ export default function AdminPage() {
                             <Image src={media?.thumbnailUrl || effectivePhoto} alt="" style={{ width: '60px', height: '60px', objectFit: 'cover', borderRadius: '50%', border: '2px solid #0091ff' }} />
                           </div>
                           <div style={{ fontSize: '0.8rem', color: '#334155', flex: 1 }}>
-                            <strong style={{ color: '#0f172a' }}>{item.name || 'Nama'}</strong>
+                            <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '6px' }}>
+                              <strong style={{ color: '#0f172a' }}>{item.name || 'Nama'}</strong>
+                              <CountryBadge country={item.nationality || 'Indonesia'} variant="inline" />
+                            </div>
                             <div style={{ color: '#0284c7', fontWeight: 700, fontSize: '0.75rem' }}>
                               {getAmbassadorCategoryLabel(item.category || 'winner')} · Angkatan {item.year || '2026'}
                             </div>

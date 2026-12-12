@@ -219,8 +219,18 @@ export async function syncUserToCloud(user) {
  */
 export async function fetchUserFromCloudByIdentifier(identifier) {
   if (!db || !identifier) return null;
-  const clean = identifier.trim().toLowerCase();
-  
+  const rawTrimmed = String(identifier).trim();
+  const clean = rawTrimmed.toLowerCase();
+
+  // Normalize common mobile spelling/typo variants in identifier (e.g. ariefkhairurramadhan <-> ariefkahirurramdhan)
+  const normalizeLoginId = (val = '') =>
+    String(val || '')
+      .trim()
+      .toLowerCase()
+      .replace(/\barif(?=k)/g, 'arief')
+      .replace(/(?:kahirur|khairur|khoirur|koirur|kairur)[a-z]*ram[a-z]*n/g, 'khairurramadhan')
+      .replace(/\barif\b/g, 'arief');
+
   // 1. Direct get by email document ID (1 read)
   try {
     const directDoc = await getDoc(doc(db, 'duta_users', clean));
@@ -245,6 +255,51 @@ export async function fetchUserFromCloudByIdentifier(identifier) {
     if (!snapEmail.empty) {
       return snapEmail.docs[0].data();
     }
+  } catch (err) {}
+
+  // 4. Targeted query by NIM (if user entered NIM on mobile login)
+  try {
+    const qNim = query(collection(db, 'duta_users'), where('nim', '==', rawTrimmed), limit(1));
+    const snapNim = await getDocs(qNim);
+    if (!snapNim.empty) {
+      return snapNim.docs[0].data();
+    }
+  } catch (err) {}
+
+  // 5. Fallback scan for case mismatch, email prefix username (before @), or email typo alias
+  try {
+    const allSnap = await getDocs(collection(db, 'duta_users'));
+    const normClean = normalizeLoginId(clean);
+    const cleanLocal = clean.includes('@') ? clean.split('@')[0] : clean;
+    const normLocal = normalizeLoginId(cleanLocal);
+
+    let bestMatch = null;
+    allSnap.forEach((docSnap) => {
+      const u = docSnap.data();
+      if (!u) return;
+      const uEmail = String(u.email || '').trim().toLowerCase();
+      const uUsername = String(u.username || '').trim().toLowerCase();
+      const uNim = String(u.nim || '').trim().toLowerCase();
+      const uEmailLocal = uEmail.includes('@') ? uEmail.split('@')[0] : uEmail;
+      const uNormEmail = normalizeLoginId(uEmail);
+      const uNormLocal = normalizeLoginId(uEmailLocal);
+
+      const isMatch =
+        (uEmail && uEmail === clean) ||
+        (uUsername && uUsername === clean) ||
+        (uNim && uNim === clean) ||
+        (uEmailLocal && uEmailLocal === clean) ||
+        (uNormEmail && uNormEmail === normClean) ||
+        (uNormLocal && normLocal && uNormLocal === normLocal && (!clean.includes('@') || (uEmail.split('@')[1] === clean.split('@')[1])));
+
+      if (isMatch) {
+        // Prefer canonical document whose doc ID matches email
+        if (!bestMatch || docSnap.id.toLowerCase() === uEmail) {
+          bestMatch = u;
+        }
+      }
+    });
+    if (bestMatch) return bestMatch;
   } catch (err) {}
 
   return null;

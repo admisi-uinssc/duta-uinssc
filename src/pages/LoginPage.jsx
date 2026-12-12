@@ -334,7 +334,13 @@ export default function LoginPage() {
               </label>
               <input
                 id="loginEmailInput"
+                name="username"
                 type="text"
+                inputMode="email"
+                autoComplete="username"
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
                 placeholder="Masukkan alamat email atau username"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -359,7 +365,12 @@ export default function LoginPage() {
               <div style={{ position: 'relative' }}>
                 <input
                   id="loginPasswordInput"
+                  name="password"
                   type={showPassword ? 'text' : 'password'}
+                  autoComplete="current-password"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
                   placeholder="Masukkan kata sandi"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}

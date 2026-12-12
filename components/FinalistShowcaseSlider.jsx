@@ -12,6 +12,7 @@ import { parseMediaUrl } from '../lib/media';
 import { DB } from '../lib/db';
 import { Auth } from '../lib/auth';
 import MediaModal from './MediaModal';
+import CountryBadge from './CountryBadge';
 
 export default function FinalistShowcaseSlider() {
   const [cmsData, setCmsData] = useState(CMS.get());
@@ -187,7 +188,8 @@ export default function FinalistShowcaseSlider() {
                 className="finalist-slide-card"
               >
                 {/* Frame Foto Duta */}
-                <div className="finalist-slide-img-wrap">
+                <div className="finalist-slide-img-wrap" style={{ position: 'relative' }}>
+                  <CountryBadge country={f.nationality || 'Indonesia'} variant="overlay" />
                   {f.img && !f.img.includes('unsplash.com') ? (
                     <Image
                       src={media?.thumbnailUrl || f.img}

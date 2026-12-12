@@ -232,8 +232,10 @@ export const Auth = {
           };
         }
 
-        // Account exists on server: check password
-        if (cloudUser.password !== password) {
+        // Account exists on server: check password (tolerate accidental trailing/leading mobile whitespace)
+        const storedPass = String(cloudUser.password || '');
+        const enteredPass = String(password || '');
+        if (storedPass !== enteredPass && storedPass.trim() !== enteredPass.trim()) {
           return { 
             success: false, 
             notFound: false, 
@@ -273,6 +275,21 @@ export const Auth = {
         return { success: true, user: cloudUser };
       } catch (err) {
         console.warn('Server auth lookup error:', err);
+        const offlineUsers = Auth.getUsers();
+        const offlineMatch = offlineUsers.find(u =>
+          (u.email || '').trim().toLowerCase() === cleanInput ||
+          (u.username || '').trim().toLowerCase() === cleanInput ||
+          (u.nim || '').trim().toLowerCase() === cleanInput
+        );
+        if (offlineMatch) {
+          const sp = String(offlineMatch.password || '');
+          const ep = String(password || '');
+          if (sp === ep || sp.trim() === ep.trim()) {
+            localStorage.setItem('dutauinssc_auth_token', offlineMatch.email);
+            localStorage.setItem('dutauinssc_session_created', Date.now().toString());
+            return { success: true, user: offlineMatch };
+          }
+        }
         return {
           success: false,
           notFound: false,

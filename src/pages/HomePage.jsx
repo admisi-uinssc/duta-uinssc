@@ -40,6 +40,7 @@ import { DB } from '../lib/db';
 import { Auth } from '../lib/auth';
 import { parseMediaUrl } from '../lib/media';
 import MediaModal from '../components/MediaModal';
+import CountryBadge from '../components/CountryBadge';
 
 export default function HomePage() {
   const [cmsData, setCmsData] = useState(CMS.get());
@@ -213,6 +214,7 @@ export default function HomePage() {
                     }}
                   >
                     <div className="ambassador-img-wrapper" style={{ position: 'relative' }}>
+                      <CountryBadge country={duta.nationality || 'Indonesia'} variant="overlay" />
                       {duta.img && !duta.img.includes('unsplash.com') ? (
                         media?.isVideo && media.directVideoUrl ? (
                           <video
