@@ -1,6 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Image from './Image';
-import { CMS } from '../lib/cms';
+import {
+  CMS,
+  getAmbassadorCategoryLabel,
+  sortAmbassadorsList,
+  enrichAmbassadorsWithProfiles
+} from '../lib/cms';
 import { parseMediaUrl } from '../lib/media';
 import { DB } from '../lib/db';
 import { Auth } from '../lib/auth';
@@ -9,7 +14,7 @@ import MediaModal from './MediaModal';
 
 export default function FinalistShowcaseSlider() {
   const [cmsData, setCmsData] = useState(CMS.get());
-  const [finalists, setFinalists] = useState([]);
+  const [showcaseDutas, setShowcaseDutas] = useState([]);
   const [selectedMedia, setSelectedMedia] = useState(null);
   const scrollRef = useRef(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
@@ -17,65 +22,46 @@ export default function FinalistShowcaseSlider() {
   const [isHovered, setIsHovered] = useState(false);
 
   useEffect(() => {
-    const unsub = CMS.subscribe((data) => {
-      if (data) setCmsData(data);
-    });
-
-    const loadFinalists = () => {
+    const computeShowcase = (sourceCms) => {
       try {
-        const customList = (CMS.get().finalists || []);
+        const cms = sourceCms || CMS.get();
+        const rawAmbassadors = Array.isArray(cms?.ambassadors) ? cms.ambassadors : [];
         const dbApps = DB.getAll();
         const users = Auth.getUsers();
-        const map = new Map();
+        const enriched = enrichAmbassadorsWithProfiles(rawAmbassadors, [...dbApps, ...users]);
 
-        // 1. Masukkan dari custom CMS jika ada
-        customList.forEach((c, idx) => {
-          if (!c) return;
-          const k = String(c.id || c.email || idx);
-          map.set(k, {
-            id: k,
-            name: c.name || 'Finalis Duta Kampus',
-            faculty: c.faculty || '',
-            major: c.major || '',
-            year: c.year || '2026',
-            img: c.img || ''
-          });
-        });
-
-        // 2. Gabungkan dari pelamar yang berstatus finalis
-        [...dbApps, ...users].forEach((item) => {
-          if (!item) return;
-          const isFin = item.isFinalist || item.finalistStatus === 'finalis';
-          if (!isFin) return;
-          const key = (item.email || item.id || '').toLowerCase();
-          if (!key) return;
-
-          const existing = map.get(key) || {};
-          const photoUrl = item.fotoProfil?.url || item.fotoProfil || item.docFotoLengkap?.url || item.docFotoLengkap || existing.img || '';
-
-          map.set(key, {
-            ...existing,
-            ...item,
-            id: item.id || existing.id || key,
-            name: item.namaLengkap || item.fullName || item.name || existing.name || 'Finalis Duta Kampus',
-            faculty: item.fakultas || existing.faculty || '',
-            major: item.jurusan || existing.major || 'Finalis Duta Kampus',
-            year: item.year || '2026',
-            img: photoUrl
-          });
-        });
-
-        setFinalists(Array.from(map.values()).slice(0, 20));
+        // Prioritaskan seluruh jajaran Duta Kampus 2026 hasil penetapan akhir
+        const duta2026 = sortAmbassadorsList(
+          enriched.filter((a) => String(a?.year || '') === '2026')
+        );
+        const displayList = duta2026.length > 0 ? duta2026 : sortAmbassadorsList(enriched).slice(0, 20);
+        setShowcaseDutas(displayList);
       } catch (err) {}
     };
 
-    loadFinalists();
-    fetchApplicantsFromCloud().then(loadFinalists).catch(() => {});
+    computeShowcase(CMS.get());
 
-    window.addEventListener('storage', loadFinalists);
+    const unsub = CMS.subscribe((data) => {
+      if (data) {
+        setCmsData(data);
+        computeShowcase(data);
+      }
+    });
+
+    CMS.getAsync().then((data) => {
+      if (data) {
+        setCmsData(data);
+        computeShowcase(data);
+      }
+    }).catch(() => {});
+
+    fetchApplicantsFromCloud().then(() => computeShowcase(CMS.get())).catch(() => {});
+
+    const onStorage = () => computeShowcase(CMS.get());
+    window.addEventListener('storage', onStorage);
     return () => {
       unsub();
-      window.removeEventListener('storage', loadFinalists);
+      window.removeEventListener('storage', onStorage);
     };
   }, []);
 
@@ -93,7 +79,7 @@ export default function FinalistShowcaseSlider() {
 
   // Robust Auto-slide: Berjalan mulus di Desktop & Tablet setiap 3 detik
   useEffect(() => {
-    if (finalists.length <= 1) return;
+    if (showcaseDutas.length <= 1) return;
 
     const interval = setInterval(() => {
       if (isHovered || !scrollRef.current) return;
@@ -109,15 +95,16 @@ export default function FinalistShowcaseSlider() {
     }, 3000);
 
     return () => clearInterval(interval);
-  }, [finalists.length, isHovered]);
+  }, [showcaseDutas.length, isHovered]);
 
-  // Cek apakah fitur showcase finalis diaktifkan oleh admin (via CMS.finalistShowcase.enabled)
+  // Cek apakah fitur showcase diaktifkan oleh admin (via CMS.finalistShowcase.enabled)
   const isEnabled = cmsData.finalistShowcase?.enabled !== false;
-  if (!isEnabled || finalists.length === 0) {
+  if (!isEnabled || showcaseDutas.length === 0) {
     return null;
   }
 
-  const sectionTitle = cmsData.finalistShowcase?.title || 'Finalis Duta Kampus 2026';
+  const rawTitle = cmsData.finalistShowcase?.title || '';
+  const sectionTitle = (!rawTitle || /finalis/i.test(rawTitle)) ? 'Duta Kampus UIN SSC 2026' : rawTitle;
   const sectionSubtitle = cmsData.finalistShowcase?.subtitle || 'Representasi mahasiswa berprestasi dan berdaya saing global UIN Siber Syekh Nurjati Cirebon.';
 
   return (
@@ -171,8 +158,9 @@ export default function FinalistShowcaseSlider() {
           onScroll={checkScroll}
           className="finalist-slider-track"
         >
-          {finalists.map((f, idx) => {
+          {showcaseDutas.map((f, idx) => {
             const media = f.img ? parseMediaUrl(f.img, f.mediaType) : null;
+            const categoryLabel = getAmbassadorCategoryLabel(f.category);
             return (
               <div
                 key={f.id || idx}
@@ -180,15 +168,15 @@ export default function FinalistShowcaseSlider() {
                   if (f.img) {
                     setSelectedMedia({
                       url: f.img,
-                      title: f.name || 'Finalis Duta Kampus 2026',
-                      caption: `${f.name} · Finalis Duta Kampus 2026 · ${f.major || f.faculty || 'UIN Siber Cirebon'}`,
+                      title: f.name || 'Duta Kampus 2026',
+                      caption: `${f.name} · ${categoryLabel} · ${f.major || f.faculty || 'UIN Siber Cirebon'} (${f.year || '2026'})`,
                       mediaType: f.mediaType
                     });
                   }
                 }}
                 className="finalist-slide-card"
               >
-                {/* Frame Foto Finalis */}
+                {/* Frame Foto Duta */}
                 <div className="finalist-slide-img-wrap">
                   {f.img && !f.img.includes('unsplash.com') ? (
                     <Image
@@ -204,16 +192,27 @@ export default function FinalistShowcaseSlider() {
                         {f.name ? f.name.split(' ').slice(0, 2).map(n => n[0]).join('') : 'DK'}
                       </div>
                       <span className="finalist-avatar-caption">
-                        FINALIS 2026
+                        DUTA {f.year || '2026'}
                       </span>
                     </div>
                   )}
                 </div>
 
-                {/* Info Text: Clean, Ramping, Elegan */}
+                {/* Info Text: Gelar Resmi, Nama, Prodi, Fakultas */}
                 <div className="finalist-slide-info">
+                  <div style={{
+                    fontSize: '0.66rem',
+                    fontWeight: 800,
+                    color: '#38bdf8',
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.45px',
+                    marginBottom: '3px',
+                    lineHeight: 1.25
+                  }}>
+                    {categoryLabel}
+                  </div>
                   <h4>{f.name}</h4>
-                  <p>{f.major || f.faculty || 'Finalis Duta Kampus 2026'}</p>
+                  <p>{f.major || f.faculty || 'Duta Kampus 2026'}</p>
                   {f.faculty && (
                     <span className="finalist-slide-faculty">
                       {f.faculty}
@@ -230,7 +229,7 @@ export default function FinalistShowcaseSlider() {
         isOpen={Boolean(selectedMedia)}
         onClose={() => setSelectedMedia(null)}
         item={selectedMedia}
-        fallbackTitle="Profil Finalis Duta Kampus 2026"
+        fallbackTitle="Profil Duta Kampus 2026"
       />
     </section>
   );

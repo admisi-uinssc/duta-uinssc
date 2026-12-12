@@ -5,7 +5,7 @@ import Image, { formatImageUrl } from '../components/Image';
 import Link from '../components/Link';
 import { DB, seedDemoData, formatDate, formatDateTime } from '../lib/db';
 import { Settings } from '../lib/settings';
-import { CMS, AMBASSADOR_CATEGORIES, AMBASSADOR_YEARS, getAmbassadorCategoryLabel } from '../lib/cms';
+import { CMS, AMBASSADOR_CATEGORIES, AMBASSADOR_YEARS, getAmbassadorCategoryLabel, findMatchingDuta2026 } from '../lib/cms';
 import { Auth } from '../lib/auth';
 import { FAKULTAS_DATA } from '../lib/fakultasData';
 import { evaluateDossierCompleteness, DEFAULT_MESSAGES } from '../lib/dossier';
@@ -2095,12 +2095,29 @@ export default function AdminPage() {
                   ) : filtered.map((item, idx) => {
                     const evalData = evaluateDossierCompleteness(item);
                     const stage = item.selectionStage || (item.status === 'diterima' ? 'lolos' : item.status === 'ditolak' ? 'tidak_lolos' : 'review');
+                    const matchedDuta = findMatchingDuta2026(item, cmsData?.ambassadors);
 
                     return (
                       <tr key={item.id}>
                         <td style={{ color: '#64748b' }}>{idx + 1}</td>
                         <td>
                           <div className="td-name">{item.namaLengkap}</div>
+                          {matchedDuta && (
+                            <div style={{
+                              display: 'inline-block',
+                              marginTop: '2px',
+                              marginBottom: '2px',
+                              padding: '2px 7px',
+                              borderRadius: '4px',
+                              background: '#eff6ff',
+                              border: '1px solid #bfdbfe',
+                              color: '#0284c7',
+                              fontSize: '0.68rem',
+                              fontWeight: 800
+                            }}>
+                              {getAmbassadorCategoryLabel(matchedDuta.category)} · 2026
+                            </div>
+                          )}
                           <div style={{ fontSize: '0.72rem', color: '#64748b' }}>{item.email}</div>
                           {(() => {
                             const uMatch = registeredUsers.find(u => (u.email || '').toLowerCase() === (item.email || '').toLowerCase());
@@ -2349,13 +2366,13 @@ export default function AdminPage() {
                 className={`btn btn-sm ${cmsTab === 'finalist_showcase' ? 'btn-gold' : 'btn-outline-gold'}`} 
                 onClick={() => setCmsTab('finalist_showcase')}
               >
-                Showcase Finalis Beranda {cmsData.finalistShowcase?.enabled ? '(Aktif)' : '(Nonaktif)'}
+                Showcase Duta Beranda {cmsData.finalistShowcase?.enabled ? '(Aktif)' : '(Nonaktif)'}
               </button>
               <button 
                 className={`btn btn-sm ${cmsTab === 'sponsors' ? 'btn-gold' : 'btn-outline-gold'}`} 
                 onClick={() => setCmsTab('sponsors')}
               >
-                Sponsor Grand Final ({cmsData.sponsors?.length || 0})
+                Sponsor &amp; Mitra ({cmsData.sponsors?.length || 0})
               </button>
               <button 
                 className={`btn btn-sm ${cmsTab === 'gallery' ? 'btn-gold' : 'btn-outline-gold'}`} 
@@ -2713,16 +2730,16 @@ export default function AdminPage() {
               </div>
             )}
 
-            {/* TAB KHUSUS: SHOWCASE SLIDER FINALIS BERANDA */}
+            {/* TAB KHUSUS: SHOWCASE SLIDER DUTA KAMPUS BERANDA */}
             {cmsTab === 'finalist_showcase' && (
               <div className="cms-section-shell">
                 <div className="settings-card-header">
                   <div>
                     <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a' }}>
-                      Pengaturan Showcase Slider Finalis di Beranda Utama
+                      Pengaturan Showcase Slider Duta Kampus di Beranda
                     </h3>
                     <p>
-                      Atur apakah deretan Finalis Duta Kampus 2026 disorot langsung dalam slider tampak depan halaman utama. Foto finalis otomatis terisi dari profil masing-masing finalis.
+                      Atur apakah jajaran Duta Kampus 2026 beserta gelarnya disorot langsung dalam slider tampak depan halaman utama.
                     </p>
                   </div>
                 </div>
@@ -2817,16 +2834,16 @@ export default function AdminPage() {
               </div>
             )}
 
-            {/* TAB KHUSUS: SPONSOR GRAND FINAL SLIDER */}
+            {/* TAB KHUSUS: SPONSOR & MITRA RESMI SLIDER */}
             {cmsTab === 'sponsors' && (
               <div className="cms-section-shell">
                 <div className="settings-card-header">
                   <div>
                     <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a' }}>
-                      Slide Logo Sponsor & Mitra Grand Final
+                      Slide Logo Sponsor &amp; Mitra Resmi
                     </h3>
                     <p>
-                      Kelola logo sponsor dan media partner Grand Final via link Google Drive (set akses <strong>&ldquo;Anyone with the link&rdquo;</strong>). Disarankan format PNG transparan atau gambar logo beresolusi baik.
+                      Kelola logo sponsor dan media partner resmi Duta Kampus via link Google Drive (set akses <strong>&ldquo;Anyone with the link&rdquo;</strong>). Disarankan format PNG transparan atau gambar logo beresolusi baik.
                     </p>
                   </div>
                   <button type="button" className="btn btn-sm btn-outline-gold" onClick={addSponsor}>
@@ -2872,7 +2889,7 @@ export default function AdminPage() {
                       </label>
                       <input
                         type="text"
-                        value={cmsData.sponsorShowcase?.title ?? 'Sponsor & Mitra Grand Final'}
+                        value={cmsData.sponsorShowcase?.title ?? 'Sponsor & Mitra Resmi'}
                         onChange={(e) => {
                           const val = e.target.value;
                           setCmsData(prev => ({
@@ -2884,7 +2901,7 @@ export default function AdminPage() {
                           }));
                           setHasUnsavedCms(true);
                         }}
-                        placeholder="Sponsor & Mitra Grand Final"
+                        placeholder="Sponsor & Mitra Resmi"
                       />
                     </div>
                     <div className="form-group" style={{ marginBottom: 0 }}>
@@ -2893,7 +2910,7 @@ export default function AdminPage() {
                       </label>
                       <input
                         type="text"
-                        value={cmsData.sponsorShowcase?.subtitle ?? 'Terima kasih atas dukungan sponsor dan mitra resmi dalam menyukseskan Grand Final Pemilihan Duta Kampus UIN Siber Syekh Nurjati Cirebon 2026.'}
+                        value={cmsData.sponsorShowcase?.subtitle ?? 'Terima kasih atas dukungan sponsor dan mitra resmi Duta Kampus UIN Siber Syekh Nurjati Cirebon.'}
                         onChange={(e) => {
                           const val = e.target.value;
                           setCmsData(prev => ({
@@ -4269,7 +4286,7 @@ export default function AdminPage() {
                     marginBottom: '1.5rem'
                   }}>
                     <div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                         <span style={{
                           width: 10,
                           height: 10,
@@ -4277,8 +4294,25 @@ export default function AdminPage() {
                           background: mergedSelectedItem.finalistStatus === 'finalis' ? '#16a34a' : mergedSelectedItem.finalistStatus === 'tidak_lolos' ? '#dc2626' : '#94a3b8'
                         }} />
                         <h5 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800, color: '#0f172a' }}>
-                          Keputusan Menuju Babak Final
+                          Status Keanggotaan &amp; Gelar Duta Kampus
                         </h5>
+                        {(() => {
+                          const detailDuta = findMatchingDuta2026(mergedSelectedItem, cmsData?.ambassadors);
+                          if (!detailDuta) return null;
+                          return (
+                            <span style={{
+                              background: '#eff6ff',
+                              color: '#0284c7',
+                              border: '1px solid #bfdbfe',
+                              fontSize: '0.72rem',
+                              fontWeight: 800,
+                              padding: '2px 8px',
+                              borderRadius: '4px'
+                            }}>
+                              {getAmbassadorCategoryLabel(detailDuta.category)} · 2026
+                            </span>
+                          );
+                        })()}
                       </div>
                       <p style={{ margin: '4px 0 0', fontSize: '0.8rem', color: '#475569' }}>
                         {mergedSelectedItem.finalistStatus === 'finalis' 

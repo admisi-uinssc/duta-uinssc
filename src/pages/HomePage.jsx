@@ -24,12 +24,14 @@ import SponsorSlider from '../components/SponsorSlider';
 import AboutSection from '../components/AboutSection';
 import BenefitsSection from '../components/BenefitsSection';
 import GallerySection from '../components/GallerySection';
-import TimelineSection from '../components/TimelineSection';
 import RequirementsSection from '../components/RequirementsSection';
 import FAQSection from '../components/FAQSection';
 import CTABanner from '../components/CTABanner';
 import Footer from '../components/Footer';
-import { CMS, getAmbassadorCategoryLabel } from '../lib/cms';
+import { CMS, getAmbassadorCategoryLabel, sortAmbassadorsList, enrichAmbassadorsWithProfiles } from '../lib/cms';
+import { DB } from '../lib/db';
+import { Auth } from '../lib/auth';
+import { fetchApplicantsFromCloud } from '../lib/firebase';
 import { parseMediaUrl } from '../lib/media';
 import MediaModal from '../components/MediaModal';
 
@@ -39,52 +41,41 @@ export default function HomePage() {
   const [selectedAmbassadorMedia, setSelectedAmbassadorMedia] = useState(null);
 
   useEffect(() => {
-    const sortAmbassadors = (list) => {
-      return [...(list || [])].sort((a, b) => {
-        const yearA = parseInt(a.year || '2025', 10);
-        const yearB = parseInt(b.year || '2025', 10);
-        if (yearB !== yearA) return yearB - yearA;
-
-        const categoryPriority = {
-          'utama': 1,
-          'winner': 1,
-          'wakil_1': 2,
-          'kip': 3,
-          'digital_innovation': 4,
-          'sdgs_empowerment': 5,
-          'sdgs_inklusivitas': 6,
-          'sdgs_eco': 7,
-          'intercultural': 8,
-          'partnership': 9,
-          'intercultural_partnership': 10,
-          'duta_kampus': 11
-        };
-        const catA = categoryPriority[a.category] || 99;
-        const catB = categoryPriority[b.category] || 99;
-        return catA - catB;
-      });
+    const computeFeatured = (sourceCms) => {
+      const data = sourceCms || CMS.get();
+      const enriched = enrichAmbassadorsWithProfiles(
+        data?.ambassadors || [],
+        [...DB.getAll(), ...Auth.getUsers()]
+      );
+      setAmbassadors(sortAmbassadorsList(enriched).slice(0, 4));
     };
 
     const initial = CMS.get();
     setCmsData(initial);
-    setAmbassadors(sortAmbassadors(initial.ambassadors).slice(0, 4));
+    computeFeatured(initial);
 
     CMS.getAsync().then((data) => {
       if (data) {
         setCmsData(data);
-        if (data.ambassadors) setAmbassadors(sortAmbassadors(data.ambassadors).slice(0, 4));
+        computeFeatured(data);
       }
     }).catch(() => {});
+
+    fetchApplicantsFromCloud().then(() => computeFeatured(CMS.get())).catch(() => {});
 
     const unsubscribe = CMS.subscribe((data) => {
       if (data) {
         setCmsData(data);
-        if (data.ambassadors) setAmbassadors(sortAmbassadors(data.ambassadors).slice(0, 4));
+        computeFeatured(data);
       }
     });
 
+    const onStorage = () => computeFeatured(CMS.get());
+    window.addEventListener('storage', onStorage);
+
     return () => {
       unsubscribe();
+      window.removeEventListener('storage', onStorage);
     };
   }, []);
 
@@ -93,116 +84,7 @@ export default function HomePage() {
       <Navbar />
       <HeroSlider />
 
-      {/* SOROTAN STATUS: HASIL AKHIR GRAND FINAL DUTA KAMPUS 2026 (SELESAI) */}
-      <section className="grand-final-live-section" aria-label="Hasil Resmi Grand Final Duta Kampus UIN Siber Syekh Nurjati Cirebon 2026">
-        <div className="container">
-          <div className="grand-final-live-card">
-            <div className="grand-final-live-header">
-              <div className="grand-final-live-status">
-                <span className="grand-final-live-dot" aria-hidden="true" />
-                <span>GRAND FINAL SELESAI · PENGUMUMAN RESMI 2026</span>
-              </div>
-              <span className="grand-final-live-edition">7 Desember 2026 · Gedung Pascasarjana Lantai 3</span>
-            </div>
-
-            <div className="grand-final-results-intro">
-              <h2 className="grand-final-live-title">
-                Duta Kampus UIN Siber Syekh Nurjati Cirebon 2026
-              </h2>
-              <p className="grand-final-live-desc">
-                Rangkaian Grand Final Pemilihan Duta Kampus UIN Siber Syekh Nurjati Cirebon 2026 telah selesai dilaksanakan pada 7 Desember 2026 di Gedung Pascasarjana Lantai 3. Selamat mengemban amanah kepada para Duta Kampus 2026 terpilih:
-              </p>
-            </div>
-
-            <div className="grand-final-winners-grid">
-              {[
-                {
-                  category: 'Duta Utama Putra & Putri',
-                  members: [
-                    "Fariz Ahmad Faisal (Ekonomi Syariah)",
-                    "Septiani Lu'luatul Fajriah (Tadris Bahasa Inggris)"
-                  ]
-                },
-                {
-                  category: 'Duta Wakil 1',
-                  members: [
-                    "M. Zidan Al-Bukhari (Tadris Bahasa Inggris)",
-                    "Windi Dhea Safitri (Ilmu Falak)"
-                  ]
-                },
-                {
-                  category: 'Duta Keterbukaan Informasi Publik',
-                  members: [
-                    "Muhammad Hilman (PMI)",
-                    "Fahira Setyaning Dyah Pangestika (PGMI)",
-                    "Abdullah Nurohim (PBA)",
-                    "Durrotunnafisah (T. MTK)"
-                  ]
-                },
-                {
-                  category: 'Duta Inovasi Digital',
-                  members: [
-                    "Arif Khoirurramadhan (T. MTK)",
-                    "Salsa Pratiwi (T. MTK)"
-                  ]
-                },
-                {
-                  category: 'Duta Social Empowerment',
-                  members: [
-                    "Moch. Syah Nurpazria (PAI)",
-                    "Dzi Samara Sayyida Wa’As (PMI)"
-                  ]
-                },
-                {
-                  category: 'Duta Inklusivitas',
-                  members: [
-                    "Septian Lukman Putra Risyanto (T. MTK)",
-                    "Nayla Azka (HKI)"
-                  ]
-                },
-                {
-                  category: 'Duta Eco-Innovation',
-                  members: [
-                    "Muhamad Fajar (KPI)",
-                    "Sakia Musdalifah (Ekonomi Syariah)"
-                  ]
-                },
-                {
-                  category: 'Duta Intercultural',
-                  members: [
-                    "Tony Samula Guiaman (HES)",
-                    "Azizatul Fikriyah Al Qory (TBI)"
-                  ]
-                },
-                {
-                  category: 'Duta Partnership',
-                  members: [
-                    "Achmad Hilman Zamzami (Parwis)",
-                    "Dahlia Putri Amalia (KPI)"
-                  ]
-                }
-              ].map((group) => (
-                <div key={group.category} className="grand-final-winner-group">
-                  <div className="grand-final-winner-category">{group.category}</div>
-                  <ul className="grand-final-winner-list">
-                    {group.members.map((member) => (
-                      <li key={member}>{member}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-
-            <div className="grand-final-live-actions">
-              <Link to="/profil-duta" className="btn btn-gold">
-                Profil Duta &amp; Finalis 2026
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SOROTAN UTAMA: SLIDER FINALIS DUTA KAMPUS 2026 */}
+      {/* SOROTAN UTAMA: SLIDER JAJARAN DUTA KAMPUS 2026 */}
       <FinalistShowcaseSlider />
 
       {/* App Hub Menu (Hanya muncul di Mobile lewat CSS) */}
@@ -248,12 +130,6 @@ export default function HomePage() {
               </div>
               <span>Galeri</span>
             </Link>
-            <Link href="/timeline" className="hub-card">
-              <div className="hub-icon">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-              </div>
-              <span>Jadwal</span>
-            </Link>
             <Link href="/requirements" className="hub-card">
               <div className="hub-icon">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
@@ -274,47 +150,13 @@ export default function HomePage() {
               </div>
               <span>Booklet</span>
             </a>
-            <Link href="/faq" className="hub-card hub-card-faq" style={{ gridColumn: 'span 2', display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: '0.75rem', padding: '1rem 1.25rem' }}>
-              <div className="hub-icon" style={{ marginBottom: 0, width: '32px', height: '32px', flexShrink: 0 }}>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <Link href="/faq" className="hub-card">
+              <div className="hub-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
               </div>
-              <span style={{ fontSize: '0.95rem' }}>Pusat Bantuan & Pertanyaan (FAQ)</span>
+              <span>FAQ</span>
             </Link>
           </div>
-          
-          {/* PENGUMUMAN (Hanya muncul jika ada pengumuman aktif yang dipublikasikan oleh Admin) */}
-          {(() => {
-            const activeAnnouncements = (cmsData?.announcements || []).filter(a => a.active !== false && (a.target === 'publik' || a.target === 'all' || !a.target));
-            if (!activeAnnouncements || activeAnnouncements.length === 0) return null;
-
-            return (
-              <div className="hub-news" style={{ marginTop: '2.5rem' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
-                  <h3 style={{ margin: 0 }}>Pengumuman</h3>
-                  <Link href="/timeline" style={{ fontSize: '0.8rem', color: 'var(--gold)', fontWeight: 700, textDecoration: 'none' }}>
-                    Lihat Jadwal ↗
-                  </Link>
-                </div>
-                <div className="news-list">
-                  {activeAnnouncements.slice(0, 3).map((ann, aIdx) => (
-                    <Link key={ann.id || aIdx} href="/timeline" style={{ textDecoration: 'none', display: 'block' }}>
-                      <div className="news-item">
-                        <div className="news-dot"></div>
-                        <div>
-                          <strong style={{ color: 'var(--white)', fontSize: '0.9rem', display: 'block', marginBottom: '2px' }}>
-                            {ann.title}
-                          </strong>
-                          <p style={{ margin: 0, fontSize: '0.825rem', color: '#e2e8f0', lineHeight: 1.5 }}>
-                            {ann.date ? `${ann.date} — ` : ''}{ann.content?.slice(0, 100)}...
-                          </p>
-                        </div>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            );
-          })()}
         </div>
       </section>
 
@@ -492,14 +334,13 @@ export default function HomePage() {
       <GallerySection />
 
       <div className="desktop-sections desktop-only">
-        <TimelineSection />
         {/* Promo Banner Slider (Desktop) */}
         <PromoBannerSlider />
         <RequirementsSection />
         <FAQSection />
       </div>
 
-      {/* Sponsor & Mitra Resmi Grand Final (Desktop & Mobile) */}
+      {/* Sponsor & Mitra Resmi (Desktop & Mobile) */}
       <SponsorSlider />
 
       <CTABanner />

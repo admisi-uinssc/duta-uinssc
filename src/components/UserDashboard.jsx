@@ -7,7 +7,7 @@ import { DOSSIER_DOCUMENTS, evaluateDossierCompleteness, DEFAULT_MESSAGES } from
 import { DriveStorage, normalizeDocument } from '../lib/driveStorage';
 import { listenToUserFromCloud, fetchApplicantFromCloudByIdentifier, listenToApplicantFromCloud, syncUserToCloud, syncApplicantToCloud, deleteUserFromCloud } from '../lib/firebase';
 import { Settings } from '../lib/settings';
-import { CMS } from '../lib/cms';
+import { CMS, findMatchingDuta2026, getAmbassadorCategoryLabel } from '../lib/cms';
 import DocumentPreviewModal from './DocumentPreviewModal';
 
 export default function UserDashboard({ user, onLogout }) {
@@ -758,9 +758,18 @@ export default function UserDashboard({ user, onLogout }) {
   const selectionStage = currentUser.selectionStage || (isSubmitted ? 'review' : 'none');
   const selectionMessage = currentUser.selectionMessage;
   const finalistStatus = currentUser.finalistStatus || formData.finalistStatus || (currentUser.isFinalist || formData.isFinalist ? 'finalis' : 'belum');
-  const isFinalist = (finalistStatus === 'finalis');
-  const isNotFinalist = (finalistStatus === 'tidak_lolos');
-  // Khusus peserta berstatus Finalis: akses pengisian/revisi seluruh berkas dibuka penuh
+  const matchedDuta2026 = findMatchingDuta2026(
+    {
+      namaLengkap: formData.namaLengkap || currentUser.namaLengkap || currentUser.fullName || currentUser.name,
+      fullName: currentUser.fullName,
+      name: currentUser.name
+    },
+    cmsData?.ambassadors
+  );
+  const assignedDutaTitle = matchedDuta2026 ? getAmbassadorCategoryLabel(matchedDuta2026.category) : null;
+  const isFinalist = (finalistStatus === 'finalis' || Boolean(matchedDuta2026));
+  const isNotFinalist = (!matchedDuta2026 && finalistStatus === 'tidak_lolos');
+  // Khusus Duta 2026 / Finalis: akses kelola foto & profil terbuka penuh
   const isFormLocked = isRegistrationClosed && !isFinalist;
 
   return (
@@ -913,10 +922,14 @@ export default function UserDashboard({ user, onLogout }) {
               }}
             >
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ color: activeTab === 'riwayat' ? '#0284c7' : '#64748b', flexShrink: 0 }}><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              <span style={{ flex: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Riwayat Seleksi</span>
-              {isFinalist ? (
+              <span style={{ flex: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Status &amp; Gelar</span>
+              {assignedDutaTitle ? (
+                <span style={{ marginLeft: 'auto', background: '#0091ff', color: '#ffffff', fontSize: '0.62rem', padding: '2px 7px', borderRadius: '4px', fontWeight: 700, maxWidth: '92px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  Duta 2026
+                </span>
+              ) : isFinalist ? (
                 <span style={{ marginLeft: 'auto', background: '#0091ff', color: '#ffffff', fontSize: '0.65rem', padding: '2px 8px', borderRadius: '4px', fontWeight: 700 }}>
-                  Finalis
+                  Duta
                 </span>
               ) : selectionStage === 'lolos' ? (
                 <span style={{ marginLeft: 'auto', background: '#dcfce7', color: '#15803d', fontSize: '0.65rem', padding: '2px 7px', borderRadius: '4px', fontWeight: 700, border: '1px solid #86efac' }}>
@@ -1035,7 +1048,7 @@ export default function UserDashboard({ user, onLogout }) {
             <h2 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0f172a', margin: 0 }}>
               {activeTab === 'beranda' && 'Beranda'}
               {activeTab === 'pendaftaran' && 'Profil & Berkas'}
-              {activeTab === 'riwayat' && 'Riwayat & Linimasa'}
+              {activeTab === 'riwayat' && 'Status Akun & Gelar'}
               {activeTab === 'pengaturan' && 'Keamanan Akun (Email & Kata Sandi)'}
             </h2>
           </div>
@@ -1124,9 +1137,9 @@ export default function UserDashboard({ user, onLogout }) {
         {/* MOBILE SECTION TITLE */}
         <div className="mobile-only" style={{ padding: '0.85rem 1rem 0', color: '#0f172a' }}>
           <h2 style={{ fontSize: '1.1rem', fontWeight: 800, margin: 0, color: '#0f172a' }}>
-            {activeTab === 'beranda' && 'Beranda Peserta'}
+            {activeTab === 'beranda' && 'Beranda Duta'}
             {activeTab === 'pendaftaran' && 'Profil & Berkas'}
-            {activeTab === 'riwayat' && 'Riwayat & Linimasa'}
+            {activeTab === 'riwayat' && 'Status & Gelar'}
             {activeTab === 'pengaturan' && 'Email & Sandi'}
           </h2>
         </div>
@@ -1215,8 +1228,8 @@ export default function UserDashboard({ user, onLogout }) {
                 </div>
               )}
 
-              {/* STATUS TERPILIH SEBAGAI FINALIS (JIKA STATUS FINALIS ON) */}
-              {isFinalist && (
+              {/* PROFIL & GELAR RESMI DUTA KAMPUS 2026 */}
+              {(matchedDuta2026 || isFinalist) && (
                 <div style={{
                   background: '#ffffff',
                   border: '1.5px solid #bfdbfe',
@@ -1235,182 +1248,46 @@ export default function UserDashboard({ user, onLogout }) {
                       fontWeight: 800,
                       padding: '4px 10px',
                       borderRadius: '6px',
-                      letterSpacing: '0.4px'
+                      letterSpacing: '0.4px',
+                      textTransform: 'uppercase'
                     }}>
-                      FINALIS DUTA KAMPUS 2026
+                      {assignedDutaTitle || 'DUTA KAMPUS UIN SSC 2026'}
                     </span>
                     <span style={{ fontSize: '0.78rem', color: '#64748b', fontWeight: 600 }}>
-                      UIN Siber Syekh Nurjati Cirebon
+                      Angkatan {matchedDuta2026?.year || '2026'} · UIN Siber Syekh Nurjati Cirebon
                     </span>
                   </div>
                   <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0f172a', margin: '0 0 0.5rem 0' }}>
-                    Selamat, {participantName}! Anda Dinyatakan Terpilih Sebagai Finalis
+                    {assignedDutaTitle
+                      ? `Selamat, ${participantName}! Anda Mengemban Amanah Sebagai ${assignedDutaTitle} 2026`
+                      : `Selamat, ${participantName}! Profil Resmi Duta Kampus 2026`}
                   </h3>
                   <p style={{ fontSize: '0.9rem', color: '#475569', lineHeight: 1.6, margin: '0 0 1rem 0' }}>
-                    Berdasarkan hasil rangkaian tahapan seleksi hingga Grand Final Pemilihan Duta Kampus UIN Siber Syekh Nurjati Cirebon 2026, Anda telah tercatat sebagai bagian resmi dari Finalis Duta Kampus 2026. Daftar lengkap Duta Kampus UIN SSC 2026 terpilih kini telah dipublikasikan.
+                    {matchedDuta2026
+                      ? `Gelar resmi ${assignedDutaTitle} (${matchedDuta2026.faculty} · ${matchedDuta2026.major}) telah disematkan pada profil publik Anda di halaman Profil Duta dan Showcase Beranda.`
+                      : 'Akun Anda terhubung dengan daftar Duta Kampus UIN Siber Syekh Nurjati Cirebon 2026. Lengkapi foto profil Anda di bawah ini untuk tampilan resmi pada halaman publik.'}
                   </p>
                   <div className="user-action-stack-mobile" style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center' }}>
-                    <a
-                      href={cmsData?.contacts?.whatsappUrl || 'https://wa.me/6285122927628'}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <Link
+                      to="/profil-duta"
                       className="btn btn-sm btn-gold"
                       style={{ textDecoration: 'none', padding: '0.5rem 1.1rem', fontSize: '0.82rem', fontWeight: 700, borderRadius: '8px' }}
                     >
-                      Hubungi Panitia
-                    </a>
+                      Lihat Halaman Profil Duta
+                    </Link>
                     <button
                       type="button"
                       onClick={() => setActiveTab('pendaftaran')}
                       className="btn btn-sm btn-outline-gold"
                       style={{ padding: '0.5rem 1.1rem', fontSize: '0.82rem', fontWeight: 700, borderRadius: '8px' }}
                     >
-                      Kelola Foto Profil Finalis
+                      Kelola Foto &amp; Biodata
                     </button>
                   </div>
                 </div>
               )}
 
-              {/* UNDANGAN RESMI FINALIS: KARANTINA & GRAND FINAL DUTA KAMPUS 2026 */}
-              {isFinalist && (
-                <div className="user-invitation-card">
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.85rem', paddingBottom: '0.75rem', borderBottom: '1px solid #e2e8f0' }}>
-                    <span style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '6px',
-                      background: '#0091ff',
-                      color: '#ffffff',
-                      fontSize: '0.72rem',
-                      fontWeight: 800,
-                      padding: '4px 10px',
-                      borderRadius: '6px',
-                      letterSpacing: '0.5px',
-                      textTransform: 'uppercase'
-                    }}>
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                      RINGKASAN AGENDA FINALIS · SELESAI
-                    </span>
-                    <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#0284c7' }}>
-                      Pemilihan Duta Kampus 2026
-                    </span>
-                  </div>
-
-                  <h3 style={{ fontSize: '1.22rem', fontWeight: 800, color: '#0f172a', margin: '0 0 0.5rem 0', lineHeight: 1.35 }}>
-                    Karantina &amp; Grand Final Duta Kampus UIN SSC 2026 Telah Selesai
-                  </h3>
-                  <p style={{ fontSize: '0.9rem', color: '#334155', lineHeight: 1.65, margin: '0 0 1.25rem 0' }}>
-                    Terima kasih kepada <strong>{participantName || greetingName}</strong> atas keikutsertaan dan dedikasi penuh selama rangkaian puncak Duta Kampus UIN Siber Syekh Nurjati Cirebon 2026:
-                  </p>
-
-                  <div className="user-invitation-grid">
-                    <div className="user-invitation-schedule-item">
-                      <div style={{ fontSize: '0.7rem', fontWeight: 800, color: '#059669', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.35rem' }}>
-                        Agenda 1 · Terlaksana
-                      </div>
-                      <h4 style={{ fontSize: '1rem', fontWeight: 800, color: '#0f172a', margin: '0 0 0.45rem 0' }}>
-                        Karantina Finalis Duta Kampus
-                      </h4>
-                      <div style={{ fontSize: '0.86rem', color: '#1e293b', lineHeight: 1.55 }}>
-                        <div><strong>Tanggal:</strong> Minggu, 6 Desember 2026</div>
-                        <div><strong>Lokasi:</strong> Guest House Syekh Nurjati Cirebon</div>
-                      </div>
-                      <div style={{ fontSize: '0.78rem', color: '#64748b', marginTop: '0.45rem', lineHeight: 1.45 }}>
-                        Pembekalan materi kelembagaan, publik speaking, serta etika Duta Kampus telah selesai dilaksanakan.
-                      </div>
-                    </div>
-
-                    <div className="user-invitation-schedule-item">
-                      <div style={{ fontSize: '0.7rem', fontWeight: 800, color: '#059669', textTransform: 'uppercase', letterSpacing: '0.5px', marginBottom: '0.35rem' }}>
-                        Agenda 2 · Selesai &amp; Ditetapkan
-                      </div>
-                      <h4 style={{ fontSize: '1rem', fontWeight: 800, color: '#0f172a', margin: '0 0 0.45rem 0' }}>
-                        Grand Final &amp; Penobatan Duta 2026
-                      </h4>
-                      <div style={{ fontSize: '0.86rem', color: '#1e293b', lineHeight: 1.55 }}>
-                        <div><strong>Tanggal:</strong> Senin, 7 Desember 2026</div>
-                        <div><strong>Lokasi:</strong> Gedung Aula Pascasarjana Lantai 3</div>
-                      </div>
-                      <div style={{ fontSize: '0.78rem', color: '#64748b', marginTop: '0.45rem', lineHeight: 1.45 }}>
-                        Malam puncak Grand Final dan pengumuman resmi Duta Utama hingga Duta Kategori Tahun 2026 telah selesai dilaksanakan.
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="user-action-stack-mobile" style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center' }}>
-                    <Link
-                      to="/profil-duta"
-                      className="btn btn-sm btn-gold"
-                      style={{ textDecoration: 'none', padding: '0.55rem 1.2rem', fontSize: '0.84rem', fontWeight: 700, borderRadius: '8px' }}
-                    >
-                      Lihat Pengumuman Duta 2026
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setActiveTab('riwayat');
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                      }}
-                      className="btn btn-sm btn-outline-gold"
-                      style={{ padding: '0.55rem 1.1rem', fontSize: '0.84rem', fontWeight: 700, borderRadius: '8px' }}
-                    >
-                      Lihat Linimasa &amp; Jadwal
-                    </button>
-                  </div>
-                </div>
-              )}
-
-              {/* PENGUMUMAN SEMANGAT & FOKUS PASCA GRAND FINAL DUTA KAMPUS 2026 */}
-              {!isNotFinalist && (
-                <div className="user-focus-announcement-card">
-                  <div className="user-focus-header">
-                    <span className="user-focus-badge">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
-                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                      </svg>
-                      APRESIASI &amp; FOKUS PENGABDIAN · PASCA GRAND FINAL 2026
-                    </span>
-                    <span className="user-focus-date">
-                      7 Desember 2026 · Gedung Pascasarjana Lt. 3
-                    </span>
-                  </div>
-
-                  <h3 className="user-focus-title">
-                    {isFinalist
-                      ? `Terima Kasih Atas Dedikasi Terbaikmu di Grand Final, ${participantName || greetingName}!`
-                      : `Apresiasi & Semangat Berkarya Pasca Grand Final 2026, ${participantName || greetingName}!`}
-                  </h3>
-
-                  <p className="user-focus-lead">
-                    {isFinalist
-                      ? 'Grand Final Pemilihan Duta Kampus UIN Siber Syekh Nurjati Cirebon 2026 telah resmi selesai dengan sukses. Jaga terus fokus berkarya, kerendahan hati, dan sinergi bersama Paguyuban Duta Kampus dalam membawa nama baik almamater.'
-                      : 'Grand Final Pemilihan Duta Kampus UIN Siber Syekh Nurjati Cirebon 2026 telah sukses diselenggarakan. Mari terus jaga semangat, fokus berprestasi, dan berkontribusi positif bersama sivitas akademika UIN Siber Syekh Nurjati Cirebon.'}
-                  </p>
-
-                  <div className="user-focus-tips-grid">
-                    <div className="user-focus-tip-item">
-                      <div className="user-focus-tip-title">1. Fokus Berkontribusi &amp; Amanah</div>
-                      <div className="user-focus-tip-desc">
-                        Grand Final adalah awal pengabdian. Terus kembangkan peran aktif dalam sosialisasi kampus, literasi digital, dan kegiatan kemahasiswaan.
-                      </div>
-                    </div>
-                    <div className="user-focus-tip-item">
-                      <div className="user-focus-tip-title">2. Jaga Sinergi &amp; Kekeluargaan</div>
-                      <div className="user-focus-tip-desc">
-                        Pertahankan kebersamaan angkatan, saling mendukung antar finalis dan Duta Kampus 2026 dalam setiap program kerja resmi.
-                      </div>
-                    </div>
-                    <div className="user-focus-tip-item">
-                      <div className="user-focus-tip-title">3. Terus Bertumbuh &amp; Menginspirasi</div>
-                      <div className="user-focus-tip-desc">
-                        Jadikan pengalaman proses karantina hingga panggung Grand Final sebagai bekal melangkah ke prestasi akademik maupun non-akademik berikutnya.
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* KARTU KHUSUS FINALIS: FOTO PROFIL UNTUK TAMPILAN PUBLIK */}
+              {/* KARTU KHUSUS DUTA: FOTO PROFIL UNTUK TAMPILAN PUBLIK */}
               {isFinalist && (
                 <div style={{
                   background: '#ffffff',
@@ -1423,7 +1300,7 @@ export default function UserDashboard({ user, onLogout }) {
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                       <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#0091ff' }} />
                       <h4 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: '#0f172a' }}>
-                        Foto Profil Resmi Finalis (Tampilan Publik)
+                        Foto Profil Resmi Duta Kampus (Tampilan Publik)
                       </h4>
                     </div>
                     <span style={{ fontSize: '0.75rem', color: '#64748b', fontWeight: 600 }}>
@@ -1562,158 +1439,23 @@ export default function UserDashboard({ user, onLogout }) {
                 </div>
               )}
 
-              {/* STATUS TIDAK LOLOS KE FINAL (JIKA DITETAPKAN TIDAK LOLOS FINAL) */}
+              {/* STATUS PESERTA / APPRECIATION CARD */}
               {isNotFinalist && (
                 <div style={{
-                  background: 'rgba(239, 68, 68, 0.12)',
-                  border: '1.5px solid rgba(239, 68, 68, 0.35)',
+                  background: '#fef2f2',
+                  border: '1px solid #fecaca',
                   borderRadius: '12px',
                   padding: '1.25rem 1.5rem',
-                  color: '#f87171'
+                  color: '#991b1b'
                 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.5rem' }}>
-                    <span style={{
-                      background: 'rgba(239, 68, 68, 0.2)',
-                      color: '#fca5a5',
-                      fontSize: '0.72rem',
-                      fontWeight: 800,
-                      padding: '3px 8px',
-                      borderRadius: '4px'
-                    }}>
-                      HASIL SELEKSI FINALIS
-                    </span>
-                    <span style={{ fontSize: '0.75rem', color: '#fca5a5' }}>
-                      UIN Siber Syekh Nurjati Cirebon
-                    </span>
-                  </div>
                   <h4 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#991b1b', margin: '0 0 0.35rem 0' }}>
-                    Pemberitahuan Hasil Seleksi Finalis
+                    Apresiasi Partisipasi Duta Kampus 2026
                   </h4>
-                  <p style={{ fontSize: '0.88rem', color: '#fca5a5', lineHeight: 1.55, margin: 0 }}>
-                    Terima kasih atas partisipasi dan dedikasi {participantName} dalam mengikuti rangkaian tahapan seleksi Duta Kampus 2026. Berdasarkan hasil penilaian dewan juri, Anda belum berhasil melangkah ke babak Grand Final. Terus kembangkan potensi dan prestasi terbaik Anda di kampus tercinta.
+                  <p style={{ fontSize: '0.88rem', color: '#7f1d1d', lineHeight: 1.55, margin: 0 }}>
+                    Terima kasih atas partisipasi dan dedikasi {participantName} bersama keluarga besar Duta Kampus UIN Siber Syekh Nurjati Cirebon. Terus kembangkan potensi dan prestasi terbaik Anda di kampus tercinta.
                   </p>
                 </div>
               )}
-
-              {/* NOTIFIKASI KHUSUS AGENDA & PENGUMUMAN PESERTA (HANYA MUNCUL KEPADA PESERTA DENGAN STATUS BERKAS DITERIMA) */}
-              {selectionStage === 'lolos' && (() => {
-                const lolosAnnouncements = (cmsData?.announcements || []).filter(
-                  a => a.active !== false && (a.target === 'peserta' || a.target === 'lolos' || a.target === 'all')
-                );
-                if (lolosAnnouncements.length === 0) return null;
-
-                const contacts = cmsData?.contacts || {
-                  whatsapp: '0851-2292-7628',
-                  whatsappUrl: 'https://wa.me/6285122927628',
-                  instagram: '@duta_uinssc',
-                  instagramUrl: 'https://www.instagram.com/duta_uinssc',
-                  tiktok: '@duta.uin.ssc',
-                  tiktokUrl: 'https://www.tiktok.com/@duta.uin.ssc',
-                  email: 'dutakampus@uinssc.ac.id'
-                };
-
-                return lolosAnnouncements.map((ann, aIdx) => {
-                  // Personalisasi sapaan dan isi dengan nama peserta
-                  let renderedGreeting = ann.greeting 
-                    ? ann.greeting.replace(/{nama}|{name}|\[nama\]|\[Nama\]/gi, participantName)
-                    : `Halo, ${participantName}!`;
-
-                  if (ann.greeting && !renderedGreeting.toLowerCase().includes(participantName.toLowerCase())) {
-                    renderedGreeting = `Halo, ${participantName}! ${renderedGreeting}`;
-                  }
-
-                  const renderedTitle = (ann.title || 'Pengumuman Peserta').replace(/{nama}|{name}|\[nama\]|\[Nama\]/gi, participantName);
-                  const renderedContent = (ann.content || '').replace(/{nama}|{name}|\[nama\]|\[Nama\]/gi, participantName);
-
-                  const waClean = (ann.contactWa || contacts.whatsapp || '').replace(/\D/g, '').replace(/^0/, '62');
-                  const waUrl = waClean ? `https://wa.me/${waClean}` : (contacts.whatsappUrl || 'https://wa.me/6285122927628');
-
-                  return (
-                    <div 
-                      key={ann.id || aIdx}
-                      style={{
-                        marginTop: '0.5rem',
-                        background: '#ffffff',
-                        borderRadius: '12px',
-                        border: '1.5px solid #86efac',
-                        padding: '1.5rem',
-                        boxShadow: '0 2px 10px rgba(22, 163, 74, 0.06)'
-                      }}
-                    >
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.5rem' }}>
-                        <h4 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0f172a', margin: 0 }}>
-                          {renderedTitle}
-                        </h4>
-                        <span style={{ fontSize: '0.72rem', background: '#dcfce7', color: '#15803d', border: '1px solid #86efac', padding: '2px 8px', borderRadius: '4px', fontWeight: 700 }}>
-                          Pengumuman Peserta
-                        </span>
-                      </div>
-
-                      <div style={{ fontSize: '0.92rem', fontWeight: 700, color: '#15803d', marginBottom: '0.5rem' }}>
-                        {renderedGreeting}
-                      </div>
-
-                      <p style={{ fontSize: '0.9rem', color: '#334155', lineHeight: 1.6, margin: '0 0 1.25rem 0', whiteSpace: 'pre-line' }}>
-                        {renderedContent}
-                      </p>
-
-                      {(ann.date || ann.time || ann.location || ann.dressCode) && (
-                        <div style={{ background: '#f0fdf4', borderRadius: '12px', padding: '1.25rem', border: '1px solid #bbf7d0', marginBottom: '1.25rem' }}>
-                          <div style={{ fontWeight: 800, color: '#15803d', fontSize: '0.9rem', marginBottom: '0.75rem' }}>
-                            Informasi Pelaksanaan yang Perlu Diperhatikan:
-                          </div>
-                          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.75rem' }}>
-                            {ann.date && (
-                              <div style={{ background: '#ffffff', padding: '0.75rem', borderRadius: '10px', border: '1px solid #bbf7d0' }}>
-                                <div style={{ fontSize: '0.7rem', textTransform: 'uppercase', color: '#15803d', fontWeight: 700 }}>Hari & Tanggal</div>
-                                <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#0f172a', marginTop: '2px' }}>{ann.date}</div>
-                              </div>
-                            )}
-                            {ann.time && (
-                              <div style={{ background: '#ffffff', padding: '0.75rem', borderRadius: '10px', border: '1px solid #bbf7d0' }}>
-                                <div style={{ fontSize: '0.7rem', textTransform: 'uppercase', color: '#15803d', fontWeight: 700 }}>Waktu</div>
-                                <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#0f172a', marginTop: '2px' }}>{ann.time}</div>
-                              </div>
-                            )}
-                            {ann.location && (
-                              <div style={{ background: '#ffffff', padding: '0.75rem', borderRadius: '10px', border: '1px solid #bbf7d0' }}>
-                                <div style={{ fontSize: '0.7rem', textTransform: 'uppercase', color: '#15803d', fontWeight: 700 }}>Tempat / Lokasi</div>
-                                <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#0f172a', marginTop: '2px' }}>{ann.location}</div>
-                              </div>
-                            )}
-                            {ann.dressCode && (
-                              <div style={{ background: '#ffffff', padding: '0.75rem', borderRadius: '10px', border: '1px solid #bbf7d0' }}>
-                                <div style={{ fontSize: '0.7rem', textTransform: 'uppercase', color: '#15803d', fontWeight: 700 }}>Dress Code</div>
-                                <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#0f172a', marginTop: '2px' }}>{ann.dressCode}</div>
-                              </div>
-                            )}
-                          </div>
-                          <div style={{ marginTop: '0.85rem', fontSize: '0.825rem', color: '#15803d', fontWeight: 600 }}>
-                            Wajib hadir tepat waktu.
-                          </div>
-                        </div>
-                      )}
-
-                      <div style={{ background: '#f8fafc', borderRadius: '12px', padding: '1rem', border: '1px solid #e2e8f0' }}>
-                        <div style={{ fontSize: '0.85rem', fontWeight: 700, color: '#0f172a', marginBottom: '0.5rem' }}>
-                          Hubungi panitia:
-                        </div>
-                        <div>
-                          <a 
-                            href={waUrl} 
-                            target="_blank" 
-                            rel="noopener noreferrer" 
-                            className="btn btn-sm btn-accent"
-                            style={{ textDecoration: 'none', padding: '0.45rem 1rem', fontSize: '0.825rem', fontWeight: 700, borderRadius: '6px', display: 'inline-block' }}
-                          >
-                            WhatsApp: {ann.contactWa || contacts.whatsapp}
-                          </a>
-                        </div>
-                      </div>
-                    </div>
-                  );
-                });
-              })()}
 
               {selectionStage === 'tidak_lolos' && (
                 <div className="announcement-card announcement-card-tidak-lolos">
@@ -1826,17 +1568,13 @@ export default function UserDashboard({ user, onLogout }) {
                       Lihat Berkas Saya
                     </button>
 
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setActiveTab('riwayat');
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                      }}
+                    <Link
+                      to="/profil-duta"
                       className="btn btn-outline-gold btn-sm"
-                      style={{ padding: '0.6rem 1.25rem', borderRadius: '12px', fontWeight: 600 }}
+                      style={{ padding: '0.6rem 1.25rem', borderRadius: '12px', fontWeight: 600, textDecoration: 'none' }}
                     >
-                      Lihat Linimasa & Hasil Seleksi
-                    </button>
+                      Lihat Profil Duta Kampus
+                    </Link>
                   </div>
                 </div>
               ) : (
@@ -2693,29 +2431,29 @@ export default function UserDashboard({ user, onLogout }) {
             <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: '1.75rem', boxSizing: 'border-box' }}>
               <div>
                 <h3 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#0f172a', margin: '0 0 0.35rem' }}>
-                  Riwayat & Linimasa Seleksi Duta Kampus
+                  Status Akun &amp; Gelar Duta Kampus
                 </h3>
                 <p style={{ fontSize: '0.9rem', color: '#475569', margin: 0 }}>
-                  Pantau perkembangan tahapan seleksi Anda secara transparan.
+                  Ringkasan status akun, gelar Duta Kampus 2026, serta kelengkapan berkas profil Anda.
                 </p>
               </div>
 
               {/* Status Banner */}
               <div
                 className={`announcement-card ${
-                  selectionStage === 'lolos'
+                  selectionStage === 'lolos' || matchedDuta2026
                     ? 'announcement-card-lolos'
                     : selectionStage === 'tidak_lolos'
                     ? 'announcement-card-tidak-lolos'
                     : ''
                 }`}
                 style={{
-                  background: selectionStage === 'lolos' 
-                    ? undefined 
-                    : selectionStage === 'tidak_lolos' 
-                    ? undefined 
+                  background: selectionStage === 'lolos' || matchedDuta2026
+                    ? undefined
+                    : selectionStage === 'tidak_lolos'
+                    ? undefined
                     : isSubmitted ? '#fffbeb' : '#ffffff',
-                  border: selectionStage === 'lolos' || selectionStage === 'tidak_lolos'
+                  border: selectionStage === 'lolos' || matchedDuta2026 || selectionStage === 'tidak_lolos'
                     ? undefined
                     : `1.5px solid ${isSubmitted ? '#fde68a' : '#e2e8f0'}`,
                   borderRadius: '16px',
@@ -2724,209 +2462,48 @@ export default function UserDashboard({ user, onLogout }) {
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', flexWrap: 'wrap', gap: '0.5rem' }}>
                   <div style={{ fontWeight: 800, color: '#0f172a', fontSize: '1.1rem' }}>
-                    Status Seleksi Administrasi Berkas
+                    Status Keanggotaan Duta Kampus UIN SSC
                   </div>
                   
                   <span
                     style={{
-                      background: isFinalist ? '#0091ff' : isNotFinalist ? '#fee2e2' : selectionStage === 'lolos' ? '#dcfce7' : selectionStage === 'tidak_lolos' ? '#fee2e2' : isSubmitted ? '#fef3c7' : '#f1f5f9',
-                      color: isFinalist ? '#ffffff' : isNotFinalist ? '#dc2626' : selectionStage === 'lolos' ? '#15803d' : selectionStage === 'tidak_lolos' ? '#dc2626' : isSubmitted ? '#b45309' : '#475569',
-                      border: isFinalist ? '1px solid #0091ff' : isNotFinalist ? '1px solid #fca5a5' : selectionStage === 'lolos' ? '1px solid #86efac' : selectionStage === 'tidak_lolos' ? '1px solid #fca5a5' : isSubmitted ? '1px solid #fcd34d' : '1px solid #cbd5e1',
+                      background: (matchedDuta2026 || isFinalist) ? '#0091ff' : isNotFinalist ? '#fee2e2' : selectionStage === 'lolos' ? '#dcfce7' : selectionStage === 'tidak_lolos' ? '#fee2e2' : isSubmitted ? '#fef3c7' : '#f1f5f9',
+                      color: (matchedDuta2026 || isFinalist) ? '#ffffff' : isNotFinalist ? '#dc2626' : selectionStage === 'lolos' ? '#15803d' : selectionStage === 'tidak_lolos' ? '#dc2626' : isSubmitted ? '#b45309' : '#475569',
+                      border: (matchedDuta2026 || isFinalist) ? '1px solid #0091ff' : isNotFinalist ? '1px solid #fca5a5' : selectionStage === 'lolos' ? '1px solid #86efac' : selectionStage === 'tidak_lolos' ? '1px solid #fca5a5' : isSubmitted ? '1px solid #fcd34d' : '1px solid #cbd5e1',
                       fontSize: '0.8rem',
                       fontWeight: 800,
                       padding: '4px 12px',
                       borderRadius: '6px'
                     }}
                   >
-                    {isFinalist 
-                      ? 'FINALIS DUTA KAMPUS' 
-                      : isNotFinalist
-                      ? 'TIDAK LOLOS FINAL'
-                      : selectionStage === 'lolos' 
-                      ? 'BERKAS DITERIMA' 
-                      : selectionStage === 'tidak_lolos' 
-                      ? 'TIDAK LOLOS' 
-                      : (isSubmitted ? 'DALAM REVIEW PANITIA' : 'BELUM KIRIM BERKAS')}
+                    {assignedDutaTitle
+                      ? assignedDutaTitle.toUpperCase()
+                      : isFinalist
+                      ? 'DUTA KAMPUS 2026'
+                      : selectionStage === 'lolos'
+                      ? 'BERKAS DITERIMA'
+                      : isSubmitted
+                      ? 'TERDAFTAR'
+                      : 'AKUN AKTIF'}
                   </span>
                 </div>
 
                 <p style={{ fontSize: '0.925rem', color: '#334155', lineHeight: 1.6, margin: '0 0 1rem' }}>
-                  {isFinalist && 'Selamat, Anda merupakan bagian resmi dari Finalis Pemilihan Duta Kampus UIN Siber Syekh Nurjati Cirebon 2026. Rangkaian Karantina (6 Desember 2026 di Guest House Syekh Nurjati Cirebon) dan Grand Final (7 Desember 2026 di Gedung Aula Pascasarjana Lantai 3) telah selesai dilaksanakan.'}
-                  {isNotFinalist && 'Terima kasih atas partisipasi Anda dalam seleksi Duta Kampus 2026. Berdasarkan hasil penilaian dewan juri, Anda belum berhasil melangkah ke babak Grand Final.'}
-                  {!isFinalist && !isNotFinalist && selectionStage === 'lolos' && 'Berkas persyaratan administrasi Anda telah diverifikasi dan dinyatakan diterima oleh panitia seleksi.'}
-                  {selectionStage === 'tidak_lolos' && (selectionMessage || DEFAULT_MESSAGES.tidak_lolos)}
-                  {selectionStage !== 'lolos' && selectionStage !== 'tidak_lolos' && (
-                    isSubmitted 
-                      ? 'Berkas pendaftaran Anda telah lengkap tersimpan di sistem. Panitia seleksi sedang meninjau kelayakan data akademik dan berkas administrasi Anda.'
-                      : 'Akun Anda telah disetujui panitia. Silakan lengkapi formulir pendaftaran duta agar berkas Anda dapat ditinjau.'
-                  )}
+                  {matchedDuta2026
+                    ? `Selamat, ${participantName}! Anda resmi tercantum sebagai ${assignedDutaTitle} UIN Siber Syekh Nurjati Cirebon Angkatan ${matchedDuta2026.year || '2026'} (${matchedDuta2026.faculty} · ${matchedDuta2026.major}).`
+                    : isFinalist
+                    ? `Akun Anda terhubung dengan jajaran Duta Kampus UIN Siber Syekh Nurjati Cirebon 2026.`
+                    : selectionStage === 'lolos'
+                    ? 'Data profil dan berkas persyaratan Anda telah diverifikasi dan tersimpan dalam sistem.'
+                    : 'Akun Anda aktif dalam Portal Duta Kampus UIN Siber Syekh Nurjati Cirebon.'}
                 </p>
 
                 <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap', fontSize: '0.825rem', color: '#475569', borderTop: '1px solid #e2e8f0', paddingTop: '0.75rem' }}>
                   <div>Waktu Akun Dibuat: <strong>{user.createdAt ? formatDateTime(user.createdAt) : '—'}</strong></div>
                   <div>Status Dokumen: <strong style={{ color: dossierStatus.color }}>{dossierStatus.statusLabel}</strong></div>
-                </div>
-              </div>
-
-              {/* Linimasa Tahapan Seleksi */}
-              <div
-                className="history-timeline-card"
-                style={{
-                  background: '#ffffff',
-                  border: '1px solid #e2e8f0',
-                  borderRadius: '16px',
-                  padding: '2rem',
-                  boxShadow: '0 2px 10px rgba(15, 23, 42, 0.04)'
-                }}
-              >
-                <h4 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0f172a', margin: '0 0 1.5rem' }}>
-                  Linimasa Rangkaian Seleksi Duta Kampus 2026
-                </h4>
-
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-                  {(() => {
-                    const nowTime = Date.now();
-                    const t1 = new Date(2026, 9, 15, 23, 59, 59).getTime(); // 15 Okt 2026
-                    const t2 = new Date(2026, 9, 25, 23, 59, 59).getTime(); // 25 Okt 2026
-                    const t3 = new Date(2026, 9, 31, 23, 59, 59).getTime(); // 31 Okt 2026
-                    const t4 = new Date(2026, 10, 3, 23, 59, 59).getTime(); // 3 Nov 2026
-                    const t5 = new Date(2026, 10, 7, 23, 59, 59).getTime(); // 7 Nov 2026
-                    const t6 = new Date(2026, 11, 6, 23, 59, 59).getTime(); // 6 Des 2026
-                    const t7 = new Date(2026, 11, 7, 23, 59, 59).getTime(); // 7 Des 2026
-
-                    const timelineItems = [
-                      {
-                        no: '1',
-                        title: 'Batch 1: Pendaftaran Akun & Dokumen',
-                        date: '5 – 15 Oktober 2026',
-                        desc: 'Pengisian biodata pribadi, data akademik, dan pengunggahan 10 berkas persyaratan.',
-                        isDone: nowTime > t1 || Boolean(isSubmitted || dossierStatus.isComplete),
-                        isCurrent: nowTime <= t1 && !isSubmitted,
-                        badge: (isSubmitted || dossierStatus.isComplete) ? 'Selesai Dikirim' : nowTime > t1 ? 'Ditutup' : 'Sedang Berjalan'
-                      },
-                      {
-                        no: '2',
-                        title: 'Batch 2: Masa Perpanjangan Berkas',
-                        date: '17 s.d. 25 Oktober 2026',
-                        desc: 'Perpanjangan pendaftaran dan verifikasi kelengkapan dokumen oleh tim juri admisi.',
-                        isDone: nowTime > t2,
-                        isCurrent: nowTime > t1 && nowTime <= t2,
-                        badge: selectionStage === 'lolos' ? 'Dinyatakan Lolos' : selectionStage === 'tidak_lolos' ? 'Belum Berhasil' : nowTime > t2 ? 'Selesai' : 'Dalam Proses'
-                      },
-                      {
-                        no: '3',
-                        title: 'Technical Meeting (TM) Pemilihan',
-                        date: '31 Oktober 2026',
-                        desc: 'Pengarahan teknis mekanisme seleksi, tata tertib, dan penjelasan tahapan tes.',
-                        isDone: nowTime > t3,
-                        isCurrent: nowTime > t2 && nowTime <= t3,
-                        badge: nowTime > t3 ? 'Selesai' : (isFinalist || selectionStage === 'lolos') ? 'Wajib Diikuti' : 'Menunggu'
-                      },
-                      {
-                        no: '4',
-                        title: 'Seleksi Tahap 1: Wawancara Komprehensif',
-                        date: '3 November 2026',
-                        desc: 'Uji wawasan kebangsaan, keislaman siber, keuniversitasan UIN SSC, dan public speaking.',
-                        isDone: nowTime > t4,
-                        isCurrent: nowTime > t3 && nowTime <= t4,
-                        badge: nowTime > t4 ? 'Selesai' : 'Tahap 1'
-                      },
-                      {
-                        no: '5',
-                        title: 'Seleksi Tahap 2: Unjuk Bakat & Potensi Diri',
-                        date: '7 November 2026',
-                        desc: 'Penampilan minat bakat seni, budaya, riset, atau inovasi di hadapan tim juri.',
-                        isDone: nowTime > t5,
-                        isCurrent: nowTime > t4 && nowTime <= t5,
-                        badge: nowTime > t5 ? 'Selesai' : 'Tahap 2'
-                      },
-                      {
-                        no: '6',
-                        title: 'Karantina Finalis Duta Kampus 2026',
-                        date: '6 Desember 2026',
-                        desc: 'Pembekalan intensif dan karantina finalis di Guest House Syekh Nurjati Cirebon.',
-                        isDone: nowTime > t6,
-                        isCurrent: nowTime > t5 && nowTime <= t6,
-                        badge: nowTime > t6 ? 'Selesai' : isFinalist ? 'Wajib Hadir' : 'Agenda Karantina'
-                      },
-                      {
-                        no: '7',
-                        title: 'Grand Final & Penobatan Duta Kampus 2026',
-                        date: '7 Desember 2026 · Pukul 08.00 WIB',
-                        desc: 'Malam puncak Grand Final di Gedung Aula Pascasarjana Lantai 3 UIN Siber Syekh Nurjati Cirebon.',
-                        isDone: nowTime > t7,
-                        isCurrent: nowTime > t6 && nowTime <= t7,
-                        badge: nowTime > t7 ? 'Selesai' : isFinalist ? 'Undangan Resmi' : 'Grand Final'
-                      }
-                    ];
-
-                    return timelineItems.map((step) => (
-                      <div
-                        key={step.no}
-                        style={{
-                          display: 'flex',
-                          gap: '1.25rem',
-                          alignItems: 'flex-start',
-                          borderLeft: `2.5px solid ${step.isDone ? '#16a34a' : step.isCurrent ? '#0091ff' : '#cbd5e1'}`,
-                          paddingLeft: '1.5rem',
-                          position: 'relative'
-                        }}
-                      >
-                        <div
-                          style={{
-                            position: 'absolute',
-                            left: '-13px',
-                            top: '0px',
-                            width: '24px',
-                            height: '24px',
-                            borderRadius: '50%',
-                            background: step.isDone ? '#16a34a' : step.isCurrent ? '#0091ff' : '#e2e8f0',
-                            color: step.isDone || step.isCurrent ? '#ffffff' : '#475569',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            fontSize: '0.75rem',
-                            fontWeight: 800,
-                            boxShadow: '0 0 0 3px #ffffff'
-                          }}
-                        >
-                          {step.isDone ? (
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
-                          ) : (
-                            step.no
-                          )}
-                        </div>
-
-                        <div style={{ flex: 1 }}>
-                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
-                            <span style={{ fontWeight: 700, color: step.isCurrent ? '#0284c7' : '#0f172a', fontSize: '0.975rem' }}>
-                              {step.title}
-                            </span>
-                            <span style={{ fontSize: '0.8rem', color: '#64748b', fontWeight: 600 }}>
-                              {step.date}
-                            </span>
-                          </div>
-                          <p style={{ margin: '0.35rem 0', fontSize: '0.85rem', color: '#475569', lineHeight: 1.5 }}>
-                            {step.desc}
-                          </p>
-                          <span
-                            style={{
-                              display: 'inline-block',
-                              fontSize: '0.72rem',
-                              fontWeight: 700,
-                              padding: '2px 8px',
-                              borderRadius: '4px',
-                              background: step.isDone ? '#dcfce7' : step.isCurrent ? '#eff6ff' : '#f1f5f9',
-                              color: step.isDone ? '#15803d' : step.isCurrent ? '#0284c7' : '#475569',
-                              border: step.isDone ? '1px solid #86efac' : step.isCurrent ? '1px solid #bfdbfe' : '1px solid #e2e8f0'
-                            }}
-                          >
-                            {step.badge}
-                          </span>
-                        </div>
-                      </div>
-                    ));
-                  })()}
+                  {assignedDutaTitle && (
+                    <div>Gelar Resmi 2026: <strong style={{ color: '#0284c7' }}>{assignedDutaTitle}</strong></div>
+                  )}
                 </div>
               </div>
             </div>

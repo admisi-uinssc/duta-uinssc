@@ -64,7 +64,6 @@ export default function Navbar() {
             </div>
           </li>
           <li><Link href="/gallery" className="nav-link" onClick={closeMenu}>Galeri</Link></li>
-          <li><Link href="/timeline" className="nav-link" onClick={closeMenu}>Jadwal</Link></li>
           <li><Link href="/requirements" className="nav-link" onClick={closeMenu}>Persyaratan</Link></li>
           <li>
             <a 

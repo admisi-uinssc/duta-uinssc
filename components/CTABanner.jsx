@@ -47,13 +47,13 @@ export default function CTABanner() {
       <div className="cta-banner-content">
         {isClosed ? (
           <div>
-            <h2>Pendaftaran Ditutup · <span>Duta Kampus UIN SSC 2026</span></h2>
+            <h2>Paguyuban <span>Duta Kampus UIN SSC</span></h2>
             <p style={{ maxWidth: '750px', margin: '0.75rem auto 1.5rem', color: '#cbd5e1', fontSize: '0.98rem', lineHeight: 1.6 }}>
-              Terima kasih banyak kepada <strong>{applicantCount} calon duta</strong> yang telah mendaftar. Pemeriksaan berkas sedang berjalan. Silakan masuk ke akun peserta untuk melihat status berkas Anda.
+              Mengenal representasi mahasiswa unggul UIN Siber Syekh Nurjati Cirebon Tahun 2026 dalam pengabdian, inovasi digital, dan sosialisasi kampus.
             </p>
             <div className="cta-buttons">
-              <Link href="/login" className="btn btn-gold btn-lg">Masuk Akun Peserta</Link>
-              <Link href="/timeline" className="btn btn-outline-gold btn-lg">Lihat Linimasa</Link>
+              <Link href="/profil-duta" className="btn btn-gold btn-lg">Profil Duta Kampus</Link>
+              <Link href="/login" className="btn btn-outline-gold btn-lg">Masuk Akun</Link>
             </div>
           </div>
         ) : (

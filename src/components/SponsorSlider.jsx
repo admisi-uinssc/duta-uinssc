@@ -89,10 +89,12 @@ export default function SponsorSlider() {
     return null;
   }
 
-  const sectionTitle = cmsData?.sponsorShowcase?.title || 'Sponsor & Mitra Grand Final';
-  const sectionSubtitle =
-    cmsData?.sponsorShowcase?.subtitle ||
-    'Terima kasih atas dukungan sponsor dan mitra resmi dalam menyukseskan Grand Final Pemilihan Duta Kampus UIN Siber Syekh Nurjati Cirebon 2026.';
+  const rawTitle = cmsData?.sponsorShowcase?.title || '';
+  const sectionTitle = (!rawTitle || /grand final/i.test(rawTitle)) ? 'Sponsor & Mitra Resmi' : rawTitle;
+  const rawSub = cmsData?.sponsorShowcase?.subtitle || '';
+  const sectionSubtitle = (!rawSub || /grand final/i.test(rawSub))
+    ? 'Terima kasih atas dukungan sponsor dan mitra resmi Duta Kampus UIN Siber Syekh Nurjati Cirebon.'
+    : rawSub;
 
   return (
     <section
@@ -164,7 +166,7 @@ export default function SponsorSlider() {
                   {logoSrc ? (
                     <Image
                       src={logoSrc}
-                      alt={sponsor.name || `Sponsor Grand Final ${idx + 1}`}
+                      alt={sponsor.name || `Sponsor Resmi ${idx + 1}`}
                       fallbackSrc="/assets/logo-main.png"
                       className="sponsor-logo-img"
                     />
