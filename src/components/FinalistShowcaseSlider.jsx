@@ -4,12 +4,13 @@ import {
   CMS,
   getAmbassadorCategoryLabel,
   sortAmbassadorsList,
-  enrichAmbassadorsWithProfiles
+  enrichAmbassadorsWithProfiles,
+  getCachedProfileRecords,
+  refreshProfileRecordsFromCloud
 } from '../lib/cms';
 import { parseMediaUrl } from '../lib/media';
 import { DB } from '../lib/db';
 import { Auth } from '../lib/auth';
-import { fetchApplicantsFromCloud } from '../lib/firebase';
 import MediaModal from './MediaModal';
 
 export default function FinalistShowcaseSlider() {
@@ -28,7 +29,14 @@ export default function FinalistShowcaseSlider() {
         const rawAmbassadors = Array.isArray(cms?.ambassadors) ? cms.ambassadors : [];
         const dbApps = DB.getAll();
         const users = Auth.getUsers();
-        const enriched = enrichAmbassadorsWithProfiles(rawAmbassadors, [...dbApps, ...users]);
+        const cloudProfiles = getCachedProfileRecords();
+        const extraFinalists = Array.isArray(cms?.finalists) ? cms.finalists : [];
+        const enriched = enrichAmbassadorsWithProfiles(rawAmbassadors, [
+          ...extraFinalists,
+          ...cloudProfiles,
+          ...dbApps,
+          ...users
+        ]);
 
         // Prioritaskan seluruh jajaran Duta Kampus 2026 hasil penetapan akhir
         const duta2026 = sortAmbassadorsList(
@@ -55,13 +63,15 @@ export default function FinalistShowcaseSlider() {
       }
     }).catch(() => {});
 
-    fetchApplicantsFromCloud().then(() => computeShowcase(CMS.get())).catch(() => {});
+    refreshProfileRecordsFromCloud().then(() => computeShowcase(CMS.get())).catch(() => {});
 
-    const onStorage = () => computeShowcase(CMS.get());
-    window.addEventListener('storage', onStorage);
+    const onSync = () => computeShowcase(CMS.get());
+    window.addEventListener('storage', onSync);
+    window.addEventListener('profiles-synced', onSync);
     return () => {
       unsub();
-      window.removeEventListener('storage', onStorage);
+      window.removeEventListener('storage', onSync);
+      window.removeEventListener('profiles-synced', onSync);
     };
   }, []);
 

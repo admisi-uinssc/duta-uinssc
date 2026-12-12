@@ -5,7 +5,7 @@ import Image, { formatImageUrl } from '../components/Image';
 import Link from '../components/Link';
 import { DB, seedDemoData, formatDate, formatDateTime } from '../lib/db';
 import { Settings } from '../lib/settings';
-import { CMS, AMBASSADOR_CATEGORIES, AMBASSADOR_YEARS, getAmbassadorCategoryLabel, findMatchingDuta2026 } from '../lib/cms';
+import { CMS, AMBASSADOR_CATEGORIES, AMBASSADOR_YEARS, getAmbassadorCategoryLabel, findMatchingDuta2026, enrichAmbassadorsWithProfiles } from '../lib/cms';
 import { Auth } from '../lib/auth';
 import { FAKULTAS_DATA } from '../lib/fakultasData';
 import { evaluateDossierCompleteness, DEFAULT_MESSAGES } from '../lib/dossier';
@@ -569,7 +569,13 @@ export default function AdminPage() {
   const handleCmsSave = async () => {
     if (!cmsData) return;
     setIsSavingCms(true);
-    const ok = await CMS.save(cmsData);
+    const enrichedAmbassadors = enrichAmbassadorsWithProfiles(
+      cmsData.ambassadors || [],
+      [...(cmsData.finalists || []), ...applicants, ...registeredUsers]
+    );
+    const payloadToSave = { ...cmsData, ambassadors: enrichedAmbassadors };
+    setCmsData(payloadToSave);
+    const ok = await CMS.save(payloadToSave);
     setIsSavingCms(false);
     if (ok) {
       setHasUnsavedCms(false);
@@ -756,8 +762,17 @@ export default function AdminPage() {
       confirmText: 'Hapus Duta',
       isDestructive: true,
       onConfirm: () => {
+        const target = (cmsData.ambassadors || [])[idx];
         const updatedAmbassadors = (cmsData.ambassadors || []).filter((_, i) => i !== idx);
-        const newData = { ...cmsData, ambassadors: updatedAmbassadors };
+        const deletedIds = new Set(Array.isArray(cmsData.deletedOfficial2026Ids) ? cmsData.deletedOfficial2026Ids : []);
+        if (target?.id && String(target.year) === '2026') {
+          deletedIds.add(target.id);
+        }
+        const newData = {
+          ...cmsData,
+          ambassadors: updatedAmbassadors,
+          deletedOfficial2026Ids: Array.from(deletedIds)
+        };
         setCmsData(newData);
         setHasUnsavedCms(true);
         showToast('Profil duta dihapus dari draf. Klik "Simpan & Publikasikan" untuk menayangkan.');
@@ -2615,11 +2630,34 @@ export default function AdminPage() {
                     <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a' }}>Profil Duta Kampus</h3>
                     <p>Atur daftar profil duta mahasiswa yang ditampilkan di halaman publik Profil Duta dan showcase Beranda.</p>
                   </div>
-                  <button type="button" className="btn btn-sm btn-outline-gold" onClick={addAmbassador}>+ Tambah Duta Baru</button>
+                  <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                    <button
+                      type="button"
+                      className="btn btn-sm btn-gold"
+                      onClick={() => {
+                        const syncedList = enrichAmbassadorsWithProfiles(
+                          cmsData.ambassadors || [],
+                          [...(cmsData.finalists || []), ...applicants, ...registeredUsers]
+                        );
+                        setCmsData(prev => ({ ...prev, ambassadors: syncedList }));
+                        setHasUnsavedCms(true);
+                        showToast('Foto profil Duta disinkronkan dari akun pendaftar. Klik "Simpan & Publikasikan" untuk menyimpan.');
+                      }}
+                    >
+                      Sinkronkan Foto dari Akun
+                    </button>
+                    <button type="button" className="btn btn-sm btn-outline-gold" onClick={addAmbassador}>+ Tambah Duta Baru</button>
+                  </div>
                 </div>
 
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '1.25rem' }}>
-                  {cmsData.ambassadors?.map((item, idx) => (
+                  {cmsData.ambassadors?.map((item, idx) => {
+                    const effectivePhoto = enrichAmbassadorsWithProfiles(
+                      [item],
+                      [...(cmsData.finalists || []), ...applicants, ...registeredUsers]
+                    )[0]?.img || item.img || '';
+                    const media = effectivePhoto ? parseMediaUrl(effectivePhoto, item.mediaType) : null;
+                    return (
                     <div key={item.id || idx} className="cms-item-card">
                       <div className="cms-item-card-header">
                         <h4 style={{ fontWeight: 800, color: '#0f172a', margin: 0 }}>Duta #{idx + 1}</h4>
@@ -2688,42 +2726,45 @@ export default function AdminPage() {
 
                       <div className="form-group">
                         <label>Tautan Foto atau Video Profil Duta</label>
-                        <input type="text" value={item.img} onChange={e => updateAmbassador(idx, 'img', e.target.value)} placeholder="https://..." />
+                        <input type="text" value={item.img || effectivePhoto} onChange={e => updateAmbassador(idx, 'img', e.target.value)} placeholder="https://..." />
                       </div>
 
-                      {item.img && (() => {
-                        const media = parseMediaUrl(item.img, item.mediaType);
-                        return (
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginTop: '1rem' }}>
-                            <div 
-                              style={{ position: 'relative', width: '60px', height: '60px', cursor: 'pointer' }}
-                              onClick={() => setAdminMediaPreview({ url: item.img, title: item.name || 'Profil Duta' })}
-                              title="Pratinjau"
-                            >
-                              <Image src={media.thumbnailUrl || item.img} alt="" style={{ width: '60px', height: '60px', objectFit: 'cover', borderRadius: '50%', border: '2px solid #0091ff' }} />
-                            </div>
-                            <div style={{ fontSize: '0.8rem', color: '#334155', flex: 1 }}>
-                              <strong style={{ color: '#0f172a' }}>{item.name || 'Nama'}</strong>
-                              <div style={{ color: '#0284c7', fontWeight: 700, fontSize: '0.75rem' }}>
-                                {getAmbassadorCategoryLabel(item.category || 'winner')} · Angkatan {item.year || '2026'}
-                              </div>
-                              <div>{item.faculty} · {item.major}</div>
-                              {media.isVideo && (
-                                <button
-                                  type="button"
-                                  className="btn btn-xs btn-outline-gold"
-                                  style={{ marginTop: '0.25rem', padding: '2px 8px' }}
-                                  onClick={() => setAdminMediaPreview({ url: item.img, title: item.name || 'Profil Duta' })}
-                                >
-                                  Putar Video
-                                </button>
-                              )}
-                            </div>
+                      {effectivePhoto && (
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginTop: '1rem' }}>
+                          <div 
+                            style={{ position: 'relative', width: '60px', height: '60px', cursor: 'pointer' }}
+                            onClick={() => setAdminMediaPreview({ url: effectivePhoto, title: item.name || 'Profil Duta' })}
+                            title="Pratinjau"
+                          >
+                            <Image src={media?.thumbnailUrl || effectivePhoto} alt="" style={{ width: '60px', height: '60px', objectFit: 'cover', borderRadius: '50%', border: '2px solid #0091ff' }} />
                           </div>
-                        );
-                      })()}
+                          <div style={{ fontSize: '0.8rem', color: '#334155', flex: 1 }}>
+                            <strong style={{ color: '#0f172a' }}>{item.name || 'Nama'}</strong>
+                            <div style={{ color: '#0284c7', fontWeight: 700, fontSize: '0.75rem' }}>
+                              {getAmbassadorCategoryLabel(item.category || 'winner')} · Angkatan {item.year || '2026'}
+                            </div>
+                            <div>{item.faculty} · {item.major}</div>
+                            {!item.img && effectivePhoto && (
+                              <div style={{ color: '#059669', fontSize: '0.7rem', fontWeight: 700, marginTop: '2px' }}>
+                                Tersinkron otomatis dari akun peserta
+                              </div>
+                            )}
+                            {media?.isVideo && (
+                              <button
+                                type="button"
+                                className="btn btn-xs btn-outline-gold"
+                                style={{ marginTop: '0.25rem', padding: '2px 8px' }}
+                                onClick={() => setAdminMediaPreview({ url: effectivePhoto, title: item.name || 'Profil Duta' })}
+                              >
+                                Putar Video
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      )}
                     </div>
-                  ))}
+                  );
+                  })}
                   {(!cmsData.ambassadors || cmsData.ambassadors.length === 0) && <div style={{ gridColumn: '1 / -1', textAlign: 'center', color: '#64748b' }}>Belum ada profil duta.</div>}
                 </div>
                 {cmsData.ambassadors?.length > 0 && renderCmsBottomActions('+ Tambah Duta Baru', addAmbassador)}

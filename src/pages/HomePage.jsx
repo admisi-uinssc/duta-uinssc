@@ -28,10 +28,16 @@ import RequirementsSection from '../components/RequirementsSection';
 import FAQSection from '../components/FAQSection';
 import CTABanner from '../components/CTABanner';
 import Footer from '../components/Footer';
-import { CMS, getAmbassadorCategoryLabel, sortAmbassadorsList, enrichAmbassadorsWithProfiles } from '../lib/cms';
+import {
+  CMS,
+  getAmbassadorCategoryLabel,
+  sortAmbassadorsList,
+  enrichAmbassadorsWithProfiles,
+  getCachedProfileRecords,
+  refreshProfileRecordsFromCloud
+} from '../lib/cms';
 import { DB } from '../lib/db';
 import { Auth } from '../lib/auth';
-import { fetchApplicantsFromCloud } from '../lib/firebase';
 import { parseMediaUrl } from '../lib/media';
 import MediaModal from '../components/MediaModal';
 
@@ -43,9 +49,10 @@ export default function HomePage() {
   useEffect(() => {
     const computeFeatured = (sourceCms) => {
       const data = sourceCms || CMS.get();
+      const extraFinalists = Array.isArray(data?.finalists) ? data.finalists : [];
       const enriched = enrichAmbassadorsWithProfiles(
         data?.ambassadors || [],
-        [...DB.getAll(), ...Auth.getUsers()]
+        [...extraFinalists, ...getCachedProfileRecords(), ...DB.getAll(), ...Auth.getUsers()]
       );
       setAmbassadors(sortAmbassadorsList(enriched).slice(0, 4));
     };
@@ -61,7 +68,7 @@ export default function HomePage() {
       }
     }).catch(() => {});
 
-    fetchApplicantsFromCloud().then(() => computeFeatured(CMS.get())).catch(() => {});
+    refreshProfileRecordsFromCloud().then(() => computeFeatured(CMS.get())).catch(() => {});
 
     const unsubscribe = CMS.subscribe((data) => {
       if (data) {
@@ -70,12 +77,14 @@ export default function HomePage() {
       }
     });
 
-    const onStorage = () => computeFeatured(CMS.get());
-    window.addEventListener('storage', onStorage);
+    const onSync = () => computeFeatured(CMS.get());
+    window.addEventListener('storage', onSync);
+    window.addEventListener('profiles-synced', onSync);
 
     return () => {
       unsubscribe();
-      window.removeEventListener('storage', onStorage);
+      window.removeEventListener('storage', onSync);
+      window.removeEventListener('profiles-synced', onSync);
     };
   }, []);
 

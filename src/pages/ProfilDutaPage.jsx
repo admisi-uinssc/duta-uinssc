@@ -23,12 +23,13 @@ import {
   AMBASSADOR_YEARS,
   getAmbassadorCategoryLabel,
   sortAmbassadorsList,
-  enrichAmbassadorsWithProfiles
+  enrichAmbassadorsWithProfiles,
+  getCachedProfileRecords,
+  refreshProfileRecordsFromCloud
 } from '../lib/cms';
 import { parseMediaUrl } from '../lib/media';
 import { DB } from '../lib/db';
 import { Auth } from '../lib/auth';
-import { fetchApplicantsFromCloud } from '../lib/firebase';
 import MediaModal from '../components/MediaModal';
 
 export default function ProfilDutaPage() {
@@ -38,35 +39,44 @@ export default function ProfilDutaPage() {
   const [selectedCategory, setSelectedCategory] = useState('all');
 
   useEffect(() => {
-    const syncEnrichedAmbassadors = (rawList) => {
-      const list = Array.isArray(rawList) ? rawList : (CMS.get().ambassadors || []);
-      const enriched = enrichAmbassadorsWithProfiles(list, [...DB.getAll(), ...Auth.getUsers()]);
+    const syncEnrichedAmbassadors = (sourceCms) => {
+      const cms = sourceCms || CMS.get();
+      const list = Array.isArray(cms?.ambassadors) ? cms.ambassadors : [];
+      const extraFinalists = Array.isArray(cms?.finalists) ? cms.finalists : [];
+      const enriched = enrichAmbassadorsWithProfiles(list, [
+        ...extraFinalists,
+        ...getCachedProfileRecords(),
+        ...DB.getAll(),
+        ...Auth.getUsers()
+      ]);
       setAmbassadors(enriched);
     };
 
-    syncEnrichedAmbassadors(CMS.get().ambassadors || []);
+    syncEnrichedAmbassadors(CMS.get());
 
     CMS.getAsync().then((data) => {
-      if (data?.ambassadors) {
-        syncEnrichedAmbassadors(data.ambassadors);
+      if (data) {
+        syncEnrichedAmbassadors(data);
       }
     }).catch(() => {});
 
     const unsubscribe = CMS.subscribe((data) => {
-      if (data && data.ambassadors) {
-        syncEnrichedAmbassadors(data.ambassadors);
+      if (data) {
+        syncEnrichedAmbassadors(data);
       }
     });
 
-    fetchApplicantsFromCloud().then(() => {
-      syncEnrichedAmbassadors(CMS.get().ambassadors || []);
+    refreshProfileRecordsFromCloud().then(() => {
+      syncEnrichedAmbassadors(CMS.get());
     }).catch(() => {});
 
-    const onStorage = () => syncEnrichedAmbassadors(CMS.get().ambassadors || []);
-    window.addEventListener('storage', onStorage);
+    const onSync = () => syncEnrichedAmbassadors(CMS.get());
+    window.addEventListener('storage', onSync);
+    window.addEventListener('profiles-synced', onSync);
     return () => {
       unsubscribe();
-      window.removeEventListener('storage', onStorage);
+      window.removeEventListener('storage', onSync);
+      window.removeEventListener('profiles-synced', onSync);
     };
   }, []);
 

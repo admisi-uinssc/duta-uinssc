@@ -7,7 +7,13 @@ import { DOSSIER_DOCUMENTS, evaluateDossierCompleteness, DEFAULT_MESSAGES } from
 import { DriveStorage, normalizeDocument } from '../lib/driveStorage';
 import { listenToUserFromCloud, fetchApplicantFromCloudByIdentifier, listenToApplicantFromCloud, syncUserToCloud, syncApplicantToCloud, deleteUserFromCloud } from '../lib/firebase';
 import { Settings } from '../lib/settings';
-import { CMS, findMatchingDuta2026, getAmbassadorCategoryLabel } from '../lib/cms';
+import {
+  CMS,
+  findMatchingDuta2026,
+  getAmbassadorCategoryLabel,
+  extractRecordPhotoUrl,
+  isSameAmbassadorName
+} from '../lib/cms';
 import DocumentPreviewModal from './DocumentPreviewModal';
 
 export default function UserDashboard({ user, onLogout }) {
@@ -1288,7 +1294,7 @@ export default function UserDashboard({ user, onLogout }) {
               )}
 
               {/* KARTU KHUSUS DUTA: FOTO PROFIL UNTUK TAMPILAN PUBLIK */}
-              {isFinalist && (
+              {(matchedDuta2026 || isFinalist) && (
                 <div style={{
                   background: '#ffffff',
                   border: '1px solid #e2e8f0',
@@ -1309,7 +1315,7 @@ export default function UserDashboard({ user, onLogout }) {
                   </div>
 
                   <p style={{ fontSize: '0.85rem', color: '#475569', lineHeight: 1.6, marginBottom: '1.25rem' }}>
-                    Foto ini akan menjadi representasi resmi Anda pada halaman <strong>Profil Duta & Finalis Kampus</strong> yang dapat diakses oleh publik. Anda dapat memasukkan link foto dari Google Drive pribadi Anda, atau mengunggah file foto langsung.
+                    Foto ini akan menjadi representasi resmi Anda pada halaman <strong>Profil Duta Kampus</strong> dan Showcase Beranda. Masukkan link foto Google Drive pribadi Anda atau unggah file foto langsung.
                   </p>
 
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.25rem', alignItems: 'start' }}>
@@ -1327,26 +1333,29 @@ export default function UserDashboard({ user, onLogout }) {
                         alignItems: 'center',
                         justifyContent: 'center'
                       }}>
-                        {formData.fotoProfil || formData.docFotoLengkap ? (
-                          <Image
-                            src={typeof formData.fotoProfil === 'object' ? (formData.fotoProfil.url || formData.fotoProfil.previewUrl) : (formData.fotoProfil || (typeof formData.docFotoLengkap === 'object' ? formData.docFotoLengkap.url : formData.docFotoLengkap))}
-                            alt="Foto Profil Finalis"
-                            fill
-                            style={{ objectFit: 'cover' }}
-                            fallbackSrc="/assets/logo-circle.png"
-                          />
-                        ) : (
-                          <div style={{ textAlign: 'center', color: '#64748b', padding: '1rem' }}>
-                            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" style={{ margin: '0 auto 6px' }}><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                            <div style={{ fontSize: '0.72rem' }}>Belum ada foto profil</div>
-                          </div>
-                        )}
+                        {(() => {
+                          const previewFoto = extractRecordPhotoUrl({ ...currentUser, ...formData }, true) || matchedDuta2026?.img || '';
+                          return previewFoto ? (
+                            <Image
+                              src={previewFoto}
+                              alt={participantName || 'Foto Profil Duta Kampus'}
+                              fill
+                              style={{ objectFit: 'cover' }}
+                              fallbackSrc="/assets/logo-circle.png"
+                            />
+                          ) : (
+                            <div style={{ textAlign: 'center', color: '#64748b', padding: '1rem' }}>
+                              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" style={{ margin: '0 auto 6px' }}><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                              <div style={{ fontSize: '0.72rem' }}>Belum ada foto profil</div>
+                            </div>
+                          );
+                        })()}
                       </div>
                       <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0f172a', marginTop: '0.75rem' }}>
-                        {participantName || 'Finalis Duta Kampus'}
+                        {participantName || 'Duta Kampus 2026'}
                       </span>
-                      <span style={{ fontSize: '0.72rem', color: '#64748b' }}>
-                        {formData.fakultas || formData.jurusan || 'UIN Siber Cirebon'}
+                      <span style={{ fontSize: '0.72rem', color: '#0284c7', fontWeight: 700 }}>
+                        {assignedDutaTitle || formData.fakultas || formData.jurusan || 'UIN Siber Cirebon'}
                       </span>
                     </div>
 
@@ -1381,7 +1390,19 @@ export default function UserDashboard({ user, onLogout }) {
                             onClick={async () => {
                               try {
                                 await handleSaveDraft();
-                                triggerAlert('Foto profil Google Drive berhasil disimpan dan diperbarui.', 'success');
+                                const newPhoto = typeof formData.fotoProfil === 'string' ? formData.fotoProfil.trim() : (formData.fotoProfil?.url || '');
+                                if (matchedDuta2026 && newPhoto) {
+                                  const latestCms = await CMS.getAsync();
+                                  if (latestCms && Array.isArray(latestCms.ambassadors)) {
+                                    const updatedAmbs = latestCms.ambassadors.map((a) =>
+                                      (a.id === matchedDuta2026.id || isSameAmbassadorName(a.name, matchedDuta2026.name))
+                                        ? { ...a, img: newPhoto }
+                                        : a
+                                    );
+                                    await CMS.save({ ...latestCms, ambassadors: updatedAmbs });
+                                  }
+                                }
+                                triggerAlert('Foto profil berhasil disimpan dan disinkronkan ke tampilan publik.', 'success');
                               } catch (err) {
                                 triggerAlert('Gagal menyimpan foto profil: ' + err.message, 'danger');
                               }
@@ -1415,11 +1436,23 @@ export default function UserDashboard({ user, onLogout }) {
                                 applicantNim: formData.nim,
                                 applicantEmail: user.email,
                                 docKey: 'fotoProfil',
-                                docLabel: 'Foto Profil Finalis'
+                                docLabel: 'Foto Profil Duta'
                               });
                               setFormData(prev => ({ ...prev, fotoProfil: docData }));
                               await DriveStorage.saveDocument(user.email, 'fotoProfil', docData);
-                              triggerAlert('Foto profil berhasil diunggah dan disimpan.', 'success');
+                              const uploadedUrl = docData?.driveLink || docData?.url || docData?.previewUrl || '';
+                              if (matchedDuta2026 && uploadedUrl) {
+                                const latestCms = await CMS.getAsync();
+                                if (latestCms && Array.isArray(latestCms.ambassadors)) {
+                                  const updatedAmbs = latestCms.ambassadors.map((a) =>
+                                    (a.id === matchedDuta2026.id || isSameAmbassadorName(a.name, matchedDuta2026.name))
+                                      ? { ...a, img: uploadedUrl }
+                                      : a
+                                  );
+                                  await CMS.save({ ...latestCms, ambassadors: updatedAmbs });
+                                }
+                              }
+                              triggerAlert('Foto profil berhasil diunggah dan disinkronkan ke tampilan publik.', 'success');
                             } catch (err) {
                               triggerAlert('Gagal mengunggah foto profil: ' + err.message, 'danger');
                             } finally {
