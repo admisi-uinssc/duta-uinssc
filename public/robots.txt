@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /profil
+
+Sitemap: https://dutauinssc.vercel.app/sitemap.xml
